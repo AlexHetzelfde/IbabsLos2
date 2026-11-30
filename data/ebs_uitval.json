@@ -1,5 +1,38 @@
 [
   {
+    "id": "EBS:1314:1136_2026-11-30",
+    "journey_id": "EBS:1314:1136",
+    "datum": "2026-11-30",
+    "lijn": "314",
+    "lijnkleur": "#e1251b",
+    "categorie": "R-net",
+    "product_label": "MeerPlus",
+    "drukte_icoon": "crowd1.svg",
+    "drukte_omschrijving": "Zitplaatsen beschikbaar",
+    "status": "cancelled",
+    "oorzaak_categorieen": [],
+    "oorzaak_raw": null,
+    "terminus_alert": null,
+    "advies": null,
+    "haltes": [
+      {
+        "halte_id": "NL:S:38491011",
+        "halte_naam": "Edam, Busstation",
+        "geplande_tijd": "19:13",
+        "vertraging_min": 0,
+        "status": "cancelled",
+        "vertrokken": false,
+        "realtime": false,
+        "platform": "Perron D",
+        "bestemming": "Amsterdam Centraal"
+      }
+    ],
+    "eerste_tijd": "19:13",
+    "dagdeel": "avond",
+    "bijgewerkt": "2026-11-30 16:50:39",
+    "eerst_gezien": "2026-11-30 16:50:39"
+  },
+  {
     "id": "EBS:1104:1719_2026-11-30",
     "journey_id": "EBS:1104:1719",
     "datum": "2026-11-30",
@@ -29,7 +62,7 @@
     ],
     "eerste_tijd": "19:06",
     "dagdeel": "avond",
-    "bijgewerkt": "2026-11-30 16:40:33",
+    "bijgewerkt": "2026-11-30 16:50:39",
     "eerst_gezien": "2026-11-30 16:40:33"
   },
   {
@@ -62,7 +95,7 @@
     ],
     "eerste_tijd": "19:05",
     "dagdeel": "avond",
-    "bijgewerkt": "2026-11-30 16:40:33",
+    "bijgewerkt": "2026-11-30 16:50:39",
     "eerst_gezien": "2026-11-30 16:40:33"
   },
   {
@@ -91,11 +124,22 @@
         "realtime": false,
         "platform": "Perron A1",
         "bestemming": "Purmerend Overwhere"
+      },
+      {
+        "halte_id": "NL:S:37402090",
+        "halte_naam": "Purmerend, Station Overwhere (Churchilllaan)",
+        "geplande_tijd": "19:22",
+        "vertraging_min": 0,
+        "status": "cancelled",
+        "vertrokken": false,
+        "realtime": false,
+        "platform": null,
+        "bestemming": "Purmerend Overwhere"
       }
     ],
     "eerste_tijd": "19:04",
     "dagdeel": "avond",
-    "bijgewerkt": "2026-11-30 16:40:33",
+    "bijgewerkt": "2026-11-30 16:50:39",
     "eerst_gezien": "2026-11-30 16:40:33"
   },
   {
@@ -128,7 +172,7 @@
     ],
     "eerste_tijd": "19:02",
     "dagdeel": "avond",
-    "bijgewerkt": "2026-11-30 16:40:33",
+    "bijgewerkt": "2026-11-30 16:50:39",
     "eerst_gezien": "2026-11-30 16:40:33"
   },
   {
@@ -161,7 +205,7 @@
     ],
     "eerste_tijd": "19:01",
     "dagdeel": "avond",
-    "bijgewerkt": "2026-11-30 16:40:33",
+    "bijgewerkt": "2026-11-30 16:50:39",
     "eerst_gezien": "2026-11-30 16:40:33"
   },
   {
@@ -194,7 +238,7 @@
     ],
     "eerste_tijd": "18:51",
     "dagdeel": "avondspits",
-    "bijgewerkt": "2026-11-30 16:40:33",
+    "bijgewerkt": "2026-11-30 16:50:39",
     "eerst_gezien": "2026-11-30 16:30:44"
   },
   {
@@ -227,8 +271,52 @@
     ],
     "eerste_tijd": "18:50",
     "dagdeel": "avondspits",
-    "bijgewerkt": "2026-11-30 16:40:33",
+    "bijgewerkt": "2026-11-30 16:50:39",
     "eerst_gezien": "2026-11-30 16:30:44"
+  },
+  {
+    "id": "EBS:1069:1053_2026-11-30",
+    "journey_id": "EBS:1069:1053",
+    "datum": "2026-11-30",
+    "lijn": "69",
+    "lijnkleur": "#004899",
+    "categorie": "M-net",
+    "product_label": "MeerPlus",
+    "drukte_icoon": "crowd1.svg",
+    "drukte_omschrijving": "Zitplaatsen beschikbaar",
+    "status": "cancelled",
+    "oorzaak_categorieen": [],
+    "oorzaak_raw": null,
+    "terminus_alert": null,
+    "advies": null,
+    "haltes": [
+      {
+        "halte_id": "NL:S:37320410",
+        "halte_naam": "Assendelft/Krommenie-Assendelft, Rangeerder",
+        "geplande_tijd": "18:45",
+        "vertraging_min": 0,
+        "status": "cancelled",
+        "vertrokken": false,
+        "realtime": false,
+        "platform": null,
+        "bestemming": "Zaandam"
+      },
+      {
+        "halte_id": "NL:S:37221160",
+        "halte_naam": "Zaanse Schans",
+        "geplande_tijd": "19:15",
+        "vertraging_min": -1,
+        "status": "cancelled",
+        "vertrokken": false,
+        "realtime": false,
+        "platform": null,
+        "bestemming": "Zaandam Station"
+      }
+    ],
+    "eerste_tijd": "18:45",
+    "dagdeel": "avondspits",
+    "bijgewerkt": "2026-11-30 16:50:39",
+    "eerst_gezien": "2026-11-30 16:50:39"
   },
   {
     "id": "EBS:1104:1715_2026-11-30",
@@ -260,7 +348,7 @@
     ],
     "eerste_tijd": "18:38",
     "dagdeel": "avondspits",
-    "bijgewerkt": "2026-11-30 16:40:33",
+    "bijgewerkt": "2026-11-30 16:50:39",
     "eerst_gezien": "2026-11-30 16:10:35"
   },
   {
@@ -293,7 +381,7 @@
     ],
     "eerste_tijd": "18:34",
     "dagdeel": "avondspits",
-    "bijgewerkt": "2026-11-30 16:40:33",
+    "bijgewerkt": "2026-11-30 16:50:39",
     "eerst_gezien": "2026-11-30 16:10:35"
   },
   {
@@ -326,7 +414,7 @@
     ],
     "eerste_tijd": "18:31",
     "dagdeel": "avondspits",
-    "bijgewerkt": "2026-11-30 16:40:33",
+    "bijgewerkt": "2026-11-30 16:50:39",
     "eerst_gezien": "2026-11-30 16:10:35"
   },
   {
@@ -359,7 +447,7 @@
     ],
     "eerste_tijd": "18:28",
     "dagdeel": "avondspits",
-    "bijgewerkt": "2026-11-30 16:40:33",
+    "bijgewerkt": "2026-11-30 16:50:39",
     "eerst_gezien": "2026-11-30 16:00:52"
   },
   {
@@ -392,7 +480,7 @@
     ],
     "eerste_tijd": "18:27",
     "dagdeel": "avondspits",
-    "bijgewerkt": "2026-11-30 16:40:33",
+    "bijgewerkt": "2026-11-30 16:50:39",
     "eerst_gezien": "2026-11-30 16:00:52"
   },
   {
@@ -425,7 +513,7 @@
     ],
     "eerste_tijd": "18:23",
     "dagdeel": "avondspits",
-    "bijgewerkt": "2026-11-30 16:40:33",
+    "bijgewerkt": "2026-11-30 16:50:39",
     "eerst_gezien": "2026-11-30 16:00:52"
   },
   {
@@ -458,7 +546,7 @@
     ],
     "eerste_tijd": "18:11",
     "dagdeel": "avondspits",
-    "bijgewerkt": "2026-11-30 16:40:33",
+    "bijgewerkt": "2026-11-30 16:50:39",
     "eerst_gezien": "2026-11-30 15:50:35"
   },
   {
@@ -491,7 +579,7 @@
     ],
     "eerste_tijd": "18:09",
     "dagdeel": "avondspits",
-    "bijgewerkt": "2026-11-30 16:40:33",
+    "bijgewerkt": "2026-11-30 16:50:39",
     "eerst_gezien": "2026-11-30 15:50:35"
   },
   {
@@ -524,7 +612,7 @@
     ],
     "eerste_tijd": "18:07",
     "dagdeel": "avondspits",
-    "bijgewerkt": "2026-11-30 16:40:33",
+    "bijgewerkt": "2026-11-30 16:50:39",
     "eerst_gezien": "2026-11-30 15:40:33"
   },
   {
@@ -568,7 +656,7 @@
     ],
     "eerste_tijd": "18:04",
     "dagdeel": "avondspits",
-    "bijgewerkt": "2026-11-30 16:40:33",
+    "bijgewerkt": "2026-11-30 16:50:39",
     "eerst_gezien": "2026-11-30 15:40:33"
   },
   {
@@ -601,7 +689,7 @@
     ],
     "eerste_tijd": "18:04",
     "dagdeel": "avondspits",
-    "bijgewerkt": "2026-11-30 16:40:33",
+    "bijgewerkt": "2026-11-30 16:50:39",
     "eerst_gezien": "2026-11-30 16:00:52"
   },
   {
@@ -634,7 +722,7 @@
     ],
     "eerste_tijd": "18:01",
     "dagdeel": "avondspits",
-    "bijgewerkt": "2026-11-30 16:40:33",
+    "bijgewerkt": "2026-11-30 16:50:39",
     "eerst_gezien": "2026-11-30 15:40:33"
   },
   {
@@ -678,7 +766,7 @@
     ],
     "eerste_tijd": "17:59",
     "dagdeel": "avondspits",
-    "bijgewerkt": "2026-11-30 16:40:33",
+    "bijgewerkt": "2026-11-30 16:50:39",
     "eerst_gezien": "2026-11-30 15:30:49"
   },
   {
@@ -711,7 +799,7 @@
     ],
     "eerste_tijd": "17:57",
     "dagdeel": "avondspits",
-    "bijgewerkt": "2026-11-30 16:40:33",
+    "bijgewerkt": "2026-11-30 16:50:39",
     "eerst_gezien": "2026-11-30 15:50:35"
   },
   {
@@ -755,7 +843,7 @@
     ],
     "eerste_tijd": "17:46",
     "dagdeel": "avondspits",
-    "bijgewerkt": "2026-11-30 16:40:33",
+    "bijgewerkt": "2026-11-30 16:50:39",
     "eerst_gezien": "2026-11-30 16:30:44"
   },
   {
@@ -832,7 +920,7 @@
     ],
     "eerste_tijd": "17:34",
     "dagdeel": "avondspits",
-    "bijgewerkt": "2026-11-30 16:40:33",
+    "bijgewerkt": "2026-11-30 16:50:39",
     "eerst_gezien": "2026-11-30 15:10:33"
   },
   {
@@ -909,7 +997,7 @@
     ],
     "eerste_tijd": "17:34",
     "dagdeel": "avondspits",
-    "bijgewerkt": "2026-11-30 16:40:33",
+    "bijgewerkt": "2026-11-30 16:50:39",
     "eerst_gezien": "2026-11-30 15:30:49"
   },
   {
@@ -1386,7 +1474,7 @@
         "halte_id": "NL:S:37400500",
         "halte_naam": "Purmerend, Korenstraat",
         "geplande_tijd": "16:51",
-        "vertraging_min": 49,
+        "vertraging_min": 59,
         "status": "cancelled",
         "vertrokken": false,
         "realtime": false,
@@ -1397,7 +1485,7 @@
         "halte_id": "NL:S:37403640",
         "halte_naam": "Purmerend, Neckerstraat",
         "geplande_tijd": "17:14",
-        "vertraging_min": 39,
+        "vertraging_min": 49,
         "status": "cancelled",
         "vertrokken": false,
         "realtime": false,
@@ -1408,7 +1496,7 @@
         "halte_id": "NL:S:37400100",
         "halte_naam": "Purmerend, Busstation Tramplein",
         "geplande_tijd": "17:18",
-        "vertraging_min": 37,
+        "vertraging_min": 48,
         "status": "cancelled",
         "vertrokken": false,
         "realtime": false,
@@ -1419,7 +1507,7 @@
         "halte_id": "NL:S:37402090",
         "halte_naam": "Purmerend, Station Overwhere (Churchilllaan)",
         "geplande_tijd": "17:29",
-        "vertraging_min": 32,
+        "vertraging_min": 42,
         "status": "cancelled",
         "vertrokken": false,
         "realtime": false,
@@ -1429,7 +1517,7 @@
     ],
     "eerste_tijd": "16:51",
     "dagdeel": "avondspits",
-    "bijgewerkt": "2026-11-30 16:40:33",
+    "bijgewerkt": "2026-11-30 16:50:39",
     "eerst_gezien": "2026-11-30 16:10:35"
   },
   {
