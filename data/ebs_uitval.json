@@ -1,38 +1,5 @@
 [
   {
-    "id": "EBS:1391:1165_2026-12-03",
-    "journey_id": "EBS:1391:1165",
-    "datum": "2026-12-03",
-    "lijn": "391",
-    "lijnkleur": "#e1251b",
-    "categorie": "R-net",
-    "product_label": "MeerPlus",
-    "drukte_icoon": "crowd0.svg",
-    "drukte_omschrijving": "leeg",
-    "status": "cancelled",
-    "oorzaak_categorieen": [],
-    "oorzaak_raw": null,
-    "terminus_alert": null,
-    "advies": null,
-    "haltes": [
-      {
-        "halte_id": "NL:S:37221160",
-        "halte_naam": "Zaanse Schans",
-        "geplande_tijd": "23:45",
-        "vertraging_min": 0,
-        "status": "cancelled",
-        "vertrokken": false,
-        "realtime": false,
-        "platform": null,
-        "bestemming": "Amsterdam Centraal"
-      }
-    ],
-    "eerste_tijd": "23:45",
-    "dagdeel": "avond",
-    "bijgewerkt": "2026-12-03 21:30:52",
-    "eerst_gezien": "2026-12-03 21:20:42"
-  },
-  {
     "id": "EBS:1391:1156_2026-12-03",
     "journey_id": "EBS:1391:1156",
     "datum": "2026-12-03",
@@ -65,7 +32,7 @@
     ],
     "eerste_tijd": "23:22",
     "dagdeel": "avond",
-    "bijgewerkt": "2026-12-03 21:30:52",
+    "bijgewerkt": "2026-12-03 21:40:47",
     "eerst_gezien": "2026-12-03 21:00:59"
   },
   {
@@ -102,7 +69,7 @@
         "halte_id": "NL:S:37223552",
         "halte_naam": "De Vlinder",
         "geplande_tijd": "22:34",
-        "vertraging_min": 0,
+        "vertraging_min": 10,
         "status": "cancelled",
         "vertrokken": false,
         "realtime": false,
@@ -112,7 +79,7 @@
     ],
     "eerste_tijd": "22:15",
     "dagdeel": "avond",
-    "bijgewerkt": "2026-12-03 21:30:52",
+    "bijgewerkt": "2026-12-03 21:40:47",
     "eerst_gezien": "2026-12-03 20:10:42"
   },
   {
@@ -2143,5 +2110,49 @@
     "dagdeel": "nacht",
     "bijgewerkt": "2026-12-03 05:50:44",
     "eerst_gezien": "2026-12-03 05:50:44"
+  },
+  {
+    "id": "EBS:1391:1165_2026-12-03",
+    "journey_id": "EBS:1391:1165",
+    "datum": "2026-12-03",
+    "lijn": "391",
+    "lijnkleur": "#e1251b",
+    "categorie": "R-net",
+    "product_label": "MeerPlus",
+    "drukte_icoon": "crowd1.svg",
+    "drukte_omschrijving": "Zitplaatsen beschikbaar",
+    "status": "cancelled",
+    "oorzaak_categorieen": [],
+    "oorzaak_raw": null,
+    "terminus_alert": null,
+    "advies": null,
+    "haltes": [
+      {
+        "halte_id": "NL:S:37223552",
+        "halte_naam": "De Vlinder",
+        "geplande_tijd": "00:04",
+        "vertraging_min": 0,
+        "status": "cancelled",
+        "vertrokken": false,
+        "realtime": false,
+        "platform": "Perron C",
+        "bestemming": "Amsterdam Centraal"
+      },
+      {
+        "halte_id": "NL:S:37221160",
+        "halte_naam": "Zaanse Schans",
+        "geplande_tijd": "23:45",
+        "vertraging_min": 0,
+        "status": "cancelled",
+        "vertrokken": false,
+        "realtime": false,
+        "platform": null,
+        "bestemming": "Amsterdam Centraal"
+      }
+    ],
+    "eerste_tijd": "00:04",
+    "dagdeel": "nacht",
+    "bijgewerkt": "2026-12-03 21:40:47",
+    "eerst_gezien": "2026-12-03 21:20:42"
   }
 ]
