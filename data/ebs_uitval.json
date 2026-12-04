@@ -1,5 +1,41 @@
 [
   {
+    "id": "EBS:1307:1515_2026-12-04",
+    "journey_id": "EBS:1307:1515",
+    "datum": "2026-12-04",
+    "lijn": "307",
+    "lijnkleur": "#e1251b",
+    "categorie": "R-net",
+    "product_label": "MeerPlus",
+    "drukte_icoon": "crowd0.svg",
+    "drukte_omschrijving": "leeg",
+    "status": "cancelled",
+    "oorzaak_categorieen": [
+      "Personeel",
+      "Logistiek"
+    ],
+    "oorzaak_raw": "Cause: Personeel, Logistiek",
+    "terminus_alert": null,
+    "advies": null,
+    "haltes": [
+      {
+        "halte_id": "NL:S:30001305",
+        "halte_naam": "Amsterdam, Busstation Station Noord",
+        "geplande_tijd": "17:59",
+        "vertraging_min": 0,
+        "status": "cancelled",
+        "vertrokken": false,
+        "realtime": false,
+        "platform": "Perron A1",
+        "bestemming": "Purmerend De Purmer"
+      }
+    ],
+    "eerste_tijd": "17:59",
+    "dagdeel": "avondspits",
+    "bijgewerkt": "2026-12-04 15:30:54",
+    "eerst_gezien": "2026-12-04 15:30:54"
+  },
+  {
     "id": "EBS:1305:1107_2026-12-04",
     "journey_id": "EBS:1305:1107",
     "datum": "2026-12-04",
@@ -29,7 +65,7 @@
     ],
     "eerste_tijd": "17:46",
     "dagdeel": "avondspits",
-    "bijgewerkt": "2026-12-04 15:20:38",
+    "bijgewerkt": "2026-12-04 15:30:54",
     "eerst_gezien": "2026-12-04 15:20:38"
   },
   {
@@ -76,7 +112,7 @@
     ],
     "eerste_tijd": "17:24",
     "dagdeel": "avondspits",
-    "bijgewerkt": "2026-12-04 15:20:38",
+    "bijgewerkt": "2026-12-04 15:30:54",
     "eerst_gezien": "2026-12-04 15:01:04"
   },
   {
@@ -112,7 +148,7 @@
     ],
     "eerste_tijd": "16:57",
     "dagdeel": "avondspits",
-    "bijgewerkt": "2026-12-04 15:20:38",
+    "bijgewerkt": "2026-12-04 15:30:54",
     "eerst_gezien": "2026-12-04 14:30:53"
   },
   {
@@ -145,41 +181,8 @@
     ],
     "eerste_tijd": "16:48",
     "dagdeel": "avondspits",
-    "bijgewerkt": "2026-12-04 15:20:38",
+    "bijgewerkt": "2026-12-04 15:30:54",
     "eerst_gezien": "2026-12-04 14:20:43"
-  },
-  {
-    "id": "EBS:1316:1304_2026-12-04",
-    "journey_id": "EBS:1316:1304",
-    "datum": "2026-12-04",
-    "lijn": "316",
-    "lijnkleur": "#e1251b",
-    "categorie": "R-net",
-    "product_label": "MeerPlus",
-    "drukte_icoon": "crowd1.svg",
-    "drukte_omschrijving": "Zitplaatsen beschikbaar",
-    "status": "cancelled",
-    "oorzaak_categorieen": [],
-    "oorzaak_raw": null,
-    "terminus_alert": null,
-    "advies": null,
-    "haltes": [
-      {
-        "halte_id": "NL:S:38491011",
-        "halte_naam": "Edam, Busstation",
-        "geplande_tijd": "16:30",
-        "vertraging_min": 0,
-        "status": "cancelled",
-        "vertrokken": false,
-        "realtime": false,
-        "platform": "Perron A",
-        "bestemming": "Amsterdam Centraal"
-      }
-    ],
-    "eerste_tijd": "16:30",
-    "dagdeel": "avondspits",
-    "bijgewerkt": "2026-12-04 15:20:38",
-    "eerst_gezien": "2026-12-04 14:01:01"
   },
   {
     "id": "EBS:1100:1098_2026-12-04",
