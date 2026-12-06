@@ -1,5 +1,41 @@
 [
   {
+    "id": "EBS:1391:7076_2026-12-06",
+    "journey_id": "EBS:1391:7076",
+    "datum": "2026-12-06",
+    "lijn": "391",
+    "lijnkleur": "#e1251b",
+    "categorie": "R-net",
+    "product_label": "MeerPlus",
+    "drukte_icoon": "crowd1.svg",
+    "drukte_omschrijving": "Zitplaatsen beschikbaar",
+    "status": "cancelled",
+    "oorzaak_categorieen": [
+      "Personeel",
+      "Logistiek"
+    ],
+    "oorzaak_raw": "Cause: Personeel, Logistiek",
+    "terminus_alert": null,
+    "advies": null,
+    "haltes": [
+      {
+        "halte_id": "NL:S:37221160",
+        "halte_naam": "Zaanse Schans",
+        "geplande_tijd": "17:26",
+        "vertraging_min": 0,
+        "status": "cancelled",
+        "vertrokken": false,
+        "realtime": false,
+        "platform": null,
+        "bestemming": "Amsterdam Centraal"
+      }
+    ],
+    "eerste_tijd": "17:26",
+    "dagdeel": "avondspits",
+    "bijgewerkt": "2026-12-06 15:00:55",
+    "eerst_gezien": "2026-12-06 15:00:55"
+  },
+  {
     "id": "EBS:1391:7063_2026-12-06",
     "journey_id": "EBS:1391:7063",
     "datum": "2026-12-06",
@@ -29,44 +65,8 @@
     ],
     "eerste_tijd": "16:55",
     "dagdeel": "avondspits",
-    "bijgewerkt": "2026-12-06 14:50:41",
+    "bijgewerkt": "2026-12-06 15:00:55",
     "eerst_gezien": "2026-12-06 14:30:50"
-  },
-  {
-    "id": "EBS:1391:7062_2026-12-06",
-    "journey_id": "EBS:1391:7062",
-    "datum": "2026-12-06",
-    "lijn": "391",
-    "lijnkleur": "#e1251b",
-    "categorie": "R-net",
-    "product_label": "MeerPlus",
-    "drukte_icoon": "crowd1.svg",
-    "drukte_omschrijving": "Zitplaatsen beschikbaar",
-    "status": "cancelled",
-    "oorzaak_categorieen": [
-      "Personeel",
-      "Logistiek"
-    ],
-    "oorzaak_raw": "Cause: Personeel, Logistiek",
-    "terminus_alert": null,
-    "advies": null,
-    "haltes": [
-      {
-        "halte_id": "NL:S:37223552",
-        "halte_naam": "De Vlinder",
-        "geplande_tijd": "16:04",
-        "vertraging_min": 0,
-        "status": "cancelled",
-        "vertrokken": false,
-        "realtime": false,
-        "platform": "Perron C",
-        "bestemming": "Amsterdam Centraal"
-      }
-    ],
-    "eerste_tijd": "16:04",
-    "dagdeel": "avondspits",
-    "bijgewerkt": "2026-12-06 14:50:41",
-    "eerst_gezien": "2026-12-06 13:40:40"
   },
   {
     "id": "EBS:1111:7017_2026-12-06",
