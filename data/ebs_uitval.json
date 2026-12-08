@@ -7,8 +7,8 @@
     "lijnkleur": "#004899",
     "categorie": "M-net",
     "product_label": "MeerPlus",
-    "drukte_icoon": "crowd2.svg",
-    "drukte_omschrijving": "Weinig zitplaatsen beschikbaar",
+    "drukte_icoon": "crowd1.svg",
+    "drukte_omschrijving": "Zitplaatsen beschikbaar",
     "status": "cancelled",
     "oorzaak_categorieen": [],
     "oorzaak_raw": null,
@@ -25,11 +25,22 @@
         "realtime": false,
         "platform": "Perron A4",
         "bestemming": "Purmerend De Baanstee"
+      },
+      {
+        "halte_id": "NL:S:37400100",
+        "halte_naam": "Purmerend, Busstation Tramplein",
+        "geplande_tijd": "18:06",
+        "vertraging_min": 0,
+        "status": "cancelled",
+        "vertrokken": false,
+        "realtime": false,
+        "platform": "Perron C",
+        "bestemming": "Purmerend De Baanstee"
       }
     ],
     "eerste_tijd": "17:49",
     "dagdeel": "avondspits",
-    "bijgewerkt": "2026-12-08 15:30:51",
+    "bijgewerkt": "2026-12-08 15:40:39",
     "eerst_gezien": "2026-12-08 15:20:43"
   },
   {
@@ -62,8 +73,52 @@
     ],
     "eerste_tijd": "17:20",
     "dagdeel": "avondspits",
-    "bijgewerkt": "2026-12-08 15:30:51",
+    "bijgewerkt": "2026-12-08 15:40:39",
     "eerst_gezien": "2026-12-08 14:50:43"
+  },
+  {
+    "id": "EBS:1103:1246_2026-12-08",
+    "journey_id": "EBS:1103:1246",
+    "datum": "2026-12-08",
+    "lijn": "103",
+    "lijnkleur": "#004899",
+    "categorie": "M-net",
+    "product_label": "MeerPlus",
+    "drukte_icoon": "crowd1.svg",
+    "drukte_omschrijving": "Zitplaatsen beschikbaar",
+    "status": "cancelled",
+    "oorzaak_categorieen": [],
+    "oorzaak_raw": null,
+    "terminus_alert": null,
+    "advies": null,
+    "haltes": [
+      {
+        "halte_id": "NL:S:37392150",
+        "halte_naam": "Monnickendam, Swaensborch",
+        "geplande_tijd": "16:59",
+        "vertraging_min": 4,
+        "status": "cancelled",
+        "vertrokken": false,
+        "realtime": false,
+        "platform": null,
+        "bestemming": "Purmerend"
+      },
+      {
+        "halte_id": "NL:S:37400100",
+        "halte_naam": "Purmerend, Busstation Tramplein",
+        "geplande_tijd": "17:29",
+        "vertraging_min": 0,
+        "status": "cancelled",
+        "vertrokken": false,
+        "realtime": false,
+        "platform": "Perron B",
+        "bestemming": "Amsterdam Sloterdijk"
+      }
+    ],
+    "eerste_tijd": "16:59",
+    "dagdeel": "avondspits",
+    "bijgewerkt": "2026-12-08 15:40:39",
+    "eerst_gezien": "2026-12-08 15:40:39"
   },
   {
     "id": "EBS:1067:1038_2026-12-08",
