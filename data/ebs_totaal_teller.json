@@ -1,6 +1,6 @@
 {
   "2026-12-10": {
-    "totaal": 2144,
+    "totaal": 2162,
     "journeys": [
       "EBS:1308:1004",
       "EBS:1315:1005",
@@ -2145,35 +2145,53 @@
       "EBS:1305:1130",
       "EBS:1064:1048",
       "EBS:1100:1117",
-      "EBS:1315:1131"
+      "EBS:1315:1131",
+      "EBS:1395:1121",
+      "EBS:1395:1128",
+      "EBS:1100:1124",
+      "EBS:1101:1451",
+      "EBS:1314:1134",
+      "EBS:1307:1530",
+      "EBS:1112:1091",
+      "EBS:1306:1127",
+      "EBS:1104:1717",
+      "EBS:1307:1527",
+      "EBS:1315:1133",
+      "EBS:1391:1118",
+      "EBS:1104:1720",
+      "EBS:1308:1132",
+      "EBS:1100:1119",
+      "EBS:1063:1053",
+      "EBS:1103:1252",
+      "EBS:1112:1094"
     ],
     "totaal_per_lijn": {
-      "308": 128,
-      "315": 66,
+      "308": 129,
+      "315": 67,
       "69": 53,
       "102": 27,
-      "391": 124,
+      "391": 125,
       "456": 36,
-      "100": 121,
-      "104": 118,
-      "306": 128,
-      "307": 128,
+      "100": 123,
+      "104": 120,
+      "306": 129,
+      "307": 130,
       "111": 106,
       "110": 61,
-      "112": 92,
+      "112": 94,
       "316": 64,
       "394": 146,
       "67": 53,
-      "395": 123,
+      "395": 125,
       "305": 96,
       "65": 52,
       "370": 47,
-      "63": 26,
-      "103": 50,
-      "314": 127,
+      "63": 27,
+      "103": 51,
+      "314": 128,
       "276": 12,
       "272": 7,
-      "101": 25,
+      "101": 26,
       "64": 51,
       "273": 10,
       "614": 9,
@@ -2182,6 +2200,59 @@
       "414": 11,
       "800": 17
     },
-    "gedeeltelijke_ritten": {}
+    "gedeeltelijke_ritten": {
+      "EBS:1101:1443_2026-12-10": {
+        "haltes": [
+          {
+            "halte_id": "NL:S:37400500",
+            "halte_naam": "Purmerend, Korenstraat",
+            "geplande_tijd": "16:51",
+            "vertraging_min": 22,
+            "status": "cancelled",
+            "vertrokken": false,
+            "realtime": false,
+            "platform": null,
+            "bestemming": "Ringlijn Purmerend"
+          },
+          {
+            "halte_id": "NL:S:37403640",
+            "halte_naam": "Purmerend, Neckerstraat",
+            "geplande_tijd": "17:14",
+            "vertraging_min": 37,
+            "status": "gereden",
+            "vertrokken": false,
+            "realtime": false,
+            "platform": null,
+            "bestemming": "Ringlijn Purmerend"
+          },
+          {
+            "halte_id": "NL:S:37400100",
+            "halte_naam": "Purmerend, Busstation Tramplein",
+            "geplande_tijd": "17:18",
+            "vertraging_min": 36,
+            "status": "gereden",
+            "vertrokken": false,
+            "realtime": false,
+            "platform": "Perron A",
+            "bestemming": "Ringlijn Purmerend"
+          },
+          {
+            "halte_id": "NL:S:37402090",
+            "halte_naam": "Purmerend, Station Overwhere (Churchilllaan)",
+            "geplande_tijd": "17:29",
+            "vertraging_min": 38,
+            "status": "gereden",
+            "vertrokken": false,
+            "realtime": false,
+            "platform": null,
+            "bestemming": "Ringlijn Purmerend"
+          }
+        ],
+        "oorzaak_raw": null,
+        "oorzaak_categorieen": [],
+        "terminus_alert": null,
+        "advies": null
+      }
+    }
   }
 }
