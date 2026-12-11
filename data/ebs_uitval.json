@@ -1,5 +1,85 @@
 [
   {
+    "id": "EBS:1104:1703_2026-12-11",
+    "journey_id": "EBS:1104:1703",
+    "datum": "2026-12-11",
+    "lijn": "104",
+    "lijnkleur": "#004899",
+    "categorie": "M-net",
+    "product_label": "MeerPlus",
+    "drukte_icoon": "crowd1.svg",
+    "drukte_omschrijving": "Zitplaatsen beschikbaar",
+    "status": "cancelled",
+    "oorzaak_categorieen": [],
+    "oorzaak_raw": null,
+    "terminus_alert": null,
+    "advies": null,
+    "haltes": [
+      {
+        "halte_id": "NL:S:30001305",
+        "halte_naam": "Amsterdam, Busstation Station Noord",
+        "geplande_tijd": "17:24",
+        "vertraging_min": 0,
+        "status": "cancelled",
+        "vertrokken": false,
+        "realtime": false,
+        "platform": "Perron A4",
+        "bestemming": "Purmerend De Purmer"
+      }
+    ],
+    "eerste_tijd": "17:24",
+    "dagdeel": "avondspits",
+    "bijgewerkt": "2026-12-11 15:00:58",
+    "eerst_gezien": "2026-12-11 15:00:58"
+  },
+  {
+    "id": "EBS:1111:1088_2026-12-11",
+    "journey_id": "EBS:1111:1088",
+    "datum": "2026-12-11",
+    "lijn": "111",
+    "lijnkleur": "#004899",
+    "categorie": "M-net",
+    "product_label": "MeerPlus",
+    "drukte_icoon": "crowd1.svg",
+    "drukte_omschrijving": "Zitplaatsen beschikbaar",
+    "status": "cancelled",
+    "oorzaak_categorieen": [
+      "Personeel",
+      "Logistiek"
+    ],
+    "oorzaak_raw": "Cause: Personeel, Logistiek",
+    "terminus_alert": null,
+    "advies": null,
+    "haltes": [
+      {
+        "halte_id": "NL:S:37223552",
+        "halte_naam": "De Vlinder",
+        "geplande_tijd": "17:20",
+        "vertraging_min": 0,
+        "status": "cancelled",
+        "vertrokken": false,
+        "realtime": false,
+        "platform": "Perron A",
+        "bestemming": "Zaandam Station"
+      },
+      {
+        "halte_id": "NL:S:37223860",
+        "halte_naam": "Gedempte Gracht",
+        "geplande_tijd": "17:32",
+        "vertraging_min": -3,
+        "status": "cancelled",
+        "vertrokken": false,
+        "realtime": false,
+        "platform": null,
+        "bestemming": "Zaandam Station"
+      }
+    ],
+    "eerste_tijd": "17:20",
+    "dagdeel": "avondspits",
+    "bijgewerkt": "2026-12-11 15:00:58",
+    "eerst_gezien": "2026-12-11 15:00:58"
+  },
+  {
     "id": "EBS:1100:1106_2026-12-11",
     "journey_id": "EBS:1100:1106",
     "datum": "2026-12-11",
@@ -29,7 +109,7 @@
     ],
     "eerste_tijd": "17:06",
     "dagdeel": "avondspits",
-    "bijgewerkt": "2026-12-11 14:50:38",
+    "bijgewerkt": "2026-12-11 15:00:58",
     "eerst_gezien": "2026-12-11 14:40:38"
   },
   {
