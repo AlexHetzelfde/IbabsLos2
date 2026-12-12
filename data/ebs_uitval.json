@@ -1,5 +1,38 @@
 [
   {
+    "id": "EBS:1100:6046_2026-12-12",
+    "journey_id": "EBS:1100:6046",
+    "datum": "2026-12-12",
+    "lijn": "100",
+    "lijnkleur": "#004899",
+    "categorie": "M-net",
+    "product_label": "MeerPlus",
+    "drukte_icoon": "crowd1.svg",
+    "drukte_omschrijving": "Zitplaatsen beschikbaar",
+    "status": "cancelled",
+    "oorzaak_categorieen": [],
+    "oorzaak_raw": null,
+    "terminus_alert": null,
+    "advies": null,
+    "haltes": [
+      {
+        "halte_id": "NL:S:37400100",
+        "halte_naam": "Purmerend, Busstation Tramplein",
+        "geplande_tijd": "17:45",
+        "vertraging_min": 0,
+        "status": "cancelled",
+        "vertrokken": false,
+        "realtime": false,
+        "platform": "Perron B",
+        "bestemming": "Amsterdam Noord"
+      }
+    ],
+    "eerste_tijd": "17:45",
+    "dagdeel": "avondspits",
+    "bijgewerkt": "2026-12-12 15:20:38",
+    "eerst_gezien": "2026-12-12 15:20:38"
+  },
+  {
     "id": "EBS:1394:6108_2026-12-12",
     "journey_id": "EBS:1394:6108",
     "datum": "2026-12-12",
@@ -36,11 +69,22 @@
         "realtime": false,
         "platform": null,
         "bestemming": "Amsterdam Noorderpark"
+      },
+      {
+        "halte_id": "NL:S:37223552",
+        "halte_naam": "De Vlinder",
+        "geplande_tijd": "17:49",
+        "vertraging_min": 0,
+        "status": "cancelled",
+        "vertrokken": false,
+        "realtime": false,
+        "platform": "Perron C",
+        "bestemming": "Amsterdam Noorderpark"
       }
     ],
     "eerste_tijd": "17:26",
     "dagdeel": "avondspits",
-    "bijgewerkt": "2026-12-12 15:10:35",
+    "bijgewerkt": "2026-12-12 15:20:38",
     "eerst_gezien": "2026-12-12 15:01:02"
   },
   {
@@ -73,7 +117,7 @@
     ],
     "eerste_tijd": "16:46",
     "dagdeel": "avondspits",
-    "bijgewerkt": "2026-12-12 15:10:35",
+    "bijgewerkt": "2026-12-12 15:20:38",
     "eerst_gezien": "2026-12-12 14:20:44"
   },
   {
@@ -106,8 +150,52 @@
     ],
     "eerste_tijd": "16:29",
     "dagdeel": "avondspits",
-    "bijgewerkt": "2026-12-12 15:10:35",
+    "bijgewerkt": "2026-12-12 15:20:38",
     "eerst_gezien": "2026-12-12 14:00:56"
+  },
+  {
+    "id": "EBS:1391:6077_2026-12-12",
+    "journey_id": "EBS:1391:6077",
+    "datum": "2026-12-12",
+    "lijn": "391",
+    "lijnkleur": "#e1251b",
+    "categorie": "R-net",
+    "product_label": "MeerPlus",
+    "drukte_icoon": "crowd1.svg",
+    "drukte_omschrijving": "Zitplaatsen beschikbaar",
+    "status": "cancelled",
+    "oorzaak_categorieen": [],
+    "oorzaak_raw": null,
+    "terminus_alert": null,
+    "advies": null,
+    "haltes": [
+      {
+        "halte_id": "NL:S:37221160",
+        "halte_naam": "Zaanse Schans",
+        "geplande_tijd": "16:08",
+        "vertraging_min": 13,
+        "status": "cancelled",
+        "vertrokken": false,
+        "realtime": false,
+        "platform": null,
+        "bestemming": "Amsterdam Centraal"
+      },
+      {
+        "halte_id": "NL:S:37223552",
+        "halte_naam": "De Vlinder",
+        "geplande_tijd": "16:33",
+        "vertraging_min": 12,
+        "status": "cancelled",
+        "vertrokken": false,
+        "realtime": false,
+        "platform": "Perron C",
+        "bestemming": "Amsterdam Centraal"
+      }
+    ],
+    "eerste_tijd": "16:08",
+    "dagdeel": "avondspits",
+    "bijgewerkt": "2026-12-12 15:20:38",
+    "eerst_gezien": "2026-12-12 15:20:38"
   },
   {
     "id": "EBS:1314:6070_2026-12-12",
@@ -194,7 +282,7 @@
     ],
     "eerste_tijd": "15:45",
     "dagdeel": "dal",
-    "bijgewerkt": "2026-12-12 15:10:35",
+    "bijgewerkt": "2026-12-12 15:20:38",
     "eerst_gezien": "2026-12-12 14:20:44"
   },
   {
