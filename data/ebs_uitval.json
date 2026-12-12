@@ -1,5 +1,115 @@
 [
   {
+    "id": "EBS:1307:6500_2026-12-12",
+    "journey_id": "EBS:1307:6500",
+    "datum": "2026-12-12",
+    "lijn": "307",
+    "lijnkleur": "#e1251b",
+    "categorie": "R-net",
+    "product_label": "MeerPlus",
+    "drukte_icoon": "crowd1.svg",
+    "drukte_omschrijving": "Zitplaatsen beschikbaar",
+    "status": "cancelled",
+    "oorzaak_categorieen": [],
+    "oorzaak_raw": null,
+    "terminus_alert": null,
+    "advies": null,
+    "haltes": [
+      {
+        "halte_id": "NL:S:37400500",
+        "halte_naam": "Purmerend, Korenstraat",
+        "geplande_tijd": "19:09",
+        "vertraging_min": 0,
+        "status": "cancelled",
+        "vertrokken": false,
+        "realtime": false,
+        "platform": null,
+        "bestemming": "Amsterdam Noord"
+      }
+    ],
+    "eerste_tijd": "19:09",
+    "dagdeel": "avond",
+    "bijgewerkt": "2026-12-12 16:30:44",
+    "eerst_gezien": "2026-12-12 16:30:44"
+  },
+  {
+    "id": "EBS:1395:6096_2026-12-12",
+    "journey_id": "EBS:1395:6096",
+    "datum": "2026-12-12",
+    "lijn": "395",
+    "lijnkleur": "#e1251b",
+    "categorie": "R-net",
+    "product_label": "MeerPlus",
+    "drukte_icoon": "crowd1.svg",
+    "drukte_omschrijving": "Zitplaatsen beschikbaar",
+    "status": "cancelled",
+    "oorzaak_categorieen": [],
+    "oorzaak_raw": null,
+    "terminus_alert": null,
+    "advies": null,
+    "haltes": [
+      {
+        "halte_id": "NL:S:37223552",
+        "halte_naam": "De Vlinder",
+        "geplande_tijd": "19:00",
+        "vertraging_min": 0,
+        "status": "cancelled",
+        "vertrokken": false,
+        "realtime": false,
+        "platform": "Perron B",
+        "bestemming": "Amsterdam Sloterdijk"
+      }
+    ],
+    "eerste_tijd": "19:00",
+    "dagdeel": "avond",
+    "bijgewerkt": "2026-12-12 16:30:44",
+    "eerst_gezien": "2026-12-12 16:30:44"
+  },
+  {
+    "id": "EBS:1394:6120_2026-12-12",
+    "journey_id": "EBS:1394:6120",
+    "datum": "2026-12-12",
+    "lijn": "394",
+    "lijnkleur": "#e1251b",
+    "categorie": "R-net",
+    "product_label": "MeerPlus",
+    "drukte_icoon": "crowd1.svg",
+    "drukte_omschrijving": "Zitplaatsen beschikbaar",
+    "status": "cancelled",
+    "oorzaak_categorieen": [],
+    "oorzaak_raw": null,
+    "terminus_alert": null,
+    "advies": null,
+    "haltes": [
+      {
+        "halte_id": "NL:S:37220130",
+        "halte_naam": "Station Zaandam (Provincialeweg)",
+        "geplande_tijd": "18:52",
+        "vertraging_min": 0,
+        "status": "cancelled",
+        "vertrokken": false,
+        "realtime": false,
+        "platform": "Perron C",
+        "bestemming": "Amsterdam Noorderpark"
+      },
+      {
+        "halte_id": "NL:S:37223860",
+        "halte_naam": "Gedempte Gracht",
+        "geplande_tijd": "18:55",
+        "vertraging_min": 0,
+        "status": "cancelled",
+        "vertrokken": false,
+        "realtime": false,
+        "platform": null,
+        "bestemming": "Amsterdam Noorderpark"
+      }
+    ],
+    "eerste_tijd": "18:52",
+    "dagdeel": "avondspits",
+    "bijgewerkt": "2026-12-12 16:30:44",
+    "eerst_gezien": "2026-12-12 16:30:44"
+  },
+  {
     "id": "EBS:1307:6493_2026-12-12",
     "journey_id": "EBS:1307:6493",
     "datum": "2026-12-12",
@@ -29,7 +139,7 @@
     ],
     "eerste_tijd": "18:42",
     "dagdeel": "avondspits",
-    "bijgewerkt": "2026-12-12 16:20:36",
+    "bijgewerkt": "2026-12-12 16:30:44",
     "eerst_gezien": "2026-12-12 16:20:36"
   },
   {
@@ -58,11 +168,22 @@
         "realtime": false,
         "platform": "Perron A4",
         "bestemming": "Purmerend Overwhere"
+      },
+      {
+        "halte_id": "NL:S:37400100",
+        "halte_naam": "Purmerend, Busstation Tramplein",
+        "geplande_tijd": "18:52",
+        "vertraging_min": 0,
+        "status": "cancelled",
+        "vertrokken": false,
+        "realtime": false,
+        "platform": "Perron C",
+        "bestemming": "Purmerend Overwhere"
       }
     ],
     "eerste_tijd": "18:35",
     "dagdeel": "avondspits",
-    "bijgewerkt": "2026-12-12 16:20:36",
+    "bijgewerkt": "2026-12-12 16:30:44",
     "eerst_gezien": "2026-12-12 16:10:51"
   },
   {
@@ -106,7 +227,7 @@
     ],
     "eerste_tijd": "18:24",
     "dagdeel": "avondspits",
-    "bijgewerkt": "2026-12-12 16:20:36",
+    "bijgewerkt": "2026-12-12 16:30:44",
     "eerst_gezien": "2026-12-12 16:00:54"
   },
   {
@@ -139,8 +260,55 @@
     ],
     "eerste_tijd": "18:18",
     "dagdeel": "avondspits",
-    "bijgewerkt": "2026-12-12 16:20:36",
+    "bijgewerkt": "2026-12-12 16:30:44",
     "eerst_gezien": "2026-12-12 15:50:39"
+  },
+  {
+    "id": "EBS:1064:6043_2026-12-12",
+    "journey_id": "EBS:1064:6043",
+    "datum": "2026-12-12",
+    "lijn": "64",
+    "lijnkleur": "#004899",
+    "categorie": "M-net",
+    "product_label": "MeerPlus",
+    "drukte_icoon": "crowd1.svg",
+    "drukte_omschrijving": "Zitplaatsen beschikbaar",
+    "status": "cancelled",
+    "oorzaak_categorieen": [
+      "Verkeer",
+      "Stremming/Omleiding"
+    ],
+    "oorzaak_raw": "Cause: Verkeer, Stremming/Omleiding",
+    "terminus_alert": null,
+    "advies": "Advice: In verband met werkzaamheden rondom de George Gershwinstraat rijdt bus 64 een andere route. Meer info: www.meerplus.nl",
+    "haltes": [
+      {
+        "halte_id": "NL:S:37223860",
+        "halte_naam": "Gedempte Gracht",
+        "geplande_tijd": "17:51",
+        "vertraging_min": 14,
+        "status": "cancelled",
+        "vertrokken": false,
+        "realtime": false,
+        "platform": null,
+        "bestemming": "Zaandijk Rooswijk"
+      },
+      {
+        "halte_id": "NL:S:37220130",
+        "halte_naam": "Station Zaandam (Provincialeweg)",
+        "geplande_tijd": "17:57",
+        "vertraging_min": 14,
+        "status": "cancelled",
+        "vertrokken": false,
+        "realtime": false,
+        "platform": "Perron H",
+        "bestemming": "Zaandijk Rooswijk"
+      }
+    ],
+    "eerste_tijd": "17:51",
+    "dagdeel": "avondspits",
+    "bijgewerkt": "2026-12-12 16:30:44",
+    "eerst_gezien": "2026-12-12 16:30:44"
   },
   {
     "id": "EBS:1100:6046_2026-12-12",
@@ -172,7 +340,7 @@
     ],
     "eerste_tijd": "17:45",
     "dagdeel": "avondspits",
-    "bijgewerkt": "2026-12-12 16:20:36",
+    "bijgewerkt": "2026-12-12 16:30:44",
     "eerst_gezien": "2026-12-12 15:20:38"
   },
   {
@@ -219,7 +387,7 @@
     ],
     "eerste_tijd": "17:35",
     "dagdeel": "avondspits",
-    "bijgewerkt": "2026-12-12 16:20:36",
+    "bijgewerkt": "2026-12-12 16:30:44",
     "eerst_gezien": "2026-12-12 15:40:37"
   },
   {
@@ -274,7 +442,7 @@
     ],
     "eerste_tijd": "17:26",
     "dagdeel": "avondspits",
-    "bijgewerkt": "2026-12-12 16:20:36",
+    "bijgewerkt": "2026-12-12 16:30:44",
     "eerst_gezien": "2026-12-12 15:01:02"
   },
   {
