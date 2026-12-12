@@ -1,5 +1,38 @@
 [
   {
+    "id": "EBS:1314:6078_2026-12-12",
+    "journey_id": "EBS:1314:6078",
+    "datum": "2026-12-12",
+    "lijn": "314",
+    "lijnkleur": "#e1251b",
+    "categorie": "R-net",
+    "product_label": "MeerPlus",
+    "drukte_icoon": "crowd1.svg",
+    "drukte_omschrijving": "Zitplaatsen beschikbaar",
+    "status": "cancelled",
+    "oorzaak_categorieen": [],
+    "oorzaak_raw": null,
+    "terminus_alert": null,
+    "advies": null,
+    "haltes": [
+      {
+        "halte_id": "NL:S:38491011",
+        "halte_naam": "Edam, Busstation",
+        "geplande_tijd": "16:46",
+        "vertraging_min": 0,
+        "status": "cancelled",
+        "vertrokken": false,
+        "realtime": false,
+        "platform": "Perron D",
+        "bestemming": "Amsterdam Centraal"
+      }
+    ],
+    "eerste_tijd": "16:46",
+    "dagdeel": "avondspits",
+    "bijgewerkt": "2026-12-12 14:20:44",
+    "eerst_gezien": "2026-12-12 14:20:44"
+  },
+  {
     "id": "EBS:1314:6073_2026-12-12",
     "journey_id": "EBS:1314:6073",
     "datum": "2026-12-12",
@@ -29,7 +62,7 @@
     ],
     "eerste_tijd": "16:29",
     "dagdeel": "avondspits",
-    "bijgewerkt": "2026-12-12 14:10:48",
+    "bijgewerkt": "2026-12-12 14:20:44",
     "eerst_gezien": "2026-12-12 14:00:56"
   },
   {
@@ -62,8 +95,63 @@
     ],
     "eerste_tijd": "15:46",
     "dagdeel": "dal",
-    "bijgewerkt": "2026-12-12 14:10:48",
+    "bijgewerkt": "2026-12-12 14:20:44",
     "eerst_gezien": "2026-12-12 13:20:40"
+  },
+  {
+    "id": "EBS:1069:6039_2026-12-12",
+    "journey_id": "EBS:1069:6039",
+    "datum": "2026-12-12",
+    "lijn": "69",
+    "lijnkleur": "#004899",
+    "categorie": "M-net",
+    "product_label": "MeerPlus",
+    "drukte_icoon": "crowd1.svg",
+    "drukte_omschrijving": "Zitplaatsen beschikbaar",
+    "status": "cancelled",
+    "oorzaak_categorieen": [],
+    "oorzaak_raw": null,
+    "terminus_alert": null,
+    "advies": null,
+    "haltes": [
+      {
+        "halte_id": "NL:S:37320410",
+        "halte_naam": "Assendelft/Krommenie-Assendelft, Rangeerder",
+        "geplande_tijd": "15:45",
+        "vertraging_min": 21,
+        "status": "cancelled",
+        "vertrokken": false,
+        "realtime": false,
+        "platform": null,
+        "bestemming": "Zaandam"
+      },
+      {
+        "halte_id": "NL:S:37221160",
+        "halte_naam": "Zaanse Schans",
+        "geplande_tijd": "16:11",
+        "vertraging_min": 24,
+        "status": "cancelled",
+        "vertrokken": false,
+        "realtime": false,
+        "platform": null,
+        "bestemming": "Zaandam Station"
+      },
+      {
+        "halte_id": "NL:S:37223860",
+        "halte_naam": "Gedempte Gracht",
+        "geplande_tijd": "16:29",
+        "vertraging_min": 22,
+        "status": "cancelled",
+        "vertrokken": false,
+        "realtime": false,
+        "platform": null,
+        "bestemming": "Zaandam Station"
+      }
+    ],
+    "eerste_tijd": "15:45",
+    "dagdeel": "dal",
+    "bijgewerkt": "2026-12-12 14:20:44",
+    "eerst_gezien": "2026-12-12 14:20:44"
   },
   {
     "id": "EBS:1308:6062_2026-12-12",
