@@ -1,5 +1,41 @@
 [
   {
+    "id": "EBS:1391:1076_2026-12-14",
+    "journey_id": "EBS:1391:1076",
+    "datum": "2026-12-14",
+    "lijn": "391",
+    "lijnkleur": "#e1251b",
+    "categorie": "R-net",
+    "product_label": "MeerPlus",
+    "drukte_icoon": "crowd1.svg",
+    "drukte_omschrijving": "Zitplaatsen beschikbaar",
+    "status": "cancelled",
+    "oorzaak_categorieen": [
+      "Personeel",
+      "Logistiek"
+    ],
+    "oorzaak_raw": "Cause: Personeel, Logistiek",
+    "terminus_alert": null,
+    "advies": null,
+    "haltes": [
+      {
+        "halte_id": "NL:S:37223552",
+        "halte_naam": "De Vlinder",
+        "geplande_tijd": "14:57",
+        "vertraging_min": 0,
+        "status": "cancelled",
+        "vertrokken": false,
+        "realtime": false,
+        "platform": "Perron D",
+        "bestemming": "Zaanse Schans"
+      }
+    ],
+    "eerste_tijd": "14:57",
+    "dagdeel": "dal",
+    "bijgewerkt": "2026-12-14 12:30:51",
+    "eerst_gezien": "2026-12-14 12:30:51"
+  },
+  {
     "id": "EBS:1394:1098_2026-12-14",
     "journey_id": "EBS:1394:1098",
     "datum": "2026-12-14",
@@ -28,11 +64,22 @@
         "realtime": false,
         "platform": "Perron C",
         "bestemming": "Amsterdam Noorderpark"
+      },
+      {
+        "halte_id": "NL:S:37223552",
+        "halte_naam": "De Vlinder",
+        "geplande_tijd": "14:51",
+        "vertraging_min": 0,
+        "status": "cancelled",
+        "vertrokken": false,
+        "realtime": false,
+        "platform": "Perron C",
+        "bestemming": "Amsterdam Noorderpark"
       }
     ],
     "eerste_tijd": "14:31",
     "dagdeel": "dal",
-    "bijgewerkt": "2026-12-14 12:20:40",
+    "bijgewerkt": "2026-12-14 12:30:51",
     "eerst_gezien": "2026-12-14 12:01:01"
   },
   {
@@ -90,7 +137,7 @@
     ],
     "eerste_tijd": "14:28",
     "dagdeel": "dal",
-    "bijgewerkt": "2026-12-14 12:20:40",
+    "bijgewerkt": "2026-12-14 12:30:51",
     "eerst_gezien": "2026-12-14 12:01:01"
   },
   {
@@ -126,7 +173,7 @@
     ],
     "eerste_tijd": "14:24",
     "dagdeel": "dal",
-    "bijgewerkt": "2026-12-14 12:20:40",
+    "bijgewerkt": "2026-12-14 12:30:51",
     "eerst_gezien": "2026-12-14 12:01:01"
   },
   {
@@ -173,7 +220,7 @@
     ],
     "eerste_tijd": "14:05",
     "dagdeel": "dal",
-    "bijgewerkt": "2026-12-14 12:20:40",
+    "bijgewerkt": "2026-12-14 12:30:51",
     "eerst_gezien": "2026-12-14 11:40:39"
   },
   {
@@ -209,7 +256,7 @@
     ],
     "eerste_tijd": "14:02",
     "dagdeel": "dal",
-    "bijgewerkt": "2026-12-14 12:20:40",
+    "bijgewerkt": "2026-12-14 12:30:51",
     "eerst_gezien": "2026-12-14 11:40:39"
   },
   {
@@ -245,7 +292,7 @@
     ],
     "eerste_tijd": "13:53",
     "dagdeel": "dal",
-    "bijgewerkt": "2026-12-14 12:20:40",
+    "bijgewerkt": "2026-12-14 12:30:51",
     "eerst_gezien": "2026-12-14 11:31:03"
   },
   {
@@ -271,7 +318,7 @@
         "halte_id": "NL:S:37223552",
         "halte_naam": "De Vlinder",
         "geplande_tijd": "13:22",
-        "vertraging_min": 4,
+        "vertraging_min": 12,
         "status": "cancelled",
         "vertrokken": false,
         "realtime": false,
@@ -281,7 +328,7 @@
     ],
     "eerste_tijd": "13:22",
     "dagdeel": "dal",
-    "bijgewerkt": "2026-12-14 12:20:40",
+    "bijgewerkt": "2026-12-14 12:30:51",
     "eerst_gezien": "2026-12-14 11:00:56"
   },
   {
@@ -307,7 +354,7 @@
         "halte_id": "NL:S:37400500",
         "halte_naam": "Purmerend, Korenstraat",
         "geplande_tijd": "13:12",
-        "vertraging_min": 8,
+        "vertraging_min": 18,
         "status": "cancelled",
         "vertrokken": false,
         "realtime": false,
@@ -317,7 +364,7 @@
     ],
     "eerste_tijd": "13:12",
     "dagdeel": "dal",
-    "bijgewerkt": "2026-12-14 12:20:40",
+    "bijgewerkt": "2026-12-14 12:30:51",
     "eerst_gezien": "2026-12-14 11:50:40"
   },
   {
@@ -354,7 +401,7 @@
         "halte_id": "NL:S:37223552",
         "halte_naam": "De Vlinder",
         "geplande_tijd": "13:27",
-        "vertraging_min": 1,
+        "vertraging_min": 2,
         "status": "cancelled",
         "vertrokken": false,
         "realtime": false,
@@ -364,7 +411,7 @@
     ],
     "eerste_tijd": "13:07",
     "dagdeel": "dal",
-    "bijgewerkt": "2026-12-14 12:20:40",
+    "bijgewerkt": "2026-12-14 12:30:51",
     "eerst_gezien": "2026-12-14 11:00:56"
   },
   {
