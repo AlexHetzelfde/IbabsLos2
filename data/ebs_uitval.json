@@ -1,5 +1,124 @@
 [
   {
+    "id": "EBS:1111:1067_2026-12-14",
+    "journey_id": "EBS:1111:1067",
+    "datum": "2026-12-14",
+    "lijn": "111",
+    "lijnkleur": "#004899",
+    "categorie": "M-net",
+    "product_label": "MeerPlus",
+    "drukte_icoon": "crowd1.svg",
+    "drukte_omschrijving": "Zitplaatsen beschikbaar",
+    "status": "cancelled",
+    "oorzaak_categorieen": [
+      "Personeel",
+      "Logistiek"
+    ],
+    "oorzaak_raw": "Cause: Personeel, Logistiek",
+    "terminus_alert": null,
+    "advies": null,
+    "haltes": [
+      {
+        "halte_id": "NL:S:37220130",
+        "halte_naam": "Station Zaandam (Provincialeweg)",
+        "geplande_tijd": "11:58",
+        "vertraging_min": 0,
+        "status": "cancelled",
+        "vertrokken": false,
+        "realtime": false,
+        "platform": "Perron D",
+        "bestemming": "Marken"
+      },
+      {
+        "halte_id": "NL:S:37223860",
+        "halte_naam": "Gedempte Gracht",
+        "geplande_tijd": "12:00",
+        "vertraging_min": 0,
+        "status": "cancelled",
+        "vertrokken": false,
+        "realtime": false,
+        "platform": null,
+        "bestemming": "Marken"
+      }
+    ],
+    "eerste_tijd": "11:58",
+    "dagdeel": "dal",
+    "bijgewerkt": "2026-12-14 09:30:50",
+    "eerst_gezien": "2026-12-14 09:30:50"
+  },
+  {
+    "id": "EBS:1394:1065_2026-12-14",
+    "journey_id": "EBS:1394:1065",
+    "datum": "2026-12-14",
+    "lijn": "394",
+    "lijnkleur": "#e1251b",
+    "categorie": "R-net",
+    "product_label": "MeerPlus",
+    "drukte_icoon": "crowd1.svg",
+    "drukte_omschrijving": "Zitplaatsen beschikbaar",
+    "status": "cancelled",
+    "oorzaak_categorieen": [
+      "Personeel",
+      "Logistiek"
+    ],
+    "oorzaak_raw": "Cause: Personeel, Logistiek",
+    "terminus_alert": null,
+    "advies": null,
+    "haltes": [
+      {
+        "halte_id": "NL:S:37223552",
+        "halte_naam": "De Vlinder",
+        "geplande_tijd": "11:50",
+        "vertraging_min": 0,
+        "status": "cancelled",
+        "vertrokken": false,
+        "realtime": false,
+        "platform": "Perron E",
+        "bestemming": "Zaandam Station"
+      }
+    ],
+    "eerste_tijd": "11:50",
+    "dagdeel": "dal",
+    "bijgewerkt": "2026-12-14 09:30:50",
+    "eerst_gezien": "2026-12-14 09:30:50"
+  },
+  {
+    "id": "EBS:1067:1022_2026-12-14",
+    "journey_id": "EBS:1067:1022",
+    "datum": "2026-12-14",
+    "lijn": "67",
+    "lijnkleur": "#004899",
+    "categorie": "M-net",
+    "product_label": "MeerPlus",
+    "drukte_icoon": "crowd1.svg",
+    "drukte_omschrijving": "Zitplaatsen beschikbaar",
+    "status": "cancelled",
+    "oorzaak_categorieen": [
+      "Materieel",
+      "Logistiek"
+    ],
+    "oorzaak_raw": "Cause: Materieel, Logistiek",
+    "terminus_alert": null,
+    "advies": null,
+    "haltes": [
+      {
+        "halte_id": "NL:S:37220130",
+        "halte_naam": "Station Zaandam (Provincialeweg)",
+        "geplande_tijd": "11:47",
+        "vertraging_min": 0,
+        "status": "cancelled",
+        "vertrokken": false,
+        "realtime": false,
+        "platform": "Perron A",
+        "bestemming": "Purmerend via Wormerveer"
+      }
+    ],
+    "eerste_tijd": "11:47",
+    "dagdeel": "dal",
+    "bijgewerkt": "2026-12-14 09:30:50",
+    "eerst_gezien": "2026-12-14 09:30:50"
+  },
+  {
     "id": "EBS:1110:1029_2026-12-14",
     "journey_id": "EBS:1110:1029",
     "datum": "2026-12-14",
@@ -39,11 +158,22 @@
         "realtime": false,
         "platform": null,
         "bestemming": "Edam-Volendam"
+      },
+      {
+        "halte_id": "NL:S:38491011",
+        "halte_naam": "Edam, Busstation",
+        "geplande_tijd": "11:55",
+        "vertraging_min": 0,
+        "status": "cancelled",
+        "vertrokken": false,
+        "realtime": false,
+        "platform": "Perron C",
+        "bestemming": "Amsterdam Noord"
       }
     ],
     "eerste_tijd": "11:26",
     "dagdeel": "dal",
-    "bijgewerkt": "2026-12-14 09:20:39",
+    "bijgewerkt": "2026-12-14 09:30:50",
     "eerst_gezien": "2026-12-14 09:00:59"
   },
   {
@@ -101,7 +231,7 @@
     ],
     "eerste_tijd": "11:22",
     "dagdeel": "dal",
-    "bijgewerkt": "2026-12-14 09:20:39",
+    "bijgewerkt": "2026-12-14 09:30:50",
     "eerst_gezien": "2026-12-14 09:00:59"
   },
   {
@@ -148,8 +278,44 @@
     ],
     "eerste_tijd": "10:58",
     "dagdeel": "dal",
-    "bijgewerkt": "2026-12-14 09:20:39",
+    "bijgewerkt": "2026-12-14 09:30:50",
     "eerst_gezien": "2026-12-14 08:30:47"
+  },
+  {
+    "id": "EBS:1067:1023_2026-12-14",
+    "journey_id": "EBS:1067:1023",
+    "datum": "2026-12-14",
+    "lijn": "67",
+    "lijnkleur": "#004899",
+    "categorie": "M-net",
+    "product_label": "MeerPlus",
+    "drukte_icoon": "crowd1.svg",
+    "drukte_omschrijving": "Zitplaatsen beschikbaar",
+    "status": "cancelled",
+    "oorzaak_categorieen": [
+      "Materieel",
+      "Logistiek"
+    ],
+    "oorzaak_raw": "Cause: Materieel, Logistiek",
+    "terminus_alert": null,
+    "advies": null,
+    "haltes": [
+      {
+        "halte_id": "NL:S:37400100",
+        "halte_naam": "Purmerend, Busstation Tramplein",
+        "geplande_tijd": "10:47",
+        "vertraging_min": 0,
+        "status": "cancelled",
+        "vertrokken": false,
+        "realtime": false,
+        "platform": "Perron A",
+        "bestemming": "Zaandam"
+      }
+    ],
+    "eerste_tijd": "10:47",
+    "dagdeel": "dal",
+    "bijgewerkt": "2026-12-14 09:30:50",
+    "eerst_gezien": "2026-12-14 09:30:50"
   },
   {
     "id": "EBS:1394:1053_2026-12-14",
@@ -184,7 +350,7 @@
     ],
     "eerste_tijd": "10:38",
     "dagdeel": "dal",
-    "bijgewerkt": "2026-12-14 09:20:39",
+    "bijgewerkt": "2026-12-14 09:30:50",
     "eerst_gezien": "2026-12-14 08:10:40"
   },
   {
@@ -231,7 +397,7 @@
     ],
     "eerste_tijd": "10:34",
     "dagdeel": "dal",
-    "bijgewerkt": "2026-12-14 09:20:39",
+    "bijgewerkt": "2026-12-14 09:30:50",
     "eerst_gezien": "2026-12-14 08:10:40"
   },
   {
@@ -372,7 +538,7 @@
     ],
     "eerste_tijd": "10:04",
     "dagdeel": "dal",
-    "bijgewerkt": "2026-12-14 09:20:39",
+    "bijgewerkt": "2026-12-14 09:30:50",
     "eerst_gezien": "2026-12-14 08:10:40"
   },
   {
@@ -727,7 +893,7 @@
         "halte_id": "NL:S:37223552",
         "halte_naam": "De Vlinder",
         "geplande_tijd": "08:47",
-        "vertraging_min": 99,
+        "vertraging_min": 102,
         "status": "cancelled",
         "vertrokken": false,
         "realtime": false,
@@ -738,7 +904,7 @@
         "halte_id": "NL:S:30001305",
         "halte_naam": "Amsterdam, Busstation Station Noord",
         "geplande_tijd": "09:13",
-        "vertraging_min": 87,
+        "vertraging_min": 89,
         "status": "cancelled",
         "vertrokken": false,
         "realtime": false,
@@ -748,7 +914,7 @@
     ],
     "eerste_tijd": "08:30",
     "dagdeel": "ochtendspits",
-    "bijgewerkt": "2026-12-14 09:20:39",
+    "bijgewerkt": "2026-12-14 09:30:50",
     "eerst_gezien": "2026-12-14 06:00:56"
   },
   {
