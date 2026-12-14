@@ -1,6 +1,6 @@
 {
   "2026-12-14": {
-    "totaal": 1246,
+    "totaal": 1270,
     "journeys": [
       "EBS:1308:1008",
       "EBS:1069:1002",
@@ -1247,31 +1247,55 @@
       "EBS:1456:1027",
       "EBS:1307:1069",
       "EBS:1100:1067",
-      "EBS:1067:1033"
+      "EBS:1067:1033",
+      "EBS:1103:1027",
+      "EBS:1104:1067",
+      "EBS:1800:1015",
+      "EBS:1314:1076",
+      "EBS:1308:1074",
+      "EBS:1305:1076",
+      "EBS:1395:1070",
+      "EBS:1111:1068",
+      "EBS:1394:1081",
+      "EBS:1100:1072",
+      "EBS:1316:1074",
+      "EBS:1065:1043",
+      "EBS:1413:1008",
+      "EBS:1395:1065",
+      "EBS:1307:1074",
+      "EBS:1308:1069",
+      "EBS:1100:1069",
+      "EBS:1111:1079",
+      "EBS:1456:1026",
+      "EBS:1391:1077",
+      "EBS:1103:1032",
+      "EBS:1307:1071",
+      "EBS:1104:1072",
+      "EBS:1391:1064"
     ],
     "totaal_per_lijn": {
-      "308": 71,
+      "308": 73,
       "69": 33,
-      "391": 68,
-      "456": 19,
-      "307": 72,
+      "391": 70,
+      "456": 20,
+      "307": 74,
       "306": 73,
-      "104": 69,
-      "100": 71,
+      "104": 71,
+      "100": 73,
       "112": 52,
       "315": 38,
       "110": 36,
-      "111": 70,
+      "111": 72,
       "67": 32,
-      "316": 37,
-      "394": 83,
-      "65": 36,
+      "316": 38,
+      "394": 84,
+      "65": 37,
       "63": 16,
-      "395": 67,
-      "314": 71,
-      "305": 54,
+      "395": 69,
+      "314": 72,
+      "305": 55,
       "370": 26,
-      "103": 29,
+      "103": 31,
       "272": 7,
       "276": 6,
       "101": 15,
@@ -1282,10 +1306,66 @@
       "102": 14,
       "614": 5,
       "419": 8,
-      "413": 8,
+      "413": 9,
       "414": 6,
-      "800": 7
+      "800": 8
     },
-    "gedeeltelijke_ritten": {}
+    "gedeeltelijke_ritten": {
+      "EBS:1111:1067_2026-12-14": {
+        "haltes": [
+          {
+            "halte_id": "NL:S:37220130",
+            "halte_naam": "Station Zaandam (Provincialeweg)",
+            "geplande_tijd": "11:58",
+            "vertraging_min": 0,
+            "status": "cancelled",
+            "vertrokken": false,
+            "realtime": false,
+            "platform": "Perron D",
+            "bestemming": "Marken"
+          },
+          {
+            "halte_id": "NL:S:37223860",
+            "halte_naam": "Gedempte Gracht",
+            "geplande_tijd": "12:00",
+            "vertraging_min": 1,
+            "status": "gereden",
+            "vertrokken": false,
+            "realtime": false,
+            "platform": null,
+            "bestemming": "Marken"
+          },
+          {
+            "halte_id": "NL:S:37223552",
+            "halte_naam": "De Vlinder",
+            "geplande_tijd": "12:17",
+            "vertraging_min": 0,
+            "status": "gereden",
+            "vertrokken": false,
+            "realtime": true,
+            "platform": "Perron E",
+            "bestemming": "Marken"
+          },
+          {
+            "halte_id": "NL:S:30001305",
+            "halte_naam": "Amsterdam, Busstation Station Noord",
+            "geplande_tijd": "12:42",
+            "vertraging_min": -1,
+            "status": "gereden",
+            "vertrokken": false,
+            "realtime": false,
+            "platform": "Perron A1",
+            "bestemming": "Marken"
+          }
+        ],
+        "oorzaak_raw": "Cause: Personeel, Logistiek",
+        "oorzaak_categorieen": [
+          "Personeel",
+          "Logistiek"
+        ],
+        "terminus_alert": null,
+        "advies": null
+      }
+    }
   }
 }

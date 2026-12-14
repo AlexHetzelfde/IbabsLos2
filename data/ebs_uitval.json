@@ -1,5 +1,88 @@
 [
   {
+    "id": "EBS:1395:1065_2026-12-14",
+    "journey_id": "EBS:1395:1065",
+    "datum": "2026-12-14",
+    "lijn": "395",
+    "lijnkleur": "#e1251b",
+    "categorie": "R-net",
+    "product_label": "MeerPlus",
+    "drukte_icoon": "crowd1.svg",
+    "drukte_omschrijving": "Zitplaatsen beschikbaar",
+    "status": "cancelled",
+    "oorzaak_categorieen": [
+      "Personeel",
+      "Logistiek"
+    ],
+    "oorzaak_raw": "Cause: Personeel, Logistiek",
+    "terminus_alert": null,
+    "advies": null,
+    "haltes": [
+      {
+        "halte_id": "NL:S:37223552",
+        "halte_naam": "De Vlinder",
+        "geplande_tijd": "13:22",
+        "vertraging_min": 0,
+        "status": "cancelled",
+        "vertrokken": false,
+        "realtime": false,
+        "platform": "Perron E",
+        "bestemming": "Zaandam ZMC"
+      }
+    ],
+    "eerste_tijd": "13:22",
+    "dagdeel": "dal",
+    "bijgewerkt": "2026-12-14 11:00:56",
+    "eerst_gezien": "2026-12-14 11:00:56"
+  },
+  {
+    "id": "EBS:1394:1084_2026-12-14",
+    "journey_id": "EBS:1394:1084",
+    "datum": "2026-12-14",
+    "lijn": "394",
+    "lijnkleur": "#e1251b",
+    "categorie": "R-net",
+    "product_label": "MeerPlus",
+    "drukte_icoon": "crowd1.svg",
+    "drukte_omschrijving": "Zitplaatsen beschikbaar",
+    "status": "cancelled",
+    "oorzaak_categorieen": [
+      "Personeel",
+      "Logistiek"
+    ],
+    "oorzaak_raw": "Cause: Personeel, Logistiek",
+    "terminus_alert": "Terminates at Weerpad/Wachterstraat",
+    "advies": null,
+    "haltes": [
+      {
+        "halte_id": "NL:S:37220130",
+        "halte_naam": "Station Zaandam (Provincialeweg)",
+        "geplande_tijd": "13:07",
+        "vertraging_min": 0,
+        "status": "gereden",
+        "vertrokken": false,
+        "realtime": true,
+        "platform": "Perron C",
+        "bestemming": "Amsterdam Noorderpark"
+      },
+      {
+        "halte_id": "NL:S:37223552",
+        "halte_naam": "De Vlinder",
+        "geplande_tijd": "13:27",
+        "vertraging_min": 0,
+        "status": "cancelled",
+        "vertrokken": false,
+        "realtime": false,
+        "platform": "Perron C",
+        "bestemming": "Amsterdam Noorderpark"
+      }
+    ],
+    "eerste_tijd": "13:07",
+    "dagdeel": "dal",
+    "bijgewerkt": "2026-12-14 11:00:56",
+    "eerst_gezien": "2026-12-14 11:00:56"
+  },
+  {
     "id": "EBS:1100:1063_2026-12-14",
     "journey_id": "EBS:1100:1063",
     "datum": "2026-12-14",
@@ -43,77 +126,8 @@
     ],
     "eerste_tijd": "12:42",
     "dagdeel": "dal",
-    "bijgewerkt": "2026-12-14 10:50:40",
+    "bijgewerkt": "2026-12-14 11:00:56",
     "eerst_gezien": "2026-12-14 10:20:37"
-  },
-  {
-    "id": "EBS:1111:1067_2026-12-14",
-    "journey_id": "EBS:1111:1067",
-    "datum": "2026-12-14",
-    "lijn": "111",
-    "lijnkleur": "#004899",
-    "categorie": "M-net",
-    "product_label": "MeerPlus",
-    "drukte_icoon": "crowd1.svg",
-    "drukte_omschrijving": "Zitplaatsen beschikbaar",
-    "status": "cancelled",
-    "oorzaak_categorieen": [
-      "Personeel",
-      "Logistiek"
-    ],
-    "oorzaak_raw": "Cause: Personeel, Logistiek",
-    "terminus_alert": null,
-    "advies": null,
-    "haltes": [
-      {
-        "halte_id": "NL:S:37220130",
-        "halte_naam": "Station Zaandam (Provincialeweg)",
-        "geplande_tijd": "11:58",
-        "vertraging_min": 0,
-        "status": "cancelled",
-        "vertrokken": false,
-        "realtime": false,
-        "platform": "Perron D",
-        "bestemming": "Marken"
-      },
-      {
-        "halte_id": "NL:S:37223860",
-        "halte_naam": "Gedempte Gracht",
-        "geplande_tijd": "12:00",
-        "vertraging_min": 0,
-        "status": "cancelled",
-        "vertrokken": false,
-        "realtime": false,
-        "platform": null,
-        "bestemming": "Marken"
-      },
-      {
-        "halte_id": "NL:S:37223552",
-        "halte_naam": "De Vlinder",
-        "geplande_tijd": "12:17",
-        "vertraging_min": 0,
-        "status": "cancelled",
-        "vertrokken": false,
-        "realtime": false,
-        "platform": "Perron E",
-        "bestemming": "Marken"
-      },
-      {
-        "halte_id": "NL:S:30001305",
-        "halte_naam": "Amsterdam, Busstation Station Noord",
-        "geplande_tijd": "12:42",
-        "vertraging_min": 0,
-        "status": "cancelled",
-        "vertrokken": false,
-        "realtime": false,
-        "platform": "Perron A1",
-        "bestemming": "Marken"
-      }
-    ],
-    "eerste_tijd": "11:58",
-    "dagdeel": "dal",
-    "bijgewerkt": "2026-12-14 10:50:40",
-    "eerst_gezien": "2026-12-14 09:30:50"
   },
   {
     "id": "EBS:1394:1065_2026-12-14",
@@ -232,7 +246,7 @@
         "halte_id": "NL:S:37220130",
         "halte_naam": "Station Zaandam (Provincialeweg)",
         "geplande_tijd": "11:22",
-        "vertraging_min": 27,
+        "vertraging_min": 38,
         "status": "cancelled",
         "vertrokken": false,
         "realtime": false,
@@ -243,7 +257,7 @@
         "halte_id": "NL:S:37223860",
         "halte_naam": "Gedempte Gracht",
         "geplande_tijd": "11:24",
-        "vertraging_min": 26,
+        "vertraging_min": 37,
         "status": "cancelled",
         "vertrokken": false,
         "realtime": false,
@@ -254,7 +268,7 @@
         "halte_id": "NL:S:37221160",
         "halte_naam": "Zaanse Schans",
         "geplande_tijd": "11:42",
-        "vertraging_min": 17,
+        "vertraging_min": 28,
         "status": "cancelled",
         "vertrokken": false,
         "realtime": false,
@@ -265,7 +279,7 @@
         "halte_id": "NL:S:37320410",
         "halte_naam": "Assendelft/Krommenie-Assendelft, Rangeerder",
         "geplande_tijd": "12:15",
-        "vertraging_min": 3,
+        "vertraging_min": 14,
         "status": "cancelled",
         "vertrokken": false,
         "realtime": false,
@@ -275,7 +289,7 @@
     ],
     "eerste_tijd": "11:22",
     "dagdeel": "dal",
-    "bijgewerkt": "2026-12-14 10:50:40",
+    "bijgewerkt": "2026-12-14 11:00:56",
     "eerst_gezien": "2026-12-14 09:00:59"
   },
   {
