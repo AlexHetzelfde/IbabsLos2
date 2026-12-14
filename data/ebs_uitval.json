@@ -1,5 +1,41 @@
 [
   {
+    "id": "EBS:1100:1063_2026-12-14",
+    "journey_id": "EBS:1100:1063",
+    "datum": "2026-12-14",
+    "lijn": "100",
+    "lijnkleur": "#004899",
+    "categorie": "M-net",
+    "product_label": "MeerPlus",
+    "drukte_icoon": "crowd1.svg",
+    "drukte_omschrijving": "Zitplaatsen beschikbaar",
+    "status": "cancelled",
+    "oorzaak_categorieen": [
+      "Personeel",
+      "Logistiek"
+    ],
+    "oorzaak_raw": "Cause: Personeel, Logistiek",
+    "terminus_alert": null,
+    "advies": null,
+    "haltes": [
+      {
+        "halte_id": "NL:S:30001305",
+        "halte_naam": "Amsterdam, Busstation Station Noord",
+        "geplande_tijd": "12:42",
+        "vertraging_min": 0,
+        "status": "cancelled",
+        "vertrokken": false,
+        "realtime": false,
+        "platform": "Perron A4",
+        "bestemming": "Purmerend Overwhere"
+      }
+    ],
+    "eerste_tijd": "12:42",
+    "dagdeel": "dal",
+    "bijgewerkt": "2026-12-14 10:20:37",
+    "eerst_gezien": "2026-12-14 10:20:37"
+  },
+  {
     "id": "EBS:1111:1067_2026-12-14",
     "journey_id": "EBS:1111:1067",
     "datum": "2026-12-14",
@@ -50,11 +86,22 @@
         "realtime": false,
         "platform": "Perron E",
         "bestemming": "Marken"
+      },
+      {
+        "halte_id": "NL:S:30001305",
+        "halte_naam": "Amsterdam, Busstation Station Noord",
+        "geplande_tijd": "12:42",
+        "vertraging_min": 0,
+        "status": "cancelled",
+        "vertrokken": false,
+        "realtime": false,
+        "platform": "Perron A1",
+        "bestemming": "Marken"
       }
     ],
     "eerste_tijd": "11:58",
     "dagdeel": "dal",
-    "bijgewerkt": "2026-12-14 10:10:39",
+    "bijgewerkt": "2026-12-14 10:20:37",
     "eerst_gezien": "2026-12-14 09:30:50"
   },
   {
@@ -90,7 +137,7 @@
     ],
     "eerste_tijd": "11:50",
     "dagdeel": "dal",
-    "bijgewerkt": "2026-12-14 10:10:39",
+    "bijgewerkt": "2026-12-14 10:20:37",
     "eerst_gezien": "2026-12-14 09:30:50"
   },
   {
@@ -126,7 +173,7 @@
     ],
     "eerste_tijd": "11:47",
     "dagdeel": "dal",
-    "bijgewerkt": "2026-12-14 10:10:39",
+    "bijgewerkt": "2026-12-14 10:20:37",
     "eerst_gezien": "2026-12-14 09:30:50"
   },
   {
@@ -184,7 +231,7 @@
     ],
     "eerste_tijd": "11:26",
     "dagdeel": "dal",
-    "bijgewerkt": "2026-12-14 10:10:39",
+    "bijgewerkt": "2026-12-14 10:20:37",
     "eerst_gezien": "2026-12-14 09:00:59"
   },
   {
@@ -253,7 +300,7 @@
     ],
     "eerste_tijd": "11:22",
     "dagdeel": "dal",
-    "bijgewerkt": "2026-12-14 10:10:39",
+    "bijgewerkt": "2026-12-14 10:20:37",
     "eerst_gezien": "2026-12-14 09:00:59"
   },
   {
