@@ -1,5 +1,41 @@
 [
   {
+    "id": "EBS:1800:1003_2026-12-14",
+    "journey_id": "EBS:1800:1003",
+    "datum": "2026-12-14",
+    "lijn": "800",
+    "lijnkleur": "#f39200",
+    "categorie": "M-net",
+    "product_label": "MeerPlus",
+    "drukte_icoon": null,
+    "drukte_omschrijving": null,
+    "status": "cancelled",
+    "oorzaak_categorieen": [
+      "Personeel",
+      "Logistiek"
+    ],
+    "oorzaak_raw": "Cause: Personeel, Logistiek",
+    "terminus_alert": null,
+    "advies": null,
+    "haltes": [
+      {
+        "halte_id": "NL:S:37221160",
+        "halte_naam": "Zaanse Schans",
+        "geplande_tijd": "10:27",
+        "vertraging_min": 0,
+        "status": "cancelled",
+        "vertrokken": false,
+        "realtime": false,
+        "platform": null,
+        "bestemming": "Amsterdam Centraal"
+      }
+    ],
+    "eerste_tijd": "10:27",
+    "dagdeel": "dal",
+    "bijgewerkt": "2026-12-14 08:00:56",
+    "eerst_gezien": "2026-12-14 08:00:56"
+  },
+  {
     "id": "EBS:1111:1040_2026-12-14",
     "journey_id": "EBS:1111:1040",
     "datum": "2026-12-14",
@@ -43,7 +79,7 @@
     ],
     "eerste_tijd": "10:04",
     "dagdeel": "dal",
-    "bijgewerkt": "2026-12-14 07:50:39",
+    "bijgewerkt": "2026-12-14 08:00:56",
     "eerst_gezien": "2026-12-14 07:40:37"
   },
   {
@@ -79,7 +115,7 @@
     ],
     "eerste_tijd": "09:52",
     "dagdeel": "dal",
-    "bijgewerkt": "2026-12-14 07:50:39",
+    "bijgewerkt": "2026-12-14 08:00:56",
     "eerst_gezien": "2026-12-14 07:31:10"
   },
   {
@@ -126,7 +162,7 @@
     ],
     "eerste_tijd": "09:46",
     "dagdeel": "dal",
-    "bijgewerkt": "2026-12-14 07:50:39",
+    "bijgewerkt": "2026-12-14 08:00:56",
     "eerst_gezien": "2026-12-14 07:20:37"
   },
   {
@@ -173,7 +209,7 @@
     ],
     "eerste_tijd": "09:27",
     "dagdeel": "dal",
-    "bijgewerkt": "2026-12-14 07:50:39",
+    "bijgewerkt": "2026-12-14 08:00:56",
     "eerst_gezien": "2026-12-14 07:01:08"
   },
   {
@@ -220,7 +256,7 @@
     ],
     "eerste_tijd": "09:19",
     "dagdeel": "dal",
-    "bijgewerkt": "2026-12-14 07:50:39",
+    "bijgewerkt": "2026-12-14 08:00:56",
     "eerst_gezien": "2026-12-14 07:50:39"
   },
   {
@@ -267,7 +303,7 @@
     ],
     "eerste_tijd": "09:00",
     "dagdeel": "dal",
-    "bijgewerkt": "2026-12-14 07:50:39",
+    "bijgewerkt": "2026-12-14 08:00:56",
     "eerst_gezien": "2026-12-14 06:30:53"
   },
   {
@@ -351,17 +387,17 @@
         "halte_id": "NL:S:37223552",
         "halte_naam": "De Vlinder",
         "geplande_tijd": "09:02",
-        "vertraging_min": 0,
+        "vertraging_min": 2,
         "status": "gereden",
         "vertrokken": false,
-        "realtime": true,
+        "realtime": false,
         "platform": "Perron E",
         "bestemming": "Amsterdam Noord"
       }
     ],
     "eerste_tijd": "08:45",
     "dagdeel": "ochtendspits",
-    "bijgewerkt": "2026-12-14 07:50:39",
+    "bijgewerkt": "2026-12-14 08:00:56",
     "eerst_gezien": "2026-12-14 06:20:37"
   },
   {
@@ -387,7 +423,7 @@
         "halte_id": "NL:S:37220130",
         "halte_naam": "Station Zaandam (Provincialeweg)",
         "geplande_tijd": "08:30",
-        "vertraging_min": 20,
+        "vertraging_min": 30,
         "status": "cancelled",
         "vertrokken": false,
         "realtime": false,
@@ -398,7 +434,7 @@
         "halte_id": "NL:S:37223860",
         "halte_naam": "Gedempte Gracht",
         "geplande_tijd": "08:32",
-        "vertraging_min": 18,
+        "vertraging_min": 28,
         "status": "cancelled",
         "vertrokken": false,
         "realtime": false,
@@ -409,7 +445,7 @@
         "halte_id": "NL:S:37223552",
         "halte_naam": "De Vlinder",
         "geplande_tijd": "08:47",
-        "vertraging_min": 9,
+        "vertraging_min": 19,
         "status": "cancelled",
         "vertrokken": false,
         "realtime": false,
@@ -420,7 +456,7 @@
         "halte_id": "NL:S:30001305",
         "halte_naam": "Amsterdam, Busstation Station Noord",
         "geplande_tijd": "09:13",
-        "vertraging_min": 0,
+        "vertraging_min": 7,
         "status": "cancelled",
         "vertrokken": false,
         "realtime": false,
@@ -430,7 +466,7 @@
     ],
     "eerste_tijd": "08:30",
     "dagdeel": "ochtendspits",
-    "bijgewerkt": "2026-12-14 07:50:39",
+    "bijgewerkt": "2026-12-14 08:00:56",
     "eerst_gezien": "2026-12-14 06:00:56"
   },
   {
