@@ -1,5 +1,41 @@
 [
   {
+    "id": "EBS:1104:1119_2026-12-14",
+    "journey_id": "EBS:1104:1119",
+    "datum": "2026-12-14",
+    "lijn": "104",
+    "lijnkleur": "#004899",
+    "categorie": "M-net",
+    "product_label": "MeerPlus",
+    "drukte_icoon": null,
+    "drukte_omschrijving": null,
+    "status": "cancelled",
+    "oorzaak_categorieen": [
+      "Materieel",
+      "Storing"
+    ],
+    "oorzaak_raw": "Cause: Materieel, Storing",
+    "terminus_alert": null,
+    "advies": null,
+    "haltes": [
+      {
+        "halte_id": "NL:S:30001305",
+        "halte_naam": "Amsterdam, Busstation Station Noord",
+        "geplande_tijd": "19:08",
+        "vertraging_min": 0,
+        "status": "cancelled",
+        "vertrokken": false,
+        "realtime": false,
+        "platform": "Perron A4",
+        "bestemming": "Purmerend De Purmer"
+      }
+    ],
+    "eerste_tijd": "19:08",
+    "dagdeel": "avond",
+    "bijgewerkt": "2026-12-14 16:40:45",
+    "eerst_gezien": "2026-12-14 16:40:45"
+  },
+  {
     "id": "EBS:1391:1131_2026-12-14",
     "journey_id": "EBS:1391:1131",
     "datum": "2026-12-14",
@@ -7,8 +43,8 @@
     "lijnkleur": "#e1251b",
     "categorie": "R-net",
     "product_label": "MeerPlus",
-    "drukte_icoon": "crowd0.svg",
-    "drukte_omschrijving": "leeg",
+    "drukte_icoon": "crowd1.svg",
+    "drukte_omschrijving": "Zitplaatsen beschikbaar",
     "status": "cancelled",
     "oorzaak_categorieen": [
       "Personeel",
@@ -28,11 +64,22 @@
         "realtime": false,
         "platform": null,
         "bestemming": "Amsterdam Centraal"
+      },
+      {
+        "halte_id": "NL:S:37223552",
+        "halte_naam": "De Vlinder",
+        "geplande_tijd": "19:04",
+        "vertraging_min": 0,
+        "status": "cancelled",
+        "vertrokken": false,
+        "realtime": false,
+        "platform": "Perron C",
+        "bestemming": "Amsterdam Centraal"
       }
     ],
     "eerste_tijd": "18:45",
     "dagdeel": "avondspits",
-    "bijgewerkt": "2026-12-14 16:31:01",
+    "bijgewerkt": "2026-12-14 16:40:45",
     "eerst_gezien": "2026-12-14 16:10:43"
   },
   {
@@ -68,7 +115,7 @@
     ],
     "eerste_tijd": "18:38",
     "dagdeel": "avondspits",
-    "bijgewerkt": "2026-12-14 16:31:01",
+    "bijgewerkt": "2026-12-14 16:40:45",
     "eerst_gezien": "2026-12-14 16:10:43"
   },
   {
@@ -104,7 +151,7 @@
     ],
     "eerste_tijd": "18:35",
     "dagdeel": "avondspits",
-    "bijgewerkt": "2026-12-14 16:31:01",
+    "bijgewerkt": "2026-12-14 16:40:45",
     "eerst_gezien": "2026-12-14 16:10:43"
   },
   {
@@ -140,7 +187,7 @@
     ],
     "eerste_tijd": "18:23",
     "dagdeel": "avondspits",
-    "bijgewerkt": "2026-12-14 16:31:01",
+    "bijgewerkt": "2026-12-14 16:40:45",
     "eerst_gezien": "2026-12-14 16:01:00"
   },
   {
@@ -176,7 +223,7 @@
     ],
     "eerste_tijd": "18:18",
     "dagdeel": "avondspits",
-    "bijgewerkt": "2026-12-14 16:31:01",
+    "bijgewerkt": "2026-12-14 16:40:45",
     "eerst_gezien": "2026-12-14 15:50:38"
   },
   {
@@ -234,7 +281,7 @@
     ],
     "eerste_tijd": "18:15",
     "dagdeel": "avondspits",
-    "bijgewerkt": "2026-12-14 16:31:01",
+    "bijgewerkt": "2026-12-14 16:40:45",
     "eerst_gezien": "2026-12-14 15:50:38"
   },
   {
@@ -270,7 +317,7 @@
     ],
     "eerste_tijd": "18:12",
     "dagdeel": "avondspits",
-    "bijgewerkt": "2026-12-14 16:31:01",
+    "bijgewerkt": "2026-12-14 16:40:45",
     "eerst_gezien": "2026-12-14 15:40:38"
   },
   {
@@ -317,7 +364,7 @@
     ],
     "eerste_tijd": "17:50",
     "dagdeel": "avondspits",
-    "bijgewerkt": "2026-12-14 16:31:01",
+    "bijgewerkt": "2026-12-14 16:40:45",
     "eerst_gezien": "2026-12-14 15:40:38"
   },
   {
@@ -353,7 +400,7 @@
     ],
     "eerste_tijd": "17:46",
     "dagdeel": "avondspits",
-    "bijgewerkt": "2026-12-14 16:31:01",
+    "bijgewerkt": "2026-12-14 16:40:45",
     "eerst_gezien": "2026-12-14 15:20:42"
   },
   {
@@ -400,8 +447,8 @@
     "lijnkleur": "#004899",
     "categorie": "M-net",
     "product_label": "MeerPlus",
-    "drukte_icoon": "crowd1.svg",
-    "drukte_omschrijving": "Zitplaatsen beschikbaar",
+    "drukte_icoon": null,
+    "drukte_omschrijving": null,
     "status": "cancelled",
     "oorzaak_categorieen": [
       "Materieel",
@@ -436,7 +483,7 @@
     ],
     "eerste_tijd": "17:36",
     "dagdeel": "avondspits",
-    "bijgewerkt": "2026-12-14 16:31:01",
+    "bijgewerkt": "2026-12-14 16:40:45",
     "eerst_gezien": "2026-12-14 15:40:38"
   },
   {
@@ -494,7 +541,7 @@
     ],
     "eerste_tijd": "17:34",
     "dagdeel": "avondspits",
-    "bijgewerkt": "2026-12-14 16:31:01",
+    "bijgewerkt": "2026-12-14 16:40:45",
     "eerst_gezien": "2026-12-14 16:01:00"
   },
   {
@@ -552,7 +599,7 @@
     ],
     "eerste_tijd": "17:25",
     "dagdeel": "avondspits",
-    "bijgewerkt": "2026-12-14 16:31:01",
+    "bijgewerkt": "2026-12-14 16:40:45",
     "eerst_gezien": "2026-12-14 16:10:43"
   },
   {
@@ -621,7 +668,7 @@
     ],
     "eerste_tijd": "17:18",
     "dagdeel": "avondspits",
-    "bijgewerkt": "2026-12-14 16:31:01",
+    "bijgewerkt": "2026-12-14 16:40:45",
     "eerst_gezien": "2026-12-14 14:50:38"
   },
   {
@@ -668,7 +715,7 @@
     ],
     "eerste_tijd": "17:18",
     "dagdeel": "avondspits",
-    "bijgewerkt": "2026-12-14 16:31:01",
+    "bijgewerkt": "2026-12-14 16:40:45",
     "eerst_gezien": "2026-12-14 14:50:38"
   },
   {
@@ -773,7 +820,7 @@
     ],
     "eerste_tijd": "17:17",
     "dagdeel": "avondspits",
-    "bijgewerkt": "2026-12-14 16:31:01",
+    "bijgewerkt": "2026-12-14 16:40:45",
     "eerst_gezien": "2026-12-14 15:40:38"
   },
   {
@@ -1217,7 +1264,7 @@
         "halte_id": "NL:S:37223552",
         "halte_naam": "De Vlinder",
         "geplande_tijd": "15:12",
-        "vertraging_min": 141,
+        "vertraging_min": 151,
         "status": "cancelled",
         "vertrokken": false,
         "realtime": false,
@@ -1227,7 +1274,7 @@
     ],
     "eerste_tijd": "15:12",
     "dagdeel": "dal",
-    "bijgewerkt": "2026-12-14 16:31:01",
+    "bijgewerkt": "2026-12-14 16:40:45",
     "eerst_gezien": "2026-12-14 12:50:43"
   },
   {
