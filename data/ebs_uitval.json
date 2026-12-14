@@ -1,5 +1,63 @@
 [
   {
+    "id": "EBS:1101:1050_2026-12-14",
+    "journey_id": "EBS:1101:1050",
+    "datum": "2026-12-14",
+    "lijn": "101",
+    "lijnkleur": "#004899",
+    "categorie": "M-net",
+    "product_label": "MeerPlus",
+    "drukte_icoon": null,
+    "drukte_omschrijving": null,
+    "status": "cancelled",
+    "oorzaak_categorieen": [
+      "Materieel",
+      "Storing"
+    ],
+    "oorzaak_raw": "Cause: Materieel, Storing",
+    "terminus_alert": null,
+    "advies": null,
+    "haltes": [
+      {
+        "halte_id": "NL:S:37403640",
+        "halte_naam": "Purmerend, Neckerstraat",
+        "geplande_tijd": "19:12",
+        "vertraging_min": 0,
+        "status": "cancelled",
+        "vertrokken": false,
+        "realtime": false,
+        "platform": null,
+        "bestemming": "Ringlijn Purmerend"
+      },
+      {
+        "halte_id": "NL:S:37400100",
+        "halte_naam": "Purmerend, Busstation Tramplein",
+        "geplande_tijd": "19:20",
+        "vertraging_min": 0,
+        "status": "cancelled",
+        "vertrokken": false,
+        "realtime": false,
+        "platform": "Perron A",
+        "bestemming": "Ringlijn Purmerend"
+      },
+      {
+        "halte_id": "NL:S:37402090",
+        "halte_naam": "Purmerend, Station Overwhere (Churchilllaan)",
+        "geplande_tijd": "19:29",
+        "vertraging_min": 0,
+        "status": "cancelled",
+        "vertrokken": false,
+        "realtime": false,
+        "platform": null,
+        "bestemming": "Ringlijn Purmerend"
+      }
+    ],
+    "eerste_tijd": "19:12",
+    "dagdeel": "avond",
+    "bijgewerkt": "2026-12-14 18:01:00",
+    "eerst_gezien": "2026-12-14 18:01:00"
+  },
+  {
     "id": "EBS:1104:1119_2026-12-14",
     "journey_id": "EBS:1104:1119",
     "datum": "2026-12-14",
@@ -32,7 +90,7 @@
     ],
     "eerste_tijd": "19:08",
     "dagdeel": "avond",
-    "bijgewerkt": "2026-12-14 17:50:45",
+    "bijgewerkt": "2026-12-14 18:01:00",
     "eerst_gezien": "2026-12-14 16:40:45"
   },
   {
@@ -79,7 +137,7 @@
     ],
     "eerste_tijd": "18:45",
     "dagdeel": "avondspits",
-    "bijgewerkt": "2026-12-14 17:50:45",
+    "bijgewerkt": "2026-12-14 18:01:00",
     "eerst_gezien": "2026-12-14 16:10:43"
   },
   {
