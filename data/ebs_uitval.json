@@ -1,5 +1,41 @@
 [
   {
+    "id": "EBS:1112:1101_2026-12-15",
+    "journey_id": "EBS:1112:1101",
+    "datum": "2026-12-15",
+    "lijn": "112",
+    "lijnkleur": "#004899",
+    "categorie": "M-net",
+    "product_label": "MeerPlus",
+    "drukte_icoon": "crowd1.svg",
+    "drukte_omschrijving": "Zitplaatsen beschikbaar",
+    "status": "cancelled",
+    "oorzaak_categorieen": [
+      "Personeel",
+      "Logistiek"
+    ],
+    "oorzaak_raw": "Cause: Personeel, Logistiek",
+    "terminus_alert": null,
+    "advies": null,
+    "haltes": [
+      {
+        "halte_id": "NL:S:30001305",
+        "halte_naam": "Amsterdam, Busstation Station Noord",
+        "geplande_tijd": "20:49",
+        "vertraging_min": 0,
+        "status": "cancelled",
+        "vertrokken": false,
+        "realtime": false,
+        "platform": "Perron A2",
+        "bestemming": "Volendam-Edam"
+      }
+    ],
+    "eerste_tijd": "20:49",
+    "dagdeel": "avond",
+    "bijgewerkt": "2026-12-15 18:20:39",
+    "eerst_gezien": "2026-12-15 18:20:39"
+  },
+  {
     "id": "EBS:1104:1124_2026-12-15",
     "journey_id": "EBS:1104:1124",
     "datum": "2026-12-15",
@@ -32,7 +68,7 @@
     ],
     "eerste_tijd": "19:52",
     "dagdeel": "avond",
-    "bijgewerkt": "2026-12-15 18:10:43",
+    "bijgewerkt": "2026-12-15 18:20:39",
     "eerst_gezien": "2026-12-15 17:31:12"
   },
   {
