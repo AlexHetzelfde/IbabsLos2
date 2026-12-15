@@ -1,5 +1,41 @@
 [
   {
+    "id": "EBS:1067:1040_2026-12-15",
+    "journey_id": "EBS:1067:1040",
+    "datum": "2026-12-15",
+    "lijn": "67",
+    "lijnkleur": "#004899",
+    "categorie": "M-net",
+    "product_label": "MeerPlus",
+    "drukte_icoon": "crowd1.svg",
+    "drukte_omschrijving": "Zitplaatsen beschikbaar",
+    "status": "cancelled",
+    "oorzaak_categorieen": [
+      "Materieel",
+      "Logistiek"
+    ],
+    "oorzaak_raw": "Cause: Materieel, Logistiek",
+    "terminus_alert": null,
+    "advies": null,
+    "haltes": [
+      {
+        "halte_id": "NL:S:37220130",
+        "halte_naam": "Station Zaandam (Provincialeweg)",
+        "geplande_tijd": "16:16",
+        "vertraging_min": 0,
+        "status": "cancelled",
+        "vertrokken": false,
+        "realtime": false,
+        "platform": "Perron A",
+        "bestemming": "Purmerend via Wormerveer"
+      }
+    ],
+    "eerste_tijd": "16:16",
+    "dagdeel": "avondspits",
+    "bijgewerkt": "2026-12-15 14:50:38",
+    "eerst_gezien": "2026-12-15 14:50:38"
+  },
+  {
     "id": "EBS:1101:1036_2026-12-15",
     "journey_id": "EBS:1101:1036",
     "datum": "2026-12-15",
@@ -65,7 +101,7 @@
     ],
     "eerste_tijd": "15:18",
     "dagdeel": "dal",
-    "bijgewerkt": "2026-12-15 14:40:47",
+    "bijgewerkt": "2026-12-15 14:50:38",
     "eerst_gezien": "2026-12-15 14:10:40"
   },
   {
@@ -91,9 +127,9 @@
         "halte_id": "NL:S:37223860",
         "halte_naam": "Gedempte Gracht",
         "geplande_tijd": "15:16",
-        "vertraging_min": 31,
+        "vertraging_min": 33,
         "status": "gereden",
-        "vertrokken": false,
+        "vertrokken": true,
         "realtime": false,
         "platform": null,
         "bestemming": "Zaandijk Rooswijk"
@@ -102,7 +138,7 @@
         "halte_id": "NL:S:37220130",
         "halte_naam": "Station Zaandam (Provincialeweg)",
         "geplande_tijd": "15:22",
-        "vertraging_min": 28,
+        "vertraging_min": 31,
         "status": "cancelled",
         "vertrokken": false,
         "realtime": false,
@@ -112,7 +148,7 @@
     ],
     "eerste_tijd": "15:16",
     "dagdeel": "dal",
-    "bijgewerkt": "2026-12-15 14:40:47",
+    "bijgewerkt": "2026-12-15 14:50:38",
     "eerst_gezien": "2026-12-15 14:40:47"
   },
   {
