@@ -1,5 +1,41 @@
 [
   {
+    "id": "EBS:1395:1111_2026-12-15",
+    "journey_id": "EBS:1395:1111",
+    "datum": "2026-12-15",
+    "lijn": "395",
+    "lijnkleur": "#e1251b",
+    "categorie": "R-net",
+    "product_label": "MeerPlus",
+    "drukte_icoon": "crowd1.svg",
+    "drukte_omschrijving": "Zitplaatsen beschikbaar",
+    "status": "cancelled",
+    "oorzaak_categorieen": [
+      "Materieel",
+      "Logistiek"
+    ],
+    "oorzaak_raw": "Cause: Materieel, Logistiek",
+    "terminus_alert": null,
+    "advies": null,
+    "haltes": [
+      {
+        "halte_id": "NL:S:37223552",
+        "halte_naam": "De Vlinder",
+        "geplande_tijd": "18:06",
+        "vertraging_min": 0,
+        "status": "cancelled",
+        "vertrokken": false,
+        "realtime": false,
+        "platform": "Perron E",
+        "bestemming": "Zaandam ZMC"
+      }
+    ],
+    "eerste_tijd": "18:06",
+    "dagdeel": "avondspits",
+    "bijgewerkt": "2026-12-15 15:40:40",
+    "eerst_gezien": "2026-12-15 15:40:40"
+  },
+  {
     "id": "EBS:1395:1112_2026-12-15",
     "journey_id": "EBS:1395:1112",
     "datum": "2026-12-15",
@@ -32,7 +68,7 @@
     ],
     "eerste_tijd": "17:35",
     "dagdeel": "avondspits",
-    "bijgewerkt": "2026-12-15 15:30:49",
+    "bijgewerkt": "2026-12-15 15:40:40",
     "eerst_gezien": "2026-12-15 15:20:40"
   },
   {
@@ -68,7 +104,7 @@
     ],
     "eerste_tijd": "17:06",
     "dagdeel": "avondspits",
-    "bijgewerkt": "2026-12-15 15:30:49",
+    "bijgewerkt": "2026-12-15 15:40:40",
     "eerst_gezien": "2026-12-15 15:20:40"
   },
   {
@@ -104,7 +140,7 @@
     ],
     "eerste_tijd": "16:46",
     "dagdeel": "avondspits",
-    "bijgewerkt": "2026-12-15 15:30:49",
+    "bijgewerkt": "2026-12-15 15:40:40",
     "eerst_gezien": "2026-12-15 15:01:03"
   },
   {
@@ -178,6 +214,53 @@
     "dagdeel": "avondspits",
     "bijgewerkt": "2026-12-15 15:10:40",
     "eerst_gezien": "2026-12-15 14:50:38"
+  },
+  {
+    "id": "EBS:1069:1042_2026-12-15",
+    "journey_id": "EBS:1069:1042",
+    "datum": "2026-12-15",
+    "lijn": "69",
+    "lijnkleur": "#004899",
+    "categorie": "M-net",
+    "product_label": "MeerPlus",
+    "drukte_icoon": "crowd1.svg",
+    "drukte_omschrijving": "Zitplaatsen beschikbaar",
+    "status": "cancelled",
+    "oorzaak_categorieen": [
+      "Verkeer",
+      "Vertraging"
+    ],
+    "oorzaak_raw": "Cause: Verkeer, Vertraging",
+    "terminus_alert": null,
+    "advies": null,
+    "haltes": [
+      {
+        "halte_id": "NL:S:37221160",
+        "halte_naam": "Zaanse Schans",
+        "geplande_tijd": "16:09",
+        "vertraging_min": 36,
+        "status": "cancelled",
+        "vertrokken": false,
+        "realtime": false,
+        "platform": null,
+        "bestemming": "Assendelft"
+      },
+      {
+        "halte_id": "NL:S:37320410",
+        "halte_naam": "Assendelft/Krommenie-Assendelft, Rangeerder",
+        "geplande_tijd": "16:45",
+        "vertraging_min": 19,
+        "status": "cancelled",
+        "vertrokken": false,
+        "realtime": false,
+        "platform": null,
+        "bestemming": "Assendelft"
+      }
+    ],
+    "eerste_tijd": "16:09",
+    "dagdeel": "avondspits",
+    "bijgewerkt": "2026-12-15 15:40:40",
+    "eerst_gezien": "2026-12-15 15:40:40"
   },
   {
     "id": "EBS:1101:1036_2026-12-15",
