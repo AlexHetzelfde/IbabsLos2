@@ -1,5 +1,41 @@
 [
   {
+    "id": "EBS:1276:1010_2026-12-15",
+    "journey_id": "EBS:1276:1010",
+    "datum": "2026-12-15",
+    "lijn": "276",
+    "lijnkleur": "#004899",
+    "categorie": "M-net",
+    "product_label": "MeerPlus",
+    "drukte_icoon": "crowd1.svg",
+    "drukte_omschrijving": "Zitplaatsen beschikbaar",
+    "status": "cancelled",
+    "oorzaak_categorieen": [
+      "Materieel",
+      "Logistiek"
+    ],
+    "oorzaak_raw": "Cause: Materieel, Logistiek",
+    "terminus_alert": null,
+    "advies": null,
+    "haltes": [
+      {
+        "halte_id": "NL:S:37402090",
+        "halte_naam": "Purmerend, Station Overwhere (Churchilllaan)",
+        "geplande_tijd": "18:35",
+        "vertraging_min": 0,
+        "status": "cancelled",
+        "vertrokken": false,
+        "realtime": false,
+        "platform": null,
+        "bestemming": "Purmerend Overwhere"
+      }
+    ],
+    "eerste_tijd": "18:35",
+    "dagdeel": "avondspits",
+    "bijgewerkt": "2026-12-15 16:30:51",
+    "eerst_gezien": "2026-12-15 16:30:51"
+  },
+  {
     "id": "EBS:1391:1127_2026-12-15",
     "journey_id": "EBS:1391:1127",
     "datum": "2026-12-15",
@@ -32,7 +68,7 @@
     ],
     "eerste_tijd": "18:33",
     "dagdeel": "avondspits",
-    "bijgewerkt": "2026-12-15 16:20:39",
+    "bijgewerkt": "2026-12-15 16:30:51",
     "eerst_gezien": "2026-12-15 16:10:43"
   },
   {
@@ -68,7 +104,7 @@
     ],
     "eerste_tijd": "18:06",
     "dagdeel": "avondspits",
-    "bijgewerkt": "2026-12-15 16:20:39",
+    "bijgewerkt": "2026-12-15 16:30:51",
     "eerst_gezien": "2026-12-15 15:40:40"
   },
   {
@@ -104,8 +140,44 @@
     ],
     "eerste_tijd": "17:49",
     "dagdeel": "avondspits",
-    "bijgewerkt": "2026-12-15 16:20:39",
+    "bijgewerkt": "2026-12-15 16:30:51",
     "eerst_gezien": "2026-12-15 16:01:05"
+  },
+  {
+    "id": "EBS:1273:1004_2026-12-15",
+    "journey_id": "EBS:1273:1004",
+    "datum": "2026-12-15",
+    "lijn": "273",
+    "lijnkleur": "#004899",
+    "categorie": "Bus",
+    "product_label": "MeerPlus",
+    "drukte_icoon": null,
+    "drukte_omschrijving": null,
+    "status": "cancelled",
+    "oorzaak_categorieen": [
+      "Materieel",
+      "Logistiek"
+    ],
+    "oorzaak_raw": "Cause: Materieel, Logistiek",
+    "terminus_alert": null,
+    "advies": null,
+    "haltes": [
+      {
+        "halte_id": "NL:S:38491011",
+        "halte_naam": "Edam, Busstation",
+        "geplande_tijd": "17:39",
+        "vertraging_min": 0,
+        "status": "cancelled",
+        "vertrokken": false,
+        "realtime": false,
+        "platform": "Perron C",
+        "bestemming": "Volendam"
+      }
+    ],
+    "eerste_tijd": "17:39",
+    "dagdeel": "avondspits",
+    "bijgewerkt": "2026-12-15 16:30:51",
+    "eerst_gezien": "2026-12-15 16:30:51"
   },
   {
     "id": "EBS:1395:1112_2026-12-15",
@@ -140,8 +212,44 @@
     ],
     "eerste_tijd": "17:35",
     "dagdeel": "avondspits",
-    "bijgewerkt": "2026-12-15 16:20:39",
+    "bijgewerkt": "2026-12-15 16:30:51",
     "eerst_gezien": "2026-12-15 15:20:40"
+  },
+  {
+    "id": "EBS:1370:1108_2026-12-15",
+    "journey_id": "EBS:1370:1108",
+    "datum": "2026-12-15",
+    "lijn": "370",
+    "lijnkleur": "#e1251b",
+    "categorie": "R-net",
+    "product_label": "MeerPlus",
+    "drukte_icoon": "crowd0.svg",
+    "drukte_omschrijving": "leeg",
+    "status": "cancelled",
+    "oorzaak_categorieen": [
+      "Materieel",
+      "Logistiek"
+    ],
+    "oorzaak_raw": "Cause: Materieel, Logistiek",
+    "terminus_alert": null,
+    "advies": null,
+    "haltes": [
+      {
+        "halte_id": "NL:S:37400100",
+        "halte_naam": "Purmerend, Busstation Tramplein",
+        "geplande_tijd": "17:32",
+        "vertraging_min": 0,
+        "status": "cancelled",
+        "vertrokken": false,
+        "realtime": false,
+        "platform": "Perron B",
+        "bestemming": "Amsterdam Zuidoost"
+      }
+    ],
+    "eerste_tijd": "17:32",
+    "dagdeel": "avondspits",
+    "bijgewerkt": "2026-12-15 16:30:51",
+    "eerst_gezien": "2026-12-15 16:30:51"
   },
   {
     "id": "EBS:1306:1112_2026-12-15",
