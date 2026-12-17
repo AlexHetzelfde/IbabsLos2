@@ -1,5 +1,41 @@
 [
   {
+    "id": "EBS:1314:1026_2026-12-17",
+    "journey_id": "EBS:1314:1026",
+    "datum": "2026-12-17",
+    "lijn": "314",
+    "lijnkleur": "#e1251b",
+    "categorie": "R-net",
+    "product_label": "MeerPlus",
+    "drukte_icoon": "crowd2.svg",
+    "drukte_omschrijving": "Weinig zitplaatsen beschikbaar",
+    "status": "cancelled",
+    "oorzaak_categorieen": [
+      "Personeel",
+      "Logistiek"
+    ],
+    "oorzaak_raw": "Cause: Personeel, Logistiek",
+    "terminus_alert": null,
+    "advies": null,
+    "haltes": [
+      {
+        "halte_id": "NL:S:38491011",
+        "halte_naam": "Edam, Busstation",
+        "geplande_tijd": "07:59",
+        "vertraging_min": 0,
+        "status": "cancelled",
+        "vertrokken": false,
+        "realtime": false,
+        "platform": "Perron D",
+        "bestemming": "Amsterdam Centraal"
+      }
+    ],
+    "eerste_tijd": "07:59",
+    "dagdeel": "ochtendspits",
+    "bijgewerkt": "2026-12-17 05:30:46",
+    "eerst_gezien": "2026-12-17 05:30:46"
+  },
+  {
     "id": "EBS:1111:1025_2026-12-17",
     "journey_id": "EBS:1111:1025",
     "datum": "2026-12-17",
@@ -32,7 +68,7 @@
     ],
     "eerste_tijd": "07:27",
     "dagdeel": "ochtendspits",
-    "bijgewerkt": "2026-12-17 05:20:50",
+    "bijgewerkt": "2026-12-17 05:30:46",
     "eerst_gezien": "2026-12-17 05:01:02"
   }
 ]
