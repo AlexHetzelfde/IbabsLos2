@@ -1,5 +1,41 @@
 [
   {
+    "id": "EBS:1111:6049_2026-12-19",
+    "journey_id": "EBS:1111:6049",
+    "datum": "2026-12-19",
+    "lijn": "111",
+    "lijnkleur": "#004899",
+    "categorie": "M-net",
+    "product_label": "MeerPlus",
+    "drukte_icoon": "crowd1.svg",
+    "drukte_omschrijving": "Zitplaatsen beschikbaar",
+    "status": "cancelled",
+    "oorzaak_categorieen": [
+      "Personeel",
+      "Logistiek"
+    ],
+    "oorzaak_raw": "Cause: Personeel, Logistiek",
+    "terminus_alert": null,
+    "advies": null,
+    "haltes": [
+      {
+        "halte_id": "NL:S:37223552",
+        "halte_naam": "De Vlinder",
+        "geplande_tijd": "13:36",
+        "vertraging_min": 0,
+        "status": "cancelled",
+        "vertrokken": false,
+        "realtime": false,
+        "platform": "Perron A",
+        "bestemming": "Zaandam Station"
+      }
+    ],
+    "eerste_tijd": "13:36",
+    "dagdeel": "dal",
+    "bijgewerkt": "2026-12-19 11:10:48",
+    "eerst_gezien": "2026-12-19 11:10:48"
+  },
+  {
     "id": "EBS:1111:6038_2026-12-19",
     "journey_id": "EBS:1111:6038",
     "datum": "2026-12-19",
@@ -65,7 +101,7 @@
     ],
     "eerste_tijd": "11:30",
     "dagdeel": "dal",
-    "bijgewerkt": "2026-12-19 11:01:20",
+    "bijgewerkt": "2026-12-19 11:10:48",
     "eerst_gezien": "2026-12-19 09:01:01"
   },
   {
