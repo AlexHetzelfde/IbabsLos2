@@ -1,5 +1,52 @@
 [
   {
+    "id": "EBS:1111:6020_2026-12-19",
+    "journey_id": "EBS:1111:6020",
+    "datum": "2026-12-19",
+    "lijn": "111",
+    "lijnkleur": "#004899",
+    "categorie": "M-net",
+    "product_label": "MeerPlus",
+    "drukte_icoon": "crowd1.svg",
+    "drukte_omschrijving": "Zitplaatsen beschikbaar",
+    "status": "cancelled",
+    "oorzaak_categorieen": [
+      "Personeel",
+      "Logistiek"
+    ],
+    "oorzaak_raw": "Cause: Personeel, Logistiek",
+    "terminus_alert": null,
+    "advies": null,
+    "haltes": [
+      {
+        "halte_id": "NL:S:37220130",
+        "halte_naam": "Station Zaandam (Provincialeweg)",
+        "geplande_tijd": "09:15",
+        "vertraging_min": 0,
+        "status": "cancelled",
+        "vertrokken": false,
+        "realtime": false,
+        "platform": "Perron D",
+        "bestemming": "Amsterdam Noord"
+      },
+      {
+        "halte_id": "NL:S:37223860",
+        "halte_naam": "Gedempte Gracht",
+        "geplande_tijd": "09:17",
+        "vertraging_min": 0,
+        "status": "cancelled",
+        "vertrokken": false,
+        "realtime": false,
+        "platform": null,
+        "bestemming": "Amsterdam Noord"
+      }
+    ],
+    "eerste_tijd": "09:15",
+    "dagdeel": "dal",
+    "bijgewerkt": "2026-12-19 06:51:01",
+    "eerst_gezien": "2026-12-19 06:51:01"
+  },
+  {
     "id": "EBS:1308:6018_2026-12-19",
     "journey_id": "EBS:1308:6018",
     "datum": "2026-12-19",
@@ -32,7 +79,7 @@
     ],
     "eerste_tijd": "09:05",
     "dagdeel": "dal",
-    "bijgewerkt": "2026-12-19 06:40:41",
+    "bijgewerkt": "2026-12-19 06:51:01",
     "eerst_gezien": "2026-12-19 06:40:41"
   },
   {
@@ -90,7 +137,7 @@
     ],
     "eerste_tijd": "08:15",
     "dagdeel": "ochtendspits",
-    "bijgewerkt": "2026-12-19 06:40:41",
+    "bijgewerkt": "2026-12-19 06:51:01",
     "eerst_gezien": "2026-12-19 05:50:42"
   },
   {
@@ -126,7 +173,7 @@
     ],
     "eerste_tijd": "08:00",
     "dagdeel": "ochtendspits",
-    "bijgewerkt": "2026-12-19 06:40:41",
+    "bijgewerkt": "2026-12-19 06:51:01",
     "eerst_gezien": "2026-12-19 05:40:40"
   },
   {
