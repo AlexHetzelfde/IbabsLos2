@@ -43,7 +43,7 @@
     ],
     "eerste_tijd": "18:06",
     "dagdeel": "avondspits",
-    "bijgewerkt": "2026-12-19 15:50:40",
+    "bijgewerkt": "2026-12-19 16:01:00",
     "eerst_gezien": "2026-12-19 15:40:42"
   },
   {
@@ -79,7 +79,7 @@
     ],
     "eerste_tijd": "18:02",
     "dagdeel": "avondspits",
-    "bijgewerkt": "2026-12-19 15:50:40",
+    "bijgewerkt": "2026-12-19 16:01:00",
     "eerst_gezien": "2026-12-19 15:40:42"
   },
   {
@@ -126,7 +126,7 @@
     ],
     "eerste_tijd": "17:51",
     "dagdeel": "avondspits",
-    "bijgewerkt": "2026-12-19 15:50:40",
+    "bijgewerkt": "2026-12-19 16:01:00",
     "eerst_gezien": "2026-12-19 15:30:53"
   },
   {
@@ -152,7 +152,7 @@
         "halte_id": "NL:S:37220130",
         "halte_naam": "Station Zaandam (Provincialeweg)",
         "geplande_tijd": "16:43",
-        "vertraging_min": 7,
+        "vertraging_min": 17,
         "status": "cancelled",
         "vertrokken": false,
         "realtime": false,
@@ -163,7 +163,7 @@
         "halte_id": "NL:S:37223860",
         "halte_naam": "Gedempte Gracht",
         "geplande_tijd": "16:46",
-        "vertraging_min": 5,
+        "vertraging_min": 15,
         "status": "cancelled",
         "vertrokken": false,
         "realtime": false,
@@ -174,7 +174,7 @@
         "halte_id": "NL:S:37223552",
         "halte_naam": "De Vlinder",
         "geplande_tijd": "17:02",
-        "vertraging_min": 0,
+        "vertraging_min": 16,
         "status": "cancelled",
         "vertrokken": false,
         "realtime": false,
@@ -184,8 +184,55 @@
     ],
     "eerste_tijd": "16:43",
     "dagdeel": "avondspits",
-    "bijgewerkt": "2026-12-19 15:50:40",
+    "bijgewerkt": "2026-12-19 16:01:00",
     "eerst_gezien": "2026-12-19 14:20:44"
+  },
+  {
+    "id": "EBS:1069:6042_2026-12-19",
+    "journey_id": "EBS:1069:6042",
+    "datum": "2026-12-19",
+    "lijn": "69",
+    "lijnkleur": "#004899",
+    "categorie": "M-net",
+    "product_label": "MeerPlus",
+    "drukte_icoon": "crowd1.svg",
+    "drukte_omschrijving": "Zitplaatsen beschikbaar",
+    "status": "cancelled",
+    "oorzaak_categorieen": [
+      "Materieel",
+      "Storing"
+    ],
+    "oorzaak_raw": "Cause: Materieel, Storing",
+    "terminus_alert": null,
+    "advies": null,
+    "haltes": [
+      {
+        "halte_id": "NL:S:37221160",
+        "halte_naam": "Zaanse Schans",
+        "geplande_tijd": "16:42",
+        "vertraging_min": 22,
+        "status": "cancelled",
+        "vertrokken": false,
+        "realtime": false,
+        "platform": null,
+        "bestemming": "Assendelft"
+      },
+      {
+        "halte_id": "NL:S:37320410",
+        "halte_naam": "Assendelft/Krommenie-Assendelft, Rangeerder",
+        "geplande_tijd": "17:15",
+        "vertraging_min": 8,
+        "status": "cancelled",
+        "vertrokken": false,
+        "realtime": false,
+        "platform": null,
+        "bestemming": "Assendelft"
+      }
+    ],
+    "eerste_tijd": "16:42",
+    "dagdeel": "avondspits",
+    "bijgewerkt": "2026-12-19 16:01:00",
+    "eerst_gezien": "2026-12-19 16:01:00"
   },
   {
     "id": "EBS:1394:6093_2026-12-19",
