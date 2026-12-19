@@ -1,5 +1,52 @@
 [
   {
+    "id": "EBS:1111:6080_2026-12-19",
+    "journey_id": "EBS:1111:6080",
+    "datum": "2026-12-19",
+    "lijn": "111",
+    "lijnkleur": "#004899",
+    "categorie": "M-net",
+    "product_label": "MeerPlus",
+    "drukte_icoon": "crowd1.svg",
+    "drukte_omschrijving": "Zitplaatsen beschikbaar",
+    "status": "cancelled",
+    "oorzaak_categorieen": [
+      "Personeel",
+      "Logistiek"
+    ],
+    "oorzaak_raw": "Cause: Personeel, Logistiek",
+    "terminus_alert": null,
+    "advies": null,
+    "haltes": [
+      {
+        "halte_id": "NL:S:37220130",
+        "halte_naam": "Station Zaandam (Provincialeweg)",
+        "geplande_tijd": "16:43",
+        "vertraging_min": 0,
+        "status": "cancelled",
+        "vertrokken": false,
+        "realtime": false,
+        "platform": "Perron D",
+        "bestemming": "Amsterdam Noord"
+      },
+      {
+        "halte_id": "NL:S:37223860",
+        "halte_naam": "Gedempte Gracht",
+        "geplande_tijd": "16:46",
+        "vertraging_min": 0,
+        "status": "cancelled",
+        "vertrokken": false,
+        "realtime": false,
+        "platform": null,
+        "bestemming": "Amsterdam Noord"
+      }
+    ],
+    "eerste_tijd": "16:43",
+    "dagdeel": "avondspits",
+    "bijgewerkt": "2026-12-19 14:20:44",
+    "eerst_gezien": "2026-12-19 14:20:44"
+  },
+  {
     "id": "EBS:1394:6093_2026-12-19",
     "journey_id": "EBS:1394:6093",
     "datum": "2026-12-19",
@@ -32,7 +79,7 @@
     ],
     "eerste_tijd": "16:36",
     "dagdeel": "avondspits",
-    "bijgewerkt": "2026-12-19 14:10:42",
+    "bijgewerkt": "2026-12-19 14:20:44",
     "eerst_gezien": "2026-12-19 14:10:42"
   },
   {
@@ -86,11 +133,22 @@
         "realtime": false,
         "platform": "Perron E",
         "bestemming": "Marken"
+      },
+      {
+        "halte_id": "NL:S:30001305",
+        "halte_naam": "Amsterdam, Busstation Station Noord",
+        "geplande_tijd": "16:42",
+        "vertraging_min": 0,
+        "status": "cancelled",
+        "vertrokken": false,
+        "realtime": false,
+        "platform": "Perron A1",
+        "bestemming": "Marken"
       }
     ],
     "eerste_tijd": "15:58",
     "dagdeel": "dal",
-    "bijgewerkt": "2026-12-19 14:10:42",
+    "bijgewerkt": "2026-12-19 14:20:44",
     "eerst_gezien": "2026-12-19 13:31:16"
   },
   {
@@ -148,7 +206,7 @@
     ],
     "eerste_tijd": "15:46",
     "dagdeel": "dal",
-    "bijgewerkt": "2026-12-19 14:10:42",
+    "bijgewerkt": "2026-12-19 14:20:44",
     "eerst_gezien": "2026-12-19 13:20:42"
   },
   {
@@ -195,7 +253,7 @@
     ],
     "eerste_tijd": "15:40",
     "dagdeel": "dal",
-    "bijgewerkt": "2026-12-19 14:10:42",
+    "bijgewerkt": "2026-12-19 14:20:44",
     "eerst_gezien": "2026-12-19 13:10:46"
   },
   {
