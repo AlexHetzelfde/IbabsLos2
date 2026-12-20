@@ -1,41 +1,5 @@
 [
   {
-    "id": "EBS:1306:7115_2026-12-20",
-    "journey_id": "EBS:1306:7115",
-    "datum": "2026-12-20",
-    "lijn": "306",
-    "lijnkleur": "#e1251b",
-    "categorie": "R-net",
-    "product_label": "MeerPlus",
-    "drukte_icoon": "crowd1.svg",
-    "drukte_omschrijving": "Zitplaatsen beschikbaar",
-    "status": "cancelled",
-    "oorzaak_categorieen": [
-      "Personeel",
-      "Logistiek"
-    ],
-    "oorzaak_raw": "Cause: Personeel, Logistiek",
-    "terminus_alert": null,
-    "advies": null,
-    "haltes": [
-      {
-        "halte_id": "NL:S:30001305",
-        "halte_naam": "Amsterdam, Busstation Station Noord",
-        "geplande_tijd": "23:57",
-        "vertraging_min": 0,
-        "status": "cancelled",
-        "vertrokken": false,
-        "realtime": false,
-        "platform": "Perron A1",
-        "bestemming": "Purmerend Overwhere"
-      }
-    ],
-    "eerste_tijd": "23:57",
-    "dagdeel": "avond",
-    "bijgewerkt": "2026-12-20 21:40:37",
-    "eerst_gezien": "2026-12-20 21:30:50"
-  },
-  {
     "id": "EBS:1308:7066_2026-12-20",
     "journey_id": "EBS:1308:7066",
     "datum": "2026-12-20",
@@ -68,7 +32,7 @@
     ],
     "eerste_tijd": "23:31",
     "dagdeel": "avond",
-    "bijgewerkt": "2026-12-20 21:40:37",
+    "bijgewerkt": "2026-12-20 21:50:55",
     "eerst_gezien": "2026-12-20 21:00:58"
   },
   {
@@ -106,5 +70,52 @@
     "dagdeel": "dal",
     "bijgewerkt": "2026-12-20 08:01:05",
     "eerst_gezien": "2026-12-20 08:01:05"
+  },
+  {
+    "id": "EBS:1306:7115_2026-12-20",
+    "journey_id": "EBS:1306:7115",
+    "datum": "2026-12-20",
+    "lijn": "306",
+    "lijnkleur": "#e1251b",
+    "categorie": "R-net",
+    "product_label": "MeerPlus",
+    "drukte_icoon": "crowd1.svg",
+    "drukte_omschrijving": "Zitplaatsen beschikbaar",
+    "status": "cancelled",
+    "oorzaak_categorieen": [
+      "Personeel",
+      "Logistiek"
+    ],
+    "oorzaak_raw": "Cause: Personeel, Logistiek",
+    "terminus_alert": null,
+    "advies": null,
+    "haltes": [
+      {
+        "halte_id": "NL:S:37402090",
+        "halte_naam": "Purmerend, Station Overwhere (Churchilllaan)",
+        "geplande_tijd": "00:15",
+        "vertraging_min": 0,
+        "status": "cancelled",
+        "vertrokken": false,
+        "realtime": false,
+        "platform": null,
+        "bestemming": "Purmerend Overwhere"
+      },
+      {
+        "halte_id": "NL:S:30001305",
+        "halte_naam": "Amsterdam, Busstation Station Noord",
+        "geplande_tijd": "23:57",
+        "vertraging_min": 0,
+        "status": "cancelled",
+        "vertrokken": false,
+        "realtime": false,
+        "platform": "Perron A1",
+        "bestemming": "Purmerend Overwhere"
+      }
+    ],
+    "eerste_tijd": "00:15",
+    "dagdeel": "nacht",
+    "bijgewerkt": "2026-12-20 21:50:55",
+    "eerst_gezien": "2026-12-20 21:30:50"
   }
 ]
