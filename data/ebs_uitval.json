@@ -1,5 +1,41 @@
 [
   {
+    "id": "EBS:1067:1028_2026-12-22",
+    "journey_id": "EBS:1067:1028",
+    "datum": "2026-12-22",
+    "lijn": "67",
+    "lijnkleur": "#004899",
+    "categorie": "M-net",
+    "product_label": "MeerPlus",
+    "drukte_icoon": "crowd2.svg",
+    "drukte_omschrijving": "Weinig zitplaatsen beschikbaar",
+    "status": "cancelled",
+    "oorzaak_categorieen": [
+      "Materieel",
+      "Logistiek"
+    ],
+    "oorzaak_raw": "Cause: Materieel, Logistiek",
+    "terminus_alert": null,
+    "advies": null,
+    "haltes": [
+      {
+        "halte_id": "NL:S:37220130",
+        "halte_naam": "Station Zaandam (Provincialeweg)",
+        "geplande_tijd": "13:19",
+        "vertraging_min": 0,
+        "status": "cancelled",
+        "vertrokken": false,
+        "realtime": false,
+        "platform": "Perron A",
+        "bestemming": "Purmerend via Wormerveer"
+      }
+    ],
+    "eerste_tijd": "13:19",
+    "dagdeel": "dal",
+    "bijgewerkt": "2026-12-22 11:01:04",
+    "eerst_gezien": "2026-12-22 11:01:04"
+  },
+  {
     "id": "EBS:1395:8055_2026-12-22",
     "journey_id": "EBS:1395:8055",
     "datum": "2026-12-22",
@@ -32,7 +68,7 @@
     ],
     "eerste_tijd": "12:50",
     "dagdeel": "dal",
-    "bijgewerkt": "2026-12-22 10:50:45",
+    "bijgewerkt": "2026-12-22 11:01:04",
     "eerst_gezien": "2026-12-22 10:20:57"
   },
   {
@@ -68,7 +104,7 @@
     ],
     "eerste_tijd": "12:49",
     "dagdeel": "dal",
-    "bijgewerkt": "2026-12-22 10:50:45",
+    "bijgewerkt": "2026-12-22 11:01:04",
     "eerst_gezien": "2026-12-22 10:40:42"
   },
   {
@@ -104,8 +140,44 @@
     ],
     "eerste_tijd": "12:21",
     "dagdeel": "dal",
-    "bijgewerkt": "2026-12-22 10:50:45",
+    "bijgewerkt": "2026-12-22 11:01:04",
     "eerst_gezien": "2026-12-22 10:01:13"
+  },
+  {
+    "id": "EBS:1067:1029_2026-12-22",
+    "journey_id": "EBS:1067:1029",
+    "datum": "2026-12-22",
+    "lijn": "67",
+    "lijnkleur": "#004899",
+    "categorie": "M-net",
+    "product_label": "MeerPlus",
+    "drukte_icoon": "crowd1.svg",
+    "drukte_omschrijving": "Zitplaatsen beschikbaar",
+    "status": "cancelled",
+    "oorzaak_categorieen": [
+      "Materieel",
+      "Logistiek"
+    ],
+    "oorzaak_raw": "Cause: Materieel, Logistiek",
+    "terminus_alert": null,
+    "advies": null,
+    "haltes": [
+      {
+        "halte_id": "NL:S:37400100",
+        "halte_naam": "Purmerend, Busstation Tramplein",
+        "geplande_tijd": "12:16",
+        "vertraging_min": 0,
+        "status": "cancelled",
+        "vertrokken": false,
+        "realtime": false,
+        "platform": "Perron A",
+        "bestemming": "Zaandam"
+      }
+    ],
+    "eerste_tijd": "12:16",
+    "dagdeel": "dal",
+    "bijgewerkt": "2026-12-22 11:01:04",
+    "eerst_gezien": "2026-12-22 11:01:04"
   },
   {
     "id": "EBS:1395:8047_2026-12-22",
