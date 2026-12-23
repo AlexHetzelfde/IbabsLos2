@@ -1,5 +1,41 @@
 [
   {
+    "id": "EBS:1800:8003_2026-12-23",
+    "journey_id": "EBS:1800:8003",
+    "datum": "2026-12-23",
+    "lijn": "800",
+    "lijnkleur": "#f39200",
+    "categorie": "M-net",
+    "product_label": "MeerPlus",
+    "drukte_icoon": null,
+    "drukte_omschrijving": null,
+    "status": "cancelled",
+    "oorzaak_categorieen": [
+      "Personeel",
+      "Logistiek"
+    ],
+    "oorzaak_raw": "Cause: Personeel, Logistiek",
+    "terminus_alert": null,
+    "advies": null,
+    "haltes": [
+      {
+        "halte_id": "NL:S:37221160",
+        "halte_naam": "Zaanse Schans",
+        "geplande_tijd": "10:12",
+        "vertraging_min": 0,
+        "status": "cancelled",
+        "vertrokken": false,
+        "realtime": false,
+        "platform": null,
+        "bestemming": "Amsterdam Centraal"
+      }
+    ],
+    "eerste_tijd": "10:12",
+    "dagdeel": "dal",
+    "bijgewerkt": "2026-12-23 07:50:44",
+    "eerst_gezien": "2026-12-23 07:50:44"
+  },
+  {
     "id": "EBS:1110:1016_2026-12-23",
     "journey_id": "EBS:1110:1016",
     "datum": "2026-12-23",
@@ -54,7 +90,7 @@
     ],
     "eerste_tijd": "09:04",
     "dagdeel": "dal",
-    "bijgewerkt": "2026-12-23 07:40:41",
+    "bijgewerkt": "2026-12-23 07:50:44",
     "eerst_gezien": "2026-12-23 07:01:03"
   },
   {
