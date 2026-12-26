@@ -1,5 +1,41 @@
 [
   {
+    "id": "EBS:1063:7212_2026-12-26",
+    "journey_id": "EBS:1063:7212",
+    "datum": "2026-12-26",
+    "lijn": "63",
+    "lijnkleur": "#004899",
+    "categorie": "M-net",
+    "product_label": "MeerPlus",
+    "drukte_icoon": "crowd1.svg",
+    "drukte_omschrijving": "Zitplaatsen beschikbaar",
+    "status": "cancelled",
+    "oorzaak_categorieen": [
+      "Personeel",
+      "Logistiek"
+    ],
+    "oorzaak_raw": "Cause: Personeel, Logistiek",
+    "terminus_alert": null,
+    "advies": null,
+    "haltes": [
+      {
+        "halte_id": "NL:S:37223552",
+        "halte_naam": "De Vlinder",
+        "geplande_tijd": "11:33",
+        "vertraging_min": 0,
+        "status": "cancelled",
+        "vertrokken": false,
+        "realtime": false,
+        "platform": "Perron E",
+        "bestemming": "Assendelft"
+      }
+    ],
+    "eerste_tijd": "11:33",
+    "dagdeel": "dal",
+    "bijgewerkt": "2026-12-26 09:10:57",
+    "eerst_gezien": "2026-12-26 09:10:57"
+  },
+  {
     "id": "EBS:1305:7020_2026-12-26",
     "journey_id": "EBS:1305:7020",
     "datum": "2026-12-26",
@@ -32,7 +68,7 @@
     ],
     "eerste_tijd": "11:05",
     "dagdeel": "dal",
-    "bijgewerkt": "2026-12-26 09:01:03",
+    "bijgewerkt": "2026-12-26 09:10:57",
     "eerst_gezien": "2026-12-26 08:40:41"
   },
   {
@@ -90,7 +126,7 @@
     ],
     "eerste_tijd": "10:46",
     "dagdeel": "dal",
-    "bijgewerkt": "2026-12-26 09:01:03",
+    "bijgewerkt": "2026-12-26 09:10:57",
     "eerst_gezien": "2026-12-26 08:21:04"
   },
   {
@@ -126,7 +162,7 @@
     ],
     "eerste_tijd": "10:32",
     "dagdeel": "dal",
-    "bijgewerkt": "2026-12-26 09:01:03",
+    "bijgewerkt": "2026-12-26 09:10:57",
     "eerst_gezien": "2026-12-26 08:40:41"
   },
   {
@@ -209,8 +245,8 @@
     "lijnkleur": "#004899",
     "categorie": "M-net",
     "product_label": "MeerPlus",
-    "drukte_icoon": "crowd1.svg",
-    "drukte_omschrijving": "Zitplaatsen beschikbaar",
+    "drukte_icoon": "crowd0.svg",
+    "drukte_omschrijving": "leeg",
     "status": "cancelled",
     "oorzaak_categorieen": [
       "Personeel",
@@ -246,7 +282,7 @@
         "halte_id": "NL:S:37221160",
         "halte_naam": "Zaanse Schans",
         "geplande_tijd": "10:14",
-        "vertraging_min": 0,
+        "vertraging_min": -1,
         "status": "cancelled",
         "vertrokken": false,
         "realtime": false,
@@ -267,7 +303,7 @@
     ],
     "eerste_tijd": "09:57",
     "dagdeel": "dal",
-    "bijgewerkt": "2026-12-26 09:01:03",
+    "bijgewerkt": "2026-12-26 09:10:57",
     "eerst_gezien": "2026-12-26 07:20:42"
   },
   {
