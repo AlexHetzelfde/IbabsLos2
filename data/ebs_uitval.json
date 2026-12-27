@@ -1,5 +1,41 @@
 [
   {
+    "id": "EBS:1391:7011_2026-12-27",
+    "journey_id": "EBS:1391:7011",
+    "datum": "2026-12-27",
+    "lijn": "391",
+    "lijnkleur": "#e1251b",
+    "categorie": "R-net",
+    "product_label": "MeerPlus",
+    "drukte_icoon": "crowd1.svg",
+    "drukte_omschrijving": "Zitplaatsen beschikbaar",
+    "status": "cancelled",
+    "oorzaak_categorieen": [
+      "Personeel",
+      "Logistiek"
+    ],
+    "oorzaak_raw": "Cause: Personeel, Logistiek",
+    "terminus_alert": null,
+    "advies": null,
+    "haltes": [
+      {
+        "halte_id": "NL:S:37223552",
+        "halte_naam": "De Vlinder",
+        "geplande_tijd": "09:53",
+        "vertraging_min": 0,
+        "status": "cancelled",
+        "vertrokken": false,
+        "realtime": false,
+        "platform": "Perron D",
+        "bestemming": "Zaanse Schans"
+      }
+    ],
+    "eerste_tijd": "09:53",
+    "dagdeel": "dal",
+    "bijgewerkt": "2026-12-27 07:20:41",
+    "eerst_gezien": "2026-12-27 07:20:41"
+  },
+  {
     "id": "EBS:1306:7009_2026-12-27",
     "journey_id": "EBS:1306:7009",
     "datum": "2026-12-27",
@@ -28,11 +64,22 @@
         "realtime": false,
         "platform": "Perron A1",
         "bestemming": "Purmerend Overwhere"
+      },
+      {
+        "halte_id": "NL:S:37402090",
+        "halte_naam": "Purmerend, Station Overwhere (Churchilllaan)",
+        "geplande_tijd": "09:45",
+        "vertraging_min": 0,
+        "status": "cancelled",
+        "vertrokken": false,
+        "realtime": false,
+        "platform": null,
+        "bestemming": "Purmerend Overwhere"
       }
     ],
     "eerste_tijd": "09:27",
     "dagdeel": "dal",
-    "bijgewerkt": "2026-12-27 07:10:41",
+    "bijgewerkt": "2026-12-27 07:20:41",
     "eerst_gezien": "2026-12-27 07:01:02"
   },
   {
@@ -101,7 +148,7 @@
     ],
     "eerste_tijd": "09:08",
     "dagdeel": "dal",
-    "bijgewerkt": "2026-12-27 07:10:41",
+    "bijgewerkt": "2026-12-27 07:20:41",
     "eerst_gezien": "2026-12-27 06:40:56"
   },
   {
@@ -137,7 +184,7 @@
     ],
     "eerste_tijd": "08:59",
     "dagdeel": "ochtendspits",
-    "bijgewerkt": "2026-12-27 07:10:41",
+    "bijgewerkt": "2026-12-27 07:20:41",
     "eerst_gezien": "2026-12-27 06:10:42"
   },
   {
@@ -173,7 +220,7 @@
     ],
     "eerste_tijd": "08:29",
     "dagdeel": "ochtendspits",
-    "bijgewerkt": "2026-12-27 07:10:41",
+    "bijgewerkt": "2026-12-27 07:20:41",
     "eerst_gezien": "2026-12-27 00:10:45"
   },
   {
@@ -199,7 +246,7 @@
         "halte_id": "NL:S:37320410",
         "halte_naam": "Assendelft/Krommenie-Assendelft, Rangeerder",
         "geplande_tijd": "08:15",
-        "vertraging_min": 0,
+        "vertraging_min": 7,
         "status": "cancelled",
         "vertrokken": false,
         "realtime": false,
@@ -210,7 +257,7 @@
         "halte_id": "NL:S:37221160",
         "halte_naam": "Zaanse Schans",
         "geplande_tijd": "08:39",
-        "vertraging_min": 0,
+        "vertraging_min": 1,
         "status": "cancelled",
         "vertrokken": false,
         "realtime": false,
@@ -231,7 +278,7 @@
     ],
     "eerste_tijd": "08:15",
     "dagdeel": "ochtendspits",
-    "bijgewerkt": "2026-12-27 07:10:41",
+    "bijgewerkt": "2026-12-27 07:20:41",
     "eerst_gezien": "2026-12-27 03:10:42"
   },
   {
