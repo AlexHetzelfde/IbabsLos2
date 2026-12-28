@@ -1,5 +1,41 @@
 [
   {
+    "id": "EBS:1067:1017_2026-12-28",
+    "journey_id": "EBS:1067:1017",
+    "datum": "2026-12-28",
+    "lijn": "67",
+    "lijnkleur": "#004899",
+    "categorie": "M-net",
+    "product_label": "MeerPlus",
+    "drukte_icoon": "crowd1.svg",
+    "drukte_omschrijving": "Zitplaatsen beschikbaar",
+    "status": "cancelled",
+    "oorzaak_categorieen": [
+      "Personeel",
+      "Logistiek"
+    ],
+    "oorzaak_raw": "Cause: Personeel, Logistiek",
+    "terminus_alert": null,
+    "advies": null,
+    "haltes": [
+      {
+        "halte_id": "NL:S:37400100",
+        "halte_naam": "Purmerend, Busstation Tramplein",
+        "geplande_tijd": "09:17",
+        "vertraging_min": 0,
+        "status": "cancelled",
+        "vertrokken": false,
+        "realtime": false,
+        "platform": "Perron A",
+        "bestemming": "Zaandam"
+      }
+    ],
+    "eerste_tijd": "09:17",
+    "dagdeel": "dal",
+    "bijgewerkt": "2026-12-28 06:51:00",
+    "eerst_gezien": "2026-12-28 06:51:00"
+  },
+  {
     "id": "EBS:1394:8032_2026-12-28",
     "journey_id": "EBS:1394:8032",
     "datum": "2026-12-28",
@@ -32,7 +68,7 @@
     ],
     "eerste_tijd": "09:02",
     "dagdeel": "dal",
-    "bijgewerkt": "2026-12-28 06:40:46",
+    "bijgewerkt": "2026-12-28 06:51:00",
     "eerst_gezien": "2026-12-28 06:40:46"
   },
   {
@@ -68,7 +104,7 @@
     ],
     "eerste_tijd": "08:40",
     "dagdeel": "ochtendspits",
-    "bijgewerkt": "2026-12-28 06:40:46",
+    "bijgewerkt": "2026-12-28 06:51:00",
     "eerst_gezien": "2026-12-28 06:12:12"
   },
   {
@@ -104,7 +140,7 @@
     ],
     "eerste_tijd": "08:37",
     "dagdeel": "ochtendspits",
-    "bijgewerkt": "2026-12-28 06:40:46",
+    "bijgewerkt": "2026-12-28 06:51:00",
     "eerst_gezien": "2026-12-28 06:12:12"
   },
   {
@@ -140,7 +176,7 @@
     ],
     "eerste_tijd": "08:07",
     "dagdeel": "ochtendspits",
-    "bijgewerkt": "2026-12-28 06:40:46",
+    "bijgewerkt": "2026-12-28 06:51:00",
     "eerst_gezien": "2026-12-28 05:40:59"
   },
   {
@@ -178,16 +214,16 @@
         "halte_naam": "De Vlinder",
         "geplande_tijd": "08:04",
         "vertraging_min": 0,
-        "status": "cancelled",
+        "status": "gereden",
         "vertrokken": false,
-        "realtime": false,
+        "realtime": true,
         "platform": "Perron C",
         "bestemming": "Amsterdam Noorderpark"
       }
     ],
     "eerste_tijd": "07:45",
     "dagdeel": "ochtendspits",
-    "bijgewerkt": "2026-12-28 06:40:46",
+    "bijgewerkt": "2026-12-28 06:51:00",
     "eerst_gezien": "2026-12-28 05:20:43"
   },
   {
