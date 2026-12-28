@@ -1,5 +1,41 @@
 [
   {
+    "id": "EBS:1395:8020_2026-12-28",
+    "journey_id": "EBS:1395:8020",
+    "datum": "2026-12-28",
+    "lijn": "395",
+    "lijnkleur": "#e1251b",
+    "categorie": "R-net",
+    "product_label": "MeerPlus",
+    "drukte_icoon": "crowd1.svg",
+    "drukte_omschrijving": "Zitplaatsen beschikbaar",
+    "status": "cancelled",
+    "oorzaak_categorieen": [
+      "Personeel",
+      "Logistiek"
+    ],
+    "oorzaak_raw": "Cause: Personeel, Logistiek",
+    "terminus_alert": null,
+    "advies": null,
+    "haltes": [
+      {
+        "halte_id": "NL:S:37223552",
+        "halte_naam": "De Vlinder",
+        "geplande_tijd": "08:07",
+        "vertraging_min": 0,
+        "status": "cancelled",
+        "vertrokken": false,
+        "realtime": false,
+        "platform": "Perron B",
+        "bestemming": "Amsterdam Sloterdijk"
+      }
+    ],
+    "eerste_tijd": "08:07",
+    "dagdeel": "ochtendspits",
+    "bijgewerkt": "2026-12-28 05:40:59",
+    "eerst_gezien": "2026-12-28 05:40:59"
+  },
+  {
     "id": "EBS:1394:8022_2026-12-28",
     "journey_id": "EBS:1394:8022",
     "datum": "2026-12-28",
@@ -28,11 +64,22 @@
         "realtime": false,
         "platform": "Perron C",
         "bestemming": "Amsterdam Noorderpark"
+      },
+      {
+        "halte_id": "NL:S:37223552",
+        "halte_naam": "De Vlinder",
+        "geplande_tijd": "08:04",
+        "vertraging_min": 0,
+        "status": "cancelled",
+        "vertrokken": false,
+        "realtime": false,
+        "platform": "Perron C",
+        "bestemming": "Amsterdam Noorderpark"
       }
     ],
     "eerste_tijd": "07:45",
     "dagdeel": "ochtendspits",
-    "bijgewerkt": "2026-12-28 05:31:00",
+    "bijgewerkt": "2026-12-28 05:40:59",
     "eerst_gezien": "2026-12-28 05:20:43"
   },
   {
@@ -68,7 +115,7 @@
     ],
     "eerste_tijd": "07:38",
     "dagdeel": "ochtendspits",
-    "bijgewerkt": "2026-12-28 05:31:00",
+    "bijgewerkt": "2026-12-28 05:40:59",
     "eerst_gezien": "2026-12-28 05:10:45"
   },
   {
@@ -104,7 +151,7 @@
     ],
     "eerste_tijd": "07:07",
     "dagdeel": "ochtendspits",
-    "bijgewerkt": "2026-12-28 05:31:00",
+    "bijgewerkt": "2026-12-28 05:40:59",
     "eerst_gezien": "2026-12-28 05:01:05"
   },
   {
