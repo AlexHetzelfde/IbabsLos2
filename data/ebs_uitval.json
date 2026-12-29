@@ -1,5 +1,41 @@
 [
   {
+    "id": "EBS:1273:1000_2026-12-29",
+    "journey_id": "EBS:1273:1000",
+    "datum": "2026-12-29",
+    "lijn": "273",
+    "lijnkleur": "#004899",
+    "categorie": "Bus",
+    "product_label": "MeerPlus",
+    "drukte_icoon": "crowd1.svg",
+    "drukte_omschrijving": "Zitplaatsen beschikbaar",
+    "status": "cancelled",
+    "oorzaak_categorieen": [
+      "Personeel",
+      "Logistiek"
+    ],
+    "oorzaak_raw": "Cause: Personeel, Logistiek",
+    "terminus_alert": null,
+    "advies": null,
+    "haltes": [
+      {
+        "halte_id": "NL:S:38491011",
+        "halte_naam": "Edam, Busstation",
+        "geplande_tijd": "16:39",
+        "vertraging_min": 0,
+        "status": "cancelled",
+        "vertrokken": false,
+        "realtime": false,
+        "platform": "Perron C",
+        "bestemming": "Volendam"
+      }
+    ],
+    "eerste_tijd": "16:39",
+    "dagdeel": "avondspits",
+    "bijgewerkt": "2026-12-29 14:11:05",
+    "eerst_gezien": "2026-12-29 14:11:05"
+  },
+  {
     "id": "EBS:1307:8069_2026-12-29",
     "journey_id": "EBS:1307:8069",
     "datum": "2026-12-29",
