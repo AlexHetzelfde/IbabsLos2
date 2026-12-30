@@ -1,14 +1,14 @@
 [
   {
-    "id": "EBS:1308:8048_2026-12-30",
-    "journey_id": "EBS:1308:8048",
+    "id": "EBS:1308:8047_2026-12-30",
+    "journey_id": "EBS:1308:8047",
     "datum": "2026-12-30",
     "lijn": "308",
     "lijnkleur": "#e1251b",
     "categorie": "R-net",
     "product_label": "MeerPlus",
-    "drukte_icoon": "crowd0.svg",
-    "drukte_omschrijving": "leeg",
+    "drukte_icoon": "crowd1.svg",
+    "drukte_omschrijving": "Zitplaatsen beschikbaar",
     "status": "cancelled",
     "oorzaak_categorieen": [
       "Personeel",
@@ -19,21 +19,21 @@
     "advies": null,
     "haltes": [
       {
-        "halte_id": "NL:S:37403640",
-        "halte_naam": "Purmerend, Neckerstraat",
-        "geplande_tijd": "11:21",
+        "halte_id": "NL:S:30001305",
+        "halte_naam": "Amsterdam, Busstation Station Noord",
+        "geplande_tijd": "11:38",
         "vertraging_min": 0,
         "status": "cancelled",
         "vertrokken": false,
         "realtime": false,
-        "platform": null,
-        "bestemming": "Amsterdam Noord"
+        "platform": "Perron A3",
+        "bestemming": "Purmerend Weidevenne"
       }
     ],
-    "eerste_tijd": "11:21",
+    "eerste_tijd": "11:38",
     "dagdeel": "dal",
-    "bijgewerkt": "2026-12-30 09:00:58",
-    "eerst_gezien": "2026-12-30 09:00:58"
+    "bijgewerkt": "2026-12-30 09:10:43",
+    "eerst_gezien": "2026-12-30 09:10:43"
   },
   {
     "id": "EBS:1104:8048_2026-12-30",
@@ -68,7 +68,7 @@
     ],
     "eerste_tijd": "11:12",
     "dagdeel": "dal",
-    "bijgewerkt": "2026-12-30 09:00:58",
+    "bijgewerkt": "2026-12-30 09:10:43",
     "eerst_gezien": "2026-12-30 08:50:48"
   },
   {
@@ -115,44 +115,8 @@
     ],
     "eerste_tijd": "11:04",
     "dagdeel": "dal",
-    "bijgewerkt": "2026-12-30 09:00:58",
+    "bijgewerkt": "2026-12-30 09:10:43",
     "eerst_gezien": "2026-12-30 08:40:42"
-  },
-  {
-    "id": "EBS:1308:8041_2026-12-30",
-    "journey_id": "EBS:1308:8041",
-    "datum": "2026-12-30",
-    "lijn": "308",
-    "lijnkleur": "#e1251b",
-    "categorie": "R-net",
-    "product_label": "MeerPlus",
-    "drukte_icoon": "crowd0.svg",
-    "drukte_omschrijving": "leeg",
-    "status": "cancelled",
-    "oorzaak_categorieen": [
-      "Personeel",
-      "Logistiek"
-    ],
-    "oorzaak_raw": "Cause: Personeel, Logistiek",
-    "terminus_alert": null,
-    "advies": null,
-    "haltes": [
-      {
-        "halte_id": "NL:S:30001305",
-        "halte_naam": "Amsterdam, Busstation Station Noord",
-        "geplande_tijd": "10:53",
-        "vertraging_min": 0,
-        "status": "cancelled",
-        "vertrokken": false,
-        "realtime": false,
-        "platform": "Perron A3",
-        "bestemming": "Purmerend Weidevenne"
-      }
-    ],
-    "eerste_tijd": "10:53",
-    "dagdeel": "dal",
-    "bijgewerkt": "2026-12-30 09:00:58",
-    "eerst_gezien": "2026-12-30 08:30:56"
   },
   {
     "id": "EBS:1307:8044_2026-12-30",
@@ -187,7 +151,7 @@
     ],
     "eerste_tijd": "10:37",
     "dagdeel": "dal",
-    "bijgewerkt": "2026-12-30 09:00:58",
+    "bijgewerkt": "2026-12-30 09:10:43",
     "eerst_gezien": "2026-12-30 08:10:44"
   },
   {
@@ -223,55 +187,8 @@
     ],
     "eerste_tijd": "10:36",
     "dagdeel": "dal",
-    "bijgewerkt": "2026-12-30 09:00:58",
+    "bijgewerkt": "2026-12-30 09:10:43",
     "eerst_gezien": "2026-12-30 08:10:44"
-  },
-  {
-    "id": "EBS:1315:8041_2026-12-30",
-    "journey_id": "EBS:1315:8041",
-    "datum": "2026-12-30",
-    "lijn": "315",
-    "lijnkleur": "#e1251b",
-    "categorie": "R-net",
-    "product_label": "MeerPlus",
-    "drukte_icoon": "crowd1.svg",
-    "drukte_omschrijving": "Zitplaatsen beschikbaar",
-    "status": "cancelled",
-    "oorzaak_categorieen": [
-      "Personeel",
-      "Logistiek"
-    ],
-    "oorzaak_raw": "Cause: Personeel, Logistiek",
-    "terminus_alert": null,
-    "advies": null,
-    "haltes": [
-      {
-        "halte_id": "NL:S:30001305",
-        "halte_naam": "Amsterdam, Busstation Station Noord",
-        "geplande_tijd": "10:19",
-        "vertraging_min": 0,
-        "status": "cancelled",
-        "vertrokken": false,
-        "realtime": false,
-        "platform": "Perron A3",
-        "bestemming": "Monnickendam"
-      },
-      {
-        "halte_id": "NL:S:37392150",
-        "halte_naam": "Monnickendam, Swaensborch",
-        "geplande_tijd": "10:37",
-        "vertraging_min": 0,
-        "status": "cancelled",
-        "vertrokken": false,
-        "realtime": false,
-        "platform": null,
-        "bestemming": "Amsterdam Noord"
-      }
-    ],
-    "eerste_tijd": "10:19",
-    "dagdeel": "dal",
-    "bijgewerkt": "2026-12-30 09:00:58",
-    "eerst_gezien": "2026-12-30 07:50:47"
   },
   {
     "id": "EBS:1307:8037_2026-12-30",
@@ -306,7 +223,7 @@
     ],
     "eerste_tijd": "10:12",
     "dagdeel": "dal",
-    "bijgewerkt": "2026-12-30 09:00:58",
+    "bijgewerkt": "2026-12-30 09:10:43",
     "eerst_gezien": "2026-12-30 07:50:47"
   },
   {
