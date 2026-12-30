@@ -1,5 +1,41 @@
 [
   {
+    "id": "EBS:1307:8026_2026-12-30",
+    "journey_id": "EBS:1307:8026",
+    "datum": "2026-12-30",
+    "lijn": "307",
+    "lijnkleur": "#e1251b",
+    "categorie": "R-net",
+    "product_label": "MeerPlus",
+    "drukte_icoon": "crowd1.svg",
+    "drukte_omschrijving": "Zitplaatsen beschikbaar",
+    "status": "cancelled",
+    "oorzaak_categorieen": [
+      "Personeel",
+      "Logistiek"
+    ],
+    "oorzaak_raw": "Cause: Personeel, Logistiek",
+    "terminus_alert": null,
+    "advies": null,
+    "haltes": [
+      {
+        "halte_id": "NL:S:37400500",
+        "halte_naam": "Purmerend, Korenstraat",
+        "geplande_tijd": "08:20",
+        "vertraging_min": 0,
+        "status": "cancelled",
+        "vertrokken": false,
+        "realtime": false,
+        "platform": null,
+        "bestemming": "Amsterdam Noord"
+      }
+    ],
+    "eerste_tijd": "08:20",
+    "dagdeel": "ochtendspits",
+    "bijgewerkt": "2026-12-30 05:50:48",
+    "eerst_gezien": "2026-12-30 05:50:48"
+  },
+  {
     "id": "EBS:1110:1015_2026-12-30",
     "journey_id": "EBS:1110:1015",
     "datum": "2026-12-30",
@@ -43,7 +79,7 @@
     ],
     "eerste_tijd": "07:54",
     "dagdeel": "ochtendspits",
-    "bijgewerkt": "2026-12-30 05:40:41",
+    "bijgewerkt": "2026-12-30 05:50:48",
     "eerst_gezien": "2026-12-30 05:31:19"
   },
   {
@@ -75,11 +111,33 @@
         "realtime": false,
         "platform": null,
         "bestemming": "Ringlijn Purmerend"
+      },
+      {
+        "halte_id": "NL:S:37403640",
+        "halte_naam": "Purmerend, Neckerstraat",
+        "geplande_tijd": "08:12",
+        "vertraging_min": 0,
+        "status": "cancelled",
+        "vertrokken": false,
+        "realtime": false,
+        "platform": null,
+        "bestemming": "Ringlijn Purmerend"
+      },
+      {
+        "halte_id": "NL:S:37400100",
+        "halte_naam": "Purmerend, Busstation Tramplein",
+        "geplande_tijd": "08:19",
+        "vertraging_min": 0,
+        "status": "cancelled",
+        "vertrokken": false,
+        "realtime": false,
+        "platform": "Perron A",
+        "bestemming": "Ringlijn Purmerend"
       }
     ],
     "eerste_tijd": "07:48",
     "dagdeel": "ochtendspits",
-    "bijgewerkt": "2026-12-30 05:40:41",
+    "bijgewerkt": "2026-12-30 05:50:48",
     "eerst_gezien": "2026-12-30 05:20:44"
   },
   {
@@ -115,7 +173,7 @@
     ],
     "eerste_tijd": "07:26",
     "dagdeel": "ochtendspits",
-    "bijgewerkt": "2026-12-30 05:40:41",
+    "bijgewerkt": "2026-12-30 05:50:48",
     "eerst_gezien": "2026-12-30 05:01:04"
   },
   {
@@ -162,7 +220,7 @@
     ],
     "eerste_tijd": "07:04",
     "dagdeel": "ochtendspits",
-    "bijgewerkt": "2026-12-30 05:40:41",
+    "bijgewerkt": "2026-12-30 05:50:48",
     "eerst_gezien": "2026-12-30 05:40:41"
   },
   {
@@ -231,7 +289,7 @@
     ],
     "eerste_tijd": "06:48",
     "dagdeel": "nacht",
-    "bijgewerkt": "2026-12-30 05:40:41",
+    "bijgewerkt": "2026-12-30 05:50:48",
     "eerst_gezien": "2026-12-30 04:20:44"
   },
   {
@@ -289,7 +347,7 @@
     ],
     "eerste_tijd": "06:34",
     "dagdeel": "nacht",
-    "bijgewerkt": "2026-12-30 05:40:41",
+    "bijgewerkt": "2026-12-30 05:50:48",
     "eerst_gezien": "2026-12-30 00:10:44"
   },
   {
