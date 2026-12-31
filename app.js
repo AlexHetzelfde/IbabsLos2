@@ -139,7 +139,7 @@ async function loadCamerasEnSluitingen() {
   renderOvBk();
   renderBekendmakingenLijst();
   renderCamGeschiedenisLijst();
-  renderCamVerlengingChart();
+  renderCamStraatTabel();
   renderWoningsluitingDuurChart();
   renderCamPlaatsChart();
   renderCamRedenChart();
@@ -2824,26 +2824,55 @@ function renderCamGeschiedenisLijst() {
 // NIEUW #22 — CAMERA-VERLENGINGSRANGLIJST (Camera's & Sluitingen-tab)
 // "Tijdelijk" wordt structureel: welke locaties worden het vaakst verlengd.
 // ══════════════════════════════════════════════════════════════════════════
-function renderCamVerlengingChart() {
-  const el = document.getElementById('camVerlengingChart');
-  if (!el) return;
-  // FIX: was gebaseerd op keer_verlengd (telt alleen titels met het woord
-  // "verlenging"). Miste daardoor heraanwijzingen die de gemeente anders
-  // labelt, bijv. "extra tijdelijk cameratoezicht" (zie Elzenstraat, 27 juli
-  // 2026). periodes.length - 1 telt élke heraanwijzing, ongeacht bewoording.
-  const map = {};
-  [...camerasActief, ...camerasGeschiedenis].forEach(c => {
-    const aantalHeraanwijzingen = (c.periodes || []).length - 1;
-    if (aantalHeraanwijzingen > 0) map[c.camera] = aantalHeraanwijzingen;
+// Telt per straat/plek alle aanwijzingsbesluiten (periodes), niet keer_verlengd:
+// een verlenging van een al verlopen camera staat als nieuwe regel in de data.
+// Besluiten voor twee plekken tegelijk: hieronder splitsen. Nieuwe combinaties
+// moet je zelf aan deze lijst toevoegen.
+const GECOMBINEERDE_LOCATIES = [
+  { patroon: /poelenburg en peldersveld/i, plekken: [['Poelenburg', 'Zaandam'], ['Peldersveld', 'Zaandam']] },
+  { patroon: /drielse wetering en eemmeer/i, plekken: [['Drielse Wetering', 'Zaandam'], ['Eemmeer', 'Zaandam']] },
+  { patroon: /kaaikhof.*rosariumpark/i, plekken: [['Kaaikhof', 'Assendelft'], ['Rosariumpark', 'Krommenie']] },
+];
+
+function plekkenVanCamera(c) {
+  const combi = GECOMBINEERDE_LOCATIES.find(g => g.patroon.test(c.camera || ''));
+  if (combi) return combi.plekken;
+  const delen = (c.camera || '').trim().split(/\s+(?:in|te)\s+/i);
+  return [[delen[0], c.plaats || delen[1] || '']];
+}
+
+function telCamerasPerStraat(cameras) {
+  const regels = cameras.flatMap(c => plekkenVanCamera(c).map(([naam, plaats]) => ({ naam, plaats, periodes: c.periodes || [] })));
+  const straten = {};
+  regels.forEach(r => {
+    // Ontbreekt de plaats, neem die dan over als de straatnaam maar in één plaats voorkomt.
+    const bekend = [...new Set(regels.filter(x => x.naam.toLowerCase() === r.naam.toLowerCase() && x.plaats).map(x => x.plaats))];
+    const plaats = r.plaats || (bekend.length === 1 ? bekend[0] : '');
+    const sleutel = `${r.naam}|${plaats}`.toLowerCase();
+    if (!straten[sleutel]) straten[sleutel] = { naam: r.naam, plaats, besluiten: new Map() };
+    r.periodes.forEach(p => straten[sleutel].besluiten.set(p.link || `${p.start}|${p.titel}`, p));
   });
-  const rijen = Object.entries(map).sort((a, b) => b[1] - a[1]);
-  if (!rijen.length) { el.innerHTML = '<div class="viz-empty">Geen heraanwijzingen geregistreerd</div>'; return; }
-  const maxV = rijen[0][1];
-  el.innerHTML = rijen.map(([camera, n]) => `<div class="bk-bar-row">
-    <div class="bk-bar-label" title="${esc(camera)}">${esc(camera)}</div>
-    <div class="bk-bar-track"><div class="bk-bar-fill" style="width:${Math.round(n/maxV*100)}%;"></div></div>
-    <div class="bk-bar-count">${n}×</div>
-  </div>`).join('');
+  return Object.values(straten).map(s => {
+    const titels = [...s.besluiten.values()].map(p => (p.titel || '').toLowerCase());
+    const verlengd = titels.filter(t => t.includes('verlenging')).length;
+    const extra = titels.filter(t => t.includes('extra') && !t.includes('verlenging')).length;
+    return { naam: s.naam, plaats: s.plaats, opgehangen: titels.length - verlengd - extra, verlengd, extra, totaal: titels.length };
+  }).sort((a, b) => b.totaal - a.totaal || b.verlengd - a.verlengd || a.naam.localeCompare(b.naam, 'nl'));
+}
+
+function renderCamStraatTabel() {
+  const el = document.getElementById('camStraatTabel');
+  if (!el) return;
+  const rijen = telCamerasPerStraat([...camerasActief, ...camerasGeschiedenis]);
+  if (!rijen.length) { el.innerHTML = '<div class="viz-empty">Geen camera-data</div>'; return; }
+  el.innerHTML = `<div style="overflow-x:auto;"><table>
+    <thead><tr><th>Straat/plek</th><th>Opgehangen</th><th>Verlengd</th><th>Extra camera</th><th>Totaal besluiten</th></tr></thead>
+    <tbody>${rijen.map(r => `<tr>
+      <td>${esc(r.naam)}${r.plaats ? `, ${esc(r.plaats)}` : ''}</td>
+      <td>${r.opgehangen}</td><td>${r.verlengd}</td><td>${r.extra}</td><td><strong>${r.totaal}</strong></td>
+    </tr>`).join('')}</tbody>
+  </table></div>
+  <div style="padding:10px 16px;font-size:11px;color:var(--muted);">Geteld zijn gepubliceerde aanwijzingsbesluiten sinds 1 juli 2026, niet gecontroleerde camera's op straat. Een besluit voor twee plekken telt bij allebei.</div>`;
 }
 
 // ══════════════════════════════════════════════════════════════════════════
