@@ -39,10 +39,10 @@ jobs:
         run: |
           if [ "${{ github.event.inputs.forceren }}" = "true" ]; then
             echo "Handmatig geforceerd via 'forceren' — scout uitvoeren."
-            python scrape_tweedekamer_scout.py
+            python scrapers/scrape_tweedekamer_scout.py
           elif [ "$(date -u +%u)" = "1" ]; then
             echo "Vandaag is maandag (UTC) — scout uitvoeren."
-            python scrape_tweedekamer_scout.py
+            python scrapers/scrape_tweedekamer_scout.py
           else
             echo "Vandaag is geen maandag (UTC, dag $(date -u +%u)) en niet geforceerd — scout overslaan."
           fi

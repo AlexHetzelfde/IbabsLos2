@@ -34,14 +34,14 @@ jobs:
           echo "SCRAPE_VANAF=$SCRAPE_VANAF" >> $GITHUB_ENV
         shell: bash
       - name: Besluiten scrapen (camera's & woningsluitingen)
-        run: python scrape_besluiten.py
+        run: python scrapers/scrape_besluiten.py
         env:
           SCRAPE_VANAF: ${{ env.SCRAPE_VANAF || github.event.inputs.vanaf }}
         continue-on-error: true
       - name: Besluiten-tracker bijwerken
         run: date -u +'%Y-%m-%d' > data/.last_scrape_besluiten
       - name: EBS uitval scrapen
-        run: python scrape_ebs.py
+        run: python scrapers/scrape_ebs.py
         continue-on-error: true
       - name: Wijzigingen committen en pushen
         run: |

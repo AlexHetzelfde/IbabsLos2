@@ -36,7 +36,7 @@ jobs:
         run: |
           if [ "$(date -u +%u)" = "1" ]; then
             echo "Vandaag is maandag (UTC) — Tweede Kamer-scout uitvoeren."
-            python scrape_tweedekamer_scout.py
+            python scrapers/scrape_tweedekamer_scout.py
           else
             echo "Vandaag is geen maandag (UTC, dag $(date -u +%u)) — scout overslaan."
           fi
@@ -55,44 +55,44 @@ jobs:
         shell: bash
       - name: Moties scrapen
         id: moties
-        run: python scrape_moties.py
+        run: python scrapers/scrape_moties.py
         env:
           SCRAPE_VANAF: ${{ env.SCRAPE_VANAF || github.event.inputs.vanaf }}
         continue-on-error: true
       - name: Vergaderingen scrapen
         id: vergaderingen
-        run: python scrape_vergaderingen.py
+        run: python scrapers/scrape_vergaderingen.py
         env:
           SCRAPE_VANAF: ${{ env.SCRAPE_VANAF || github.event.inputs.vanaf }}
         continue-on-error: true
       - name: Stemmingen scrapen
         id: stemmingen
-        run: python scrape_stemmingen.py
+        run: python scrapers/scrape_stemmingen.py
         env:
           SCRAPE_VANAF: ${{ env.SCRAPE_VANAF || github.event.inputs.vanaf }}
         continue-on-error: true
       - name: Collegeberichten scrapen
         id: collegeberichten
-        run: python scrape_collegeberichten.py
+        run: python scrapers/scrape_collegeberichten.py
         env:
           SCRAPE_VANAF: ${{ env.SCRAPE_VANAF || github.event.inputs.vanaf }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         continue-on-error: true
       - name: NOS lokaal-relevantie scrapen
         id: nos
-        run: python scrape_nos.py
+        run: python scrapers/scrape_nos.py
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         continue-on-error: true
       - name: Aanbestedingen scrapen (TED)
         id: aanbestedingen
-        run: python scrape_aanbestedingen.py
+        run: python scrapers/scrape_aanbestedingen.py
         env:
           SCRAPE_VANAF: ""
         continue-on-error: true
       - name: Camera's en woningsluitingen scrapen
         id: besluiten
-        run: python scrape_besluiten.py
+        run: python scrapers/scrape_besluiten.py
         env:
           SCRAPE_VANAF: ""
         continue-on-error: true

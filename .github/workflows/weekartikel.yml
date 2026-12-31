@@ -38,11 +38,11 @@ jobs:
       - name: Feiten verzamelen
         id: feiten
         run: |
-          python weekartikel_feiten.py ${{ github.event.inputs.tot && format('--tot {0}', github.event.inputs.tot) || '' }} --uit /tmp/feiten.json
+          python weekartikel/weekartikel_feiten.py ${{ github.event.inputs.tot && format('--tot {0}', github.event.inputs.tot) || '' }} --uit /tmp/feiten.json
       - name: Artikel schrijven en controleren
         id: schrijf
         run: |
-          python weekartikel_schrijf.py --feiten /tmp/feiten.json ${{ github.event.inputs.forceer == 'true' && '--forceer' || '' }}
+          python weekartikel/weekartikel_schrijf.py --feiten /tmp/feiten.json ${{ github.event.inputs.forceer == 'true' && '--forceer' || '' }}
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       - name: Wijzigingen committen en pushen
