@@ -143,9 +143,9 @@ function renderOvVerg() {
 
   let html = '';
   if (aankomend.length) {
-    html += `<div style="font-size:10px;color:var(--muted);font-weight:700;text-transform:uppercase;padding:2px 0 4px;">Aankomend</div>`
+    html += `<div class="mini-section">Aankomend</div>`
       + aankomend.map(item).join('')
-      + `<div style="font-size:10px;color:var(--muted);font-weight:700;text-transform:uppercase;padding:10px 0 4px;">Recent</div>`;
+      + `<div class="mini-section">Recent</div>`;
   }
   html += recent.map(item).join('') || '<div class="empty">Geen data</div>';
   document.getElementById('ovVerg').innerHTML = html;
@@ -171,45 +171,47 @@ function renderVergDuurChart() {
 
   if (data.length < 2) { el.innerHTML = '<div class="viz-empty">Onvoldoende data — start/eind ontbreken bij te veel vergaderingen</div>'; return; }
 
-  const W = 680, H = 220, PAD = { t: 14, r: 16, b: 34, l: 40 };
-  const pW = W - PAD.l - PAD.r, pH = H - PAD.t - PAD.b;
-  const maxMin = Math.max(...data.map(d => d.minuten)) * 1.1;
-  const slot = pW / data.length;
-  const barW = Math.max(4, Math.min(22, slot * 0.6));
+  tekenOpBreedte(el, W => {
+    const H = 220, PAD = { t: 14, r: 24, b: 34, l: 48 };
+    const pW = W - PAD.l - PAD.r, pH = H - PAD.t - PAD.b;
+    const maxMin = Math.max(...data.map(d => d.minuten)) * 1.1;
+    const slot = pW / data.length;
+    const barW = Math.min(22, slot * 0.6);
 
-  const bars = data.map((d, i) => {
-    const x = PAD.l + i * slot + (slot - barW) / 2;
-    const h = Math.round((d.minuten / maxMin) * pH);
-    const y = PAD.t + pH - h;
-    const kleur = d.type === 'Raadsvergadering' ? 'var(--navy)' : d.type === 'Commissievergadering' ? 'var(--teal)' : 'var(--hold)';
-    return `<rect x="${x}" y="${y}" width="${barW}" height="${h}" fill="${kleur}" opacity="0.85" rx="1">
-      <title>${d.datum}: ${Math.floor(d.minuten/60)}u${String(d.minuten%60).padStart(2,'0')} — ${esc(d.type||'')}</title></rect>`;
-  }).join('');
+    const bars = data.map((d, i) => {
+      const x = PAD.l + i * slot + (slot - barW) / 2;
+      const h = Math.round((d.minuten / maxMin) * pH);
+      const y = PAD.t + pH - h;
+      const kleur = d.type === 'Raadsvergadering' ? 'var(--navy)' : d.type === 'Commissievergadering' ? 'var(--teal)' : 'var(--hold)';
+      return `<rect x="${x}" y="${y}" width="${barW}" height="${h}" fill="${kleur}" opacity="0.85" rx="1">
+        <title>${d.datum}: ${Math.floor(d.minuten/60)}u${String(d.minuten%60).padStart(2,'0')} — ${esc(d.type||'')}</title></rect>`;
+    }).join('');
 
-  const yTicks = [0, Math.round(maxMin/2), Math.round(maxMin)].map(v => {
-    const y = PAD.t + pH - (v/maxMin)*pH;
-    return `<line x1="${PAD.l}" y1="${y}" x2="${PAD.l+pW}" y2="${y}" stroke="var(--rule)" stroke-width="0.5"/>
-            <text x="${PAD.l-6}" y="${y+3}" text-anchor="end" font-size="9" fill="var(--muted)">${Math.round(v/60)}u</text>`;
-  }).join('');
+    const yTicks = [0, Math.round(maxMin/2), Math.round(maxMin)].map(v => {
+      const y = PAD.t + pH - (v/maxMin)*pH;
+      return `<line x1="${PAD.l}" y1="${y}" x2="${PAD.l+pW}" y2="${y}" stroke="var(--rule)" stroke-width="0.5"/>
+              <text x="${PAD.l-6}" y="${y+3}" text-anchor="end" font-size="9" fill="var(--muted)">${Math.floor(v/60)}u${String(v%60).padStart(2,"0")}</text>`;
+    }).join('');
 
-  const stapX = Math.max(1, Math.ceil(data.length / 8));
-  const xLabels = data.map((d, i) => {
-    if (i % stapX !== 0) return '';
-    const x = PAD.l + i * slot + slot / 2;
-    return `<text x="${x}" y="${H-8}" text-anchor="middle" font-size="9" fill="var(--muted)">${fmtDate(d.datum,'short')}</text>`;
-  }).join('');
+    const stapX = Math.max(1, Math.ceil(data.length * 55 / pW));
+    const xLabels = data.map((d, i) => {
+      if (i % stapX !== 0) return '';
+      const x = PAD.l + i * slot + slot / 2;
+      return `<text x="${x}" y="${H-8}" text-anchor="middle" font-size="9" fill="var(--muted)">${fmtDate(d.datum,'short')}</text>`;
+    }).join('');
 
-  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:${H}px;">
-    ${yTicks}
-    <line x1="${PAD.l}" y1="${PAD.t}" x2="${PAD.l}" y2="${PAD.t+pH}" stroke="var(--rule)" stroke-width="1"/>
-    <line x1="${PAD.l}" y1="${PAD.t+pH}" x2="${PAD.l+pW}" y2="${PAD.t+pH}" stroke="var(--rule)" stroke-width="1"/>
-    ${bars}${xLabels}
-  </svg>
-  <div class="svg-chart-legend">
-    <span><span class="dot" style="background:var(--navy);"></span>Raadsvergadering</span>
-    <span><span class="dot" style="background:var(--teal);"></span>Commissievergadering</span>
-    <span><span class="dot" style="background:var(--hold);"></span>Overig</span>
-  </div>`;
+    return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:${H}px;">
+      ${yTicks}
+      <line x1="${PAD.l}" y1="${PAD.t}" x2="${PAD.l}" y2="${PAD.t+pH}" stroke="var(--rule)" stroke-width="1"/>
+      <line x1="${PAD.l}" y1="${PAD.t+pH}" x2="${PAD.l+pW}" y2="${PAD.t+pH}" stroke="var(--rule)" stroke-width="1"/>
+      ${bars}${xLabels}
+    </svg>
+    <div class="svg-chart-legend">
+      <span><span class="dot" style="background:var(--navy);"></span>Raadsvergadering</span>
+      <span><span class="dot" style="background:var(--teal);"></span>Commissievergadering</span>
+      <span><span class="dot" style="background:var(--hold);"></span>Overig</span>
+    </div>`;
+  });
 }
 
 // ══════════════════════════════════════════════════════════════════════════
