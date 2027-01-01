@@ -42,7 +42,6 @@ let _uvMaandFilter = ''; // '' = geen maandfilter, anders 'YYYY-MM' — toont da
 let _uvDagAangepastStart = null; // ISO-datum, of null als er geen eigen periode (slider) actief is voor de dag-grafieken
 let _uvDagAangepastEind  = null;
 let huidigeClaims = [];
-let _chartFractie = null;
 let totaalTeller = {};
 let percentageHistorie = {};
 
@@ -62,9 +61,17 @@ document.addEventListener('DOMContentLoaded', async () => {
 // ── TABS ──────────────────────────────────────────────────────────────────────
 function switchTab(el) {
   const name = el.dataset.tab;
-  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === name));
+  document.querySelectorAll('.tab').forEach(t => {
+    t.classList.toggle('active', t === el);
+    if (t === el) t.setAttribute('aria-current', 'page');
+    else t.removeAttribute('aria-current');
+  });
   document.querySelectorAll('.tab-content').forEach(c => c.classList.toggle('active', c.id === 'tab-' + name));
-  toonGroep(name);
+  const title = document.getElementById('pageTitle');
+  title.textContent = el.querySelector('span').textContent;
+  title.focus({ preventScroll: true });
+  el.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  window.scrollTo(0, 0);
   if (name === 'overzicht') scrollNaarVandaag();
 }
 

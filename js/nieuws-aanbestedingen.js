@@ -276,10 +276,15 @@ function updateStats() {
   // NIEUW: teller in de tabkop zelf, zodat 'm zichtbaar is zonder eerst naar
   // de moties-tab te navigeren.
   const motieTab = document.querySelector('.tab[data-tab="moties"]');
-  if (motieTab) motieTab.textContent = openstaand ? `Moties (${openstaand} open)` : 'Moties';
+  if (motieTab) {
+    if (openstaand) motieTab.dataset.open = `${openstaand} open`;
+    else delete motieTab.dataset.open;
+  }
 
   document.getElementById('statB').textContent = camerasActief.length + woningsluitingen.length;
-  document.getElementById('statBsub').textContent = camerasActief.length + ' camera actief (' + telCamerasPerStraat([...camerasActief, ...camerasGeschiedenis]).length + ' plekken ooit) · ' + woningsluitingen.length + ' sluiting';
+  document.getElementById('statBsub').textContent = camerasActief.length + (camerasActief.length === 1 ? ' camera actief' : " camera’s actief")
+    + ' (' + telCamerasPerStraat([...camerasActief, ...camerasGeschiedenis]).length + ' plekken ooit) · '
+    + woningsluitingen.length + (woningsluitingen.length === 1 ? ' sluiting' : ' sluitingen');
 
   document.getElementById('statC').textContent = collegebrieven.length;
   const totalClaims = collegebrieven.reduce((s, b) => s + (b.claims?.length || 0), 0);
@@ -342,8 +347,12 @@ function renderActiviteitHeatmap() {
   const maandLabelsHtml = weken.map(week => {
     const maand = new Date(week[0].datum + 'T00:00:00').getMonth();
     let label = '';
-    if (maand !== vorigeMaand) { label = maandNamenKort[maand]; vorigeMaand = maand; }
-    return `<div style="width:13px;font-size:9px;">${label}</div>`;
+    if (maand !== vorigeMaand) {
+      // Sla een afgebroken eerste maand over als het volgende label er al naast staat.
+      if (vorigeMaand !== -1 || weken[2][0].datum.slice(0, 7) === week[0].datum.slice(0, 7)) label = maandNamenKort[maand];
+      vorigeMaand = maand;
+    }
+    return `<div>${label}</div>`;
   }).join('');
 
   const flatCells = weken.map(week => week.map(dag =>
@@ -351,7 +360,7 @@ function renderActiviteitHeatmap() {
   ).join('')).join('');
 
   el.innerHTML = `
-    <div class="heatmap-wrap">
+    <div class="heatmap-wrap" style="--weeks:${weken.length}">
       <div class="heatmap-month-labels">${maandLabelsHtml}</div>
       <div class="heatmap-grid">${flatCells}</div>
       <div class="heatmap-legend">minder

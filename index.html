@@ -4,66 +4,70 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Zaanstad Raad Monitor</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-
-<!-- HEADER -->
 <header>
   <div class="header-brand">
-    <div class="header-icon">🏛</div>
-    <span class="header-title">Zaanstad Raad Monitor</span>
-    <span class="header-sub">Gemeenteraad · Data · Factcheck</span>
+    <svg aria-hidden="true" viewBox="0 0 40 40" width="40" height="40">
+      <rect width="40" height="40" rx="12" fill="var(--teal)"/>
+      <path d="M7 29V17l6-6 6 6v12z" fill="#8fe1d1"/>
+      <path d="M16 29V14l7-7 7 7v15z" fill="white"/>
+      <path d="M24 29V19l5-5 5 5v10z" fill="#53baaf"/>
+      <path d="M7 32h27" stroke="white" stroke-width="1.5"/>
+    </svg>
+    <div>Zaanstad<span>Raad Monitor</span></div>
   </div>
-  <div class="header-meta" id="headerMeta">—</div>
+  <nav aria-label="Onderdelen">
+    <button class="tab active" aria-current="page" data-tab="overzicht" aria-controls="tab-overzicht" onclick="switchTab(this)"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"/></svg><span>Overzicht</span></button>
+    <button class="tab" data-tab="weekartikel" aria-controls="tab-weekartikel" onclick="switchTab(this)"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 17V3h15v15a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V8h4 M10 7h7v4h-7z M10 15h7"/></svg><span>Weekartikel</span></button>
+    <button class="tab" data-tab="vergaderingen" aria-controls="tab-vergaderingen" onclick="switchTab(this)"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2Z M3 10h18 M7 3v4 M17 3v4 M8 14h1 M13 14h1 M8 17h1"/></svg><span>Vergaderingen</span></button>
+    <button class="tab" data-tab="moties" aria-controls="tab-moties" onclick="switchTab(this)"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 21V3h10l4 4v14Z M14 3v5h5 M9 12h6 M9 16h4"/></svg><span>Moties</span></button>
+    <button class="tab" data-tab="stemmingen" aria-controls="tab-stemmingen" onclick="switchTab(this)"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m8 7 3 3 6-7 M6 10H4l-2 6v5h20v-5l-2-6h-3 M2 16h20 M8 13h8"/></svg><span>Stemmingen</span></button>
+    <button class="tab" data-tab="collegebrieven" aria-controls="tab-collegebrieven" onclick="switchTab(this)"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5h14q2 0 2 2v10q0 2-2 2H5q-2 0-2-2V7q0-2 2-2Z M4 7l8 6 8-6"/></svg><span>Collegebrieven</span></button>
+    <button class="tab" data-tab="bekendmakingen" aria-controls="tab-bekendmakingen" onclick="switchTab(this)"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h13v13H3z M16 10l5-3v10l-5-3"/></svg><span>Camera’s &amp; sluitingen</span></button>
+    <button class="tab" data-tab="uitval" aria-controls="tab-uitval" onclick="switchTab(this)"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 18V6q0-3 3-3h8q3 0 3 3v12H5Z M5 7h14 M5 13h14 M8 15.5h1 M15 15.5h1 M7 18v3 M17 18v3"/></svg><span>EBS-uitval</span></button>
+    <button class="tab" data-tab="nos" aria-controls="tab-nos" onclick="switchTab(this)"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 18H5q-2 0-2-2V6q0-2 2-2h14q2 0 2 2v10q0 2-2 2h-5l-5 4Z M8 9h8 M8 13h5"/></svg><span>NOS lokaal</span></button>
+    <button class="tab" data-tab="aanbestedingen" aria-controls="tab-aanbestedingen" onclick="switchTab(this)"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h18v13H3z M8 7V4h8v3 M3 11q9 4 18 0 M12 12v3"/></svg><span>Aanbestedingen</span></button>
+    <button class="tab" data-tab="factcheck" aria-controls="tab-factcheck" onclick="switchTab(this)"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0 M16 16l5 5 M7.5 10.5l2 2 4-4"/></svg><span>Factcheck</span></button>
+  </nav>
 </header>
-
-<!-- TABS -->
-<nav>
-  <div class="tab active" data-tab="overzicht"     onclick="switchTab(this)">Overzicht</div>
-  <div class="tab"        data-tab="weekartikel"   onclick="switchTab(this)">📰 Weekartikel</div>
-  <div class="tab"        data-tab="vergaderingen"  onclick="switchTab(this)">Vergaderingen</div>
-  <div class="tab"        data-tab="moties"         onclick="switchTab(this)">Moties</div>
-  <div class="tab"        data-tab="bekendmakingen" onclick="switchTab(this)">Camera's &amp; Sluitingen</div>
-  <div class="tab"        data-tab="stemmingen"     onclick="switchTab(this)">Stemmingen</div>
-  <div class="tab"        data-tab="collegebrieven" onclick="switchTab(this)">Collegebrieven</div>
-  <div class="tab" data-tab="uitval"    onclick="switchTab(this)">🚌 Uitval</div>
-  <div class="tab"        data-tab="nos"            onclick="switchTab(this)">📰 NOS lokaal</div>
-  <div class="tab"        data-tab="aanbestedingen" onclick="switchTab(this)">📋 Aanbestedingen</div>
-  <div class="tab"        data-tab="factcheck"      onclick="switchTab(this)">✦ Factcheck</div>
-</nav>
-
-<!-- MAIN -->
 <main>
-
+  <div class="page-heading">
+    <h1 id="pageTitle" tabindex="-1">Overzicht</h1>
+    <div class="header-meta"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0 M12 7v5l3 2"/></svg><span id="headerMeta"></span></div>
+  </div>
   <!-- ── OVERZICHT ── -->
   <div class="tab-content active" id="tab-overzicht">
     <div class="stats" id="statsGrid">
       <div class="stat">
-        <div class="stat-label">Vergaderingen bijgehouden</div>
+        <div class="stat-label">Vergaderingen</div>
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2Z M3 10h18 M7 3v4 M17 3v4 M8 14h1 M13 14h1 M8 17h1"/></svg>
         <div class="stat-value" id="statV">—</div>
         <div class="stat-sub" id="statVsub">laden...</div>
       </div>
       <div class="stat">
-        <div class="stat-label">Moties ingediend</div>
+        <div class="stat-label">Moties &amp; amendementen</div>
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 21V3h10l4 4v14Z M14 3v5h5 M9 12h6 M9 16h4"/></svg>
         <div class="stat-value" id="statM">—</div>
         <div class="stat-sub" id="statMsub">laden...</div>
       </div>
       <div class="stat">
         <div class="stat-label">Camera's &amp; sluitingen</div>
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h13v13H3z M16 10l5-3v10l-5-3"/></svg>
         <div class="stat-value" id="statB">—</div>
         <div class="stat-sub" id="statBsub">na filter</div>
       </div>
       <div class="stat">
         <div class="stat-label">Collegebrieven</div>
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5h14q2 0 2 2v10q0 2-2 2H5q-2 0-2-2V7q0-2 2-2Z M4 7l8 6 8-6"/></svg>
         <div class="stat-value" id="statC">—</div>
         <div class="stat-sub" id="statCsub">laden...</div>
       </div>
       <div class="stat">
-        <div class="stat-label">Laatste vergadering</div>
-        <div class="stat-value" style="font-size:28px;padding-top:8px;" id="statL">—</div>
+        <div class="stat-label">Laatste op de agenda</div>
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0 M12 7v5l3 2"/></svg>
+        <div class="stat-value" id="statL">—</div>
         <div class="stat-sub" id="statLsub">laden...</div>
       </div>
     </div>
@@ -72,7 +76,7 @@
     <div class="card" style="margin-bottom:16px;">
       <div class="card-header">
         <span class="card-title">Activiteit door het jaar</span>
-        <span style="font-size:11px;color:var(--muted);">vergaderingen · moties · brieven · besluiten samen</span>
+        <span style="font-size:11px;color:var(--muted);">Vergaderingen, moties, collegebrieven en stemmingen</span>
       </div>
       <div id="activiteitHeatmap"><div class="empty">Laden...</div></div>
     </div>
@@ -83,43 +87,43 @@
     <div class="overview-grid">
       <div class="card">
         <div class="card-header">
-          <span class="card-title">Vergaderingen — recent &amp; aankomend</span>
-          <button class="card-link" onclick="switchTab(document.querySelector('[data-tab=vergaderingen]'))">Alle →</button>
+          <span class="card-title">Vergaderingen</span>
+          <button class="card-link" onclick="switchTab(document.querySelector('[data-tab=vergaderingen]'))">Bekijk alles →</button>
         </div>
         <div class="card-body" id="ovVerg"><div class="empty">Laden...</div></div>
       </div>
       <div class="card">
         <div class="card-header">
           <span class="card-title">Laatste stemmingen</span>
-          <button class="card-link" onclick="switchTab(document.querySelector('[data-tab=stemmingen]'))">Alle →</button>
+          <button class="card-link" onclick="switchTab(document.querySelector('[data-tab=stemmingen]'))">Bekijk alles →</button>
         </div>
         <div class="card-body" id="ovStem"><div class="empty">Laden...</div></div>
       </div>
       <div class="card">
         <div class="card-header">
-          <span class="card-title">EBS — laatste cijfers</span>
-          <button class="card-link" onclick="switchTab(document.querySelector('[data-tab=uitval]'))">Alle →</button>
+          <span class="card-title">EBS-uitval</span>
+          <button class="card-link" onclick="switchTab(document.querySelector('[data-tab=uitval]'))">Bekijk alles →</button>
         </div>
         <div class="card-body" id="ovEbs"><div class="empty">Laden...</div></div>
       </div>
       <div class="card">
         <div class="card-header">
           <span class="card-title">Laatste moties</span>
-          <button class="card-link" onclick="switchTab(document.querySelector('[data-tab=moties]'))">Alle →</button>
+          <button class="card-link" onclick="switchTab(document.querySelector('[data-tab=moties]'))">Bekijk alles →</button>
         </div>
         <div class="card-body" id="ovMot"><div class="empty">Laden...</div></div>
       </div>
       <div class="card">
         <div class="card-header">
           <span class="card-title">Camera's &amp; sluitingen — recent</span>
-          <button class="card-link" onclick="switchTab(document.querySelector('[data-tab=bekendmakingen]'))">Alle →</button>
+          <button class="card-link" onclick="switchTab(document.querySelector('[data-tab=bekendmakingen]'))">Bekijk alles →</button>
         </div>
         <div class="card-body" id="ovBk"><div class="empty">Laden...</div></div>
       </div>
       <div class="card">
         <div class="card-header">
           <span class="card-title">Recente collegebrieven met claims</span>
-          <button class="card-link" onclick="switchTab(document.querySelector('[data-tab=collegebrieven]'))">Alle →</button>
+          <button class="card-link" onclick="switchTab(document.querySelector('[data-tab=collegebrieven]'))">Bekijk alles →</button>
         </div>
         <div class="card-body" id="ovCb"><div class="empty">Laden...</div></div>
       </div>
@@ -152,7 +156,7 @@
 
   <div class="tab-content" id="tab-vergaderingen">
     <div class="filter-bar">
-      <select class="filter-select" id="filterVergType" onchange="renderVerg()">
+      <select class="filter-select" id="filterVergType" aria-label="Type vergadering" onchange="renderVerg()">
         <option value="">Alle typen</option>
         <option value="Raadsvergadering">Raadsvergadering</option>
         <option value="Commissievergadering">Commissievergadering</option>
@@ -176,7 +180,7 @@
         <span style="font-size:11px;color:var(--muted);">per raadslid, geaggregeerd per fractie</span>
       </div>
       <div class="filter-bar" style="padding:12px 16px 0;">
-        <select class="filter-select" id="toggleSpreektijdGroepering" onchange="renderSpreektijdRanglijst()">
+        <select class="filter-select" id="toggleSpreektijdGroepering" aria-label="Spreektijd groeperen" onchange="renderSpreektijdRanglijst()">
           <option value="fractie">Per fractie</option>
           <option value="raadslid">Per raadslid</option>
         </select>
@@ -242,10 +246,10 @@
     </div>
 
     <div class="filter-bar">
-      <select class="filter-select" id="filterPartij" onchange="renderMoties()">
+      <select class="filter-select" id="filterPartij" aria-label="Partij" onchange="renderMoties()">
         <option value="">Alle partijen</option>
       </select>
-      <select class="filter-select" id="filterStatus" onchange="renderMoties()">
+      <select class="filter-select" id="filterStatus" aria-label="Status voorstel" onchange="renderMoties()">
         <option value="">Alle statussen</option>
         <option value="aangenomen">Aangenomen</option>
         <option value="verworpen">Verworpen</option>
@@ -254,7 +258,7 @@
         <option value="geen_uitslag">Geen uitslag</option>
         <option value="nog_te_behandelen">Nog te behandelen</option>
       </select>
-      <select class="filter-select" id="filterType" onchange="renderMoties()">
+      <select class="filter-select" id="filterType" aria-label="Type voorstel in de tabel" onchange="renderMoties()">
         <option value="">Alle typen</option>
         <option value="Motie">Alleen moties</option>
         <option value="Amendement">Alleen amendementen</option>
@@ -262,7 +266,7 @@
     </div>
     <div class="card">
       <div style="overflow-x: auto;">
-        <table>
+        <table class="moties-tabel">
           <thead>
             <tr>
               <th>Motie / Amendement</th>
@@ -403,7 +407,7 @@
 
   <!-- ── STEMMINGEN ── -->
   <div class="tab-content" id="tab-stemmingen">
-    <div class="stats" id="stemStats" style="grid-template-columns:repeat(3,1fr);margin-bottom:16px;">
+    <div class="stats" id="stemStats">
       <div class="stat"><div class="stat-label">Stemmingen totaal</div><div class="stat-value" id="stemTotaal">—</div></div>
       <div class="stat"><div class="stat-label">Unaniem voor</div><div class="stat-value" id="stemUnaniem">—</div></div>
       <div class="stat"><div class="stat-label">Verdeeld</div><div class="stat-value" id="stemVerdeeld">—</div></div>
@@ -519,15 +523,15 @@
     </div>
 
     <div class="filter-bar">
-      <select class="filter-select" id="filterCbType" onchange="renderCollegebrieven()">
+      <select class="filter-select" id="filterCbType" aria-label="Type collegebrief" onchange="renderCollegebrieven()">
         <option value="">Alle typen</option>
         <option value="Raadsinformatiebrief">Raadsinformatiebrief</option>
         <option value="Kennisgeving">Kennisgeving</option>
       </select>
-      <select class="filter-select" id="filterCbPh" onchange="renderCollegebrieven()">
+      <select class="filter-select" id="filterCbPh" aria-label="Portefeuillehouder" onchange="renderCollegebrieven()">
         <option value="">Alle portefeuillehouders</option>
       </select>
-      <select class="filter-select" id="filterCbClaims" onchange="renderCollegebrieven()">
+      <select class="filter-select" id="filterCbClaims" aria-label="Claims" onchange="renderCollegebrieven()">
         <option value="">Alle brieven</option>
         <option value="claims">Alleen met claims</option>
         <option value="hoog">Alleen HOOG-prioriteit claims</option>
@@ -544,10 +548,10 @@
 
   <!-- ── UITVAL ── -->
 <div class="tab-content" id="tab-uitval">
-  <div id="uvKern" class="uv-kern"></div>
+  <div id="uvKern" class="uv-kern"><div class="empty">Laden…</div></div>
   <div class="uv-kaart">
     <div class="uv-filters">
-      <select id="uvPeriodeKeuze" onchange="renderUitval()"></select>
+      <select id="uvPeriodeKeuze" aria-label="Periode" onchange="renderUitval()"></select>
       <input id="uvZoek" type="search" placeholder="Zoek lijn…" oninput="renderUitval()">
       <label><input id="uvAlleenBoven" type="checkbox" onchange="renderUitval()"> Alleen boven 2%</label>
     </div>
@@ -612,7 +616,7 @@
     </div>
 
     <div class="filter-bar">
-      <select class="filter-select" id="filterNosHoek" onchange="renderNosLokaalLijst()">
+      <select class="filter-select" id="filterNosHoek" aria-label="Lokale invalshoek" onchange="renderNosLokaalLijst()">
         <option value="">Alle artikelen</option>
         <option value="ja">Alleen met lokale hoek</option>
         <option value="nee">Alleen zonder lokale hoek</option>
@@ -656,7 +660,7 @@
     </div>
 
     <div class="filter-bar">
-      <select class="filter-select" id="filterAanbStatus" onchange="renderAanbestedingenLijst()">
+      <select class="filter-select" id="filterAanbStatus" aria-label="Status aanbesteding" onchange="renderAanbestedingenLijst()">
         <option value="">Alle statussen</option>
         <option value="actief lopend">Actief lopend</option>
         <option value="gegund">Gegund</option>
@@ -747,7 +751,6 @@
 
 </main>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
 <script src="js/interface.js"></script>
 <script src="js/start.js"></script>
 <script src="js/uitval.js"></script>

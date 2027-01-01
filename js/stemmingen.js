@@ -117,46 +117,49 @@ function renderCoalitieTijdChart() {
   if (maandLijst.length < 2) { el.innerHTML = '<div class="viz-empty">Onvoldoende maanden met data</div>'; return; }
 
   const maandNamenKort = ['Jan','Feb','Mrt','Apr','Mei','Jun','Jul','Aug','Sep','Okt','Nov','Dec'];
-  const W = 680, H = 220, PAD = { t: 16, r: 16, b: 30, l: 36 };
-  const pW = W - PAD.l - PAD.r, pH = H - PAD.t - PAD.b;
+  tekenOpBreedte(el, W => {
+    const H = 220, PAD = { t: 16, r: 28, b: 30, l: 42 };
+    const pW = W - PAD.l - PAD.r, pH = H - PAD.t - PAD.b;
 
-  const puntenVoor = getter => maandLijst.map(([maand, d], i) => {
-    const x = PAD.l + (i / (maandLijst.length - 1)) * pW;
-    const noemer = getter === 'samen' ? d.vergelijkbaar : d.totaal;
-    const pct = noemer ? (d[getter] / noemer) * 100 : 0;
-    const y = PAD.t + pH - (pct / 100) * pH;
-    return [x, y, Math.round(pct)];
+    const puntenVoor = getter => maandLijst.map(([maand, d], i) => {
+      const x = PAD.l + (i / (maandLijst.length - 1)) * pW;
+      const noemer = getter === 'samen' ? d.vergelijkbaar : d.totaal;
+      const pct = noemer ? (d[getter] / noemer) * 100 : 0;
+      const y = PAD.t + pH - (pct / 100) * pH;
+      return [x, y, Math.round(pct)];
+    });
+    const samenPts   = puntenVoor('samen');
+    const unaniemPts = puntenVoor('unaniem');
+
+    const lijn = (arr, kleur) =>
+      `<polyline points="${arr.map(([x,y]) => `${x},${y}`).join(' ')}" fill="none" stroke="${kleur}" stroke-width="2.5" stroke-linejoin="round"/>` +
+      arr.map(([x, y, pct], i) => `<circle cx="${x}" cy="${y}" r="3" fill="white" stroke="${kleur}" stroke-width="2"><title>${maandLijst[i][0]}: ${pct}%</title></circle>`).join('');
+
+    const yTicks = [0, 25, 50, 75, 100].map(v => {
+      const y = PAD.t + pH - (v/100)*pH;
+      return `<line x1="${PAD.l}" y1="${y}" x2="${PAD.l+pW}" y2="${y}" stroke="var(--rule)" stroke-width="0.5"/>
+              <text x="${PAD.l-5}" y="${y+3}" text-anchor="end" font-size="9" fill="var(--muted)">${v}%</text>`;
+    }).join('');
+    const xLabels = maandLijst.map(([maand], i) => {
+      const x = PAD.l + (i / (maandLijst.length - 1)) * pW;
+      if (i % Math.ceil(maandLijst.length * 55 / pW)) return '';
+      const mn = parseInt(maand.split('-')[1]);
+      return `<text x="${x}" y="${H-8}" text-anchor="middle" font-size="9" fill="var(--muted)">${maandNamenKort[mn-1]} ’${maand.slice(2, 4)}</text>`;
+    }).join('');
+
+    return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:${H}px;">
+      ${yTicks}
+      <line x1="${PAD.l}" y1="${PAD.t}" x2="${PAD.l}" y2="${PAD.t+pH}" stroke="var(--rule)" stroke-width="1"/>
+      <line x1="${PAD.l}" y1="${PAD.t+pH}" x2="${PAD.l+pW}" y2="${PAD.t+pH}" stroke="var(--rule)" stroke-width="1"/>
+      ${lijn(samenPts, 'var(--teal)')}
+      ${lijn(unaniemPts, 'var(--go)')}
+      ${xLabels}
+    </svg>
+    <div class="svg-chart-legend">
+      <span><span class="dot" style="background:var(--teal);"></span>% coalitie &amp; oppositie stemmen samen (zelfde kant)</span>
+      <span><span class="dot" style="background:var(--go);"></span>% unanieme stemmingen</span>
+    </div>`;
   });
-  const samenPts   = puntenVoor('samen');
-  const unaniemPts = puntenVoor('unaniem');
-
-  const lijn = (arr, kleur) =>
-    `<polyline points="${arr.map(([x,y]) => `${x},${y}`).join(' ')}" fill="none" stroke="${kleur}" stroke-width="2.5" stroke-linejoin="round"/>` +
-    arr.map(([x, y, pct], i) => `<circle cx="${x}" cy="${y}" r="3" fill="white" stroke="${kleur}" stroke-width="2"><title>${maandLijst[i][0]}: ${pct}%</title></circle>`).join('');
-
-  const yTicks = [0, 25, 50, 75, 100].map(v => {
-    const y = PAD.t + pH - (v/100)*pH;
-    return `<line x1="${PAD.l}" y1="${y}" x2="${PAD.l+pW}" y2="${y}" stroke="var(--rule)" stroke-width="0.5"/>
-            <text x="${PAD.l-5}" y="${y+3}" text-anchor="end" font-size="9" fill="var(--muted)">${v}%</text>`;
-  }).join('');
-  const xLabels = maandLijst.map(([maand], i) => {
-    const x = PAD.l + (i / (maandLijst.length - 1)) * pW;
-    const mn = parseInt(maand.split('-')[1]);
-    return `<text x="${x}" y="${H-8}" text-anchor="middle" font-size="9" fill="var(--muted)">${maandNamenKort[mn-1]}</text>`;
-  }).join('');
-
-  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:${H}px;">
-    ${yTicks}
-    <line x1="${PAD.l}" y1="${PAD.t}" x2="${PAD.l}" y2="${PAD.t+pH}" stroke="var(--rule)" stroke-width="1"/>
-    <line x1="${PAD.l}" y1="${PAD.t+pH}" x2="${PAD.l+pW}" y2="${PAD.t+pH}" stroke="var(--rule)" stroke-width="1"/>
-    ${lijn(samenPts, 'var(--teal)')}
-    ${lijn(unaniemPts, 'var(--go)')}
-    ${xLabels}
-  </svg>
-  <div class="svg-chart-legend">
-    <span><span class="dot" style="background:var(--teal);"></span>% coalitie &amp; oppositie stemmen samen (zelfde kant)</span>
-    <span><span class="dot" style="background:var(--go);"></span>% unanieme stemmingen</span>
-  </div>`;
 }
 
 function renderStemmingen() {
@@ -317,8 +320,8 @@ function renderStemAllianties() {
       const key = [fRij, fKol].sort().join('||');
       const samen = coVote[key] || 0, tot = coTotal[key] || 0;
       const pct = tot ? Math.round(samen / tot * 100) : 0;
-      const kleur = `hsl(200, ${Math.round(pct * 0.8)}%, ${70 - pct * 0.3}%)`;
-      html += `<td style="text-align:center;padding:6px;background:${kleur};cursor:pointer;" onclick="toonAlliantieDetail('${esc(fRij)}','${esc(fKol)}')" title="${esc(fRij)} &amp; ${esc(fKol)}: ${samen}/${tot} (${pct}%)">${samen}<br><span style="font-size:9px;">${pct}%</span></td>`;
+      const kleur = `hsl(176, 55%, ${97 - pct * 0.69}%)`;
+      html += `<td style="text-align:center;padding:6px;background:${kleur};color:${pct >= 64 ? 'white' : 'var(--navy)'};cursor:pointer;" onclick="toonAlliantieDetail('${esc(fRij)}','${esc(fKol)}')" title="${esc(fRij)} &amp; ${esc(fKol)}: ${samen}/${tot} (${pct}%)">${samen}<br><span style="font-size:9px;">${pct}%</span></td>`;
     });
     html += '</tr>';
   });
@@ -337,13 +340,13 @@ function renderMeestVerdeeld() {
   document.getElementById('stemVerdeeldLijst').innerHTML = verdeeld.length === 0
     ? '<div class="viz-empty">Geen verdeelde stemmingen</div>'
     : `<div style="padding:14px 20px;">
-        <div style="display:flex;font-size:10px;color:var(--muted);margin-bottom:10px;padding-left:148px;">
+        <div class="verdeeld-kop">
           <span style="flex:1;text-align:center;">← Tegen &nbsp;|&nbsp; Voor →</span>
         </div>` +
       verdeeld.map(s => {
         const vp = s.voor_pct || 0, tp = s.tegen_pct || 0;
         const kort = s.titel.replace(/^(RV|OV\d+):\s*/i,'').slice(0, 36);
-        return `<div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
+        return `<div class="verdeeld-rij">
           <div style="width:140px;font-size:11px;color:var(--muted);text-align:right;flex-shrink:0;line-height:1.3;overflow:hidden;" title="${esc(s.titel)}">${esc(kort)}</div>
           <div style="display:flex;align-items:center;width:200px;flex-shrink:0;">
             <div style="display:flex;justify-content:flex-end;width:100px;">
@@ -378,38 +381,21 @@ function renderStemmenPerFractie() {
     });
   }
   const sortedFracties = Object.entries(fractieTeller).sort((a, b) => (b[1].voor + b[1].tegen) - (a[1].voor + a[1].tegen));
-  const fLabels    = sortedFracties.map(([naam]) => naam);
-  const fVoorVals  = sortedFracties.map(([, v]) => v.voor);
-  const fTegenVals = sortedFracties.map(([, v]) => v.tegen);
-  const fBarH      = Math.max(300, fLabels.length * 40 + 60);
-  const fractieLijstEl = document.getElementById('stemFractieLijst');
-  fractieLijstEl.innerHTML = `
-    <div style="position:relative;height:${fBarH}px;padding:8px 12px;">
-      <canvas id="fractieCanvas" role="img" aria-label="Voor en tegen stemmen per fractie">Stemmen per fractie.</canvas>
+  // Dezelfde schaal voor alle fracties, ook als het tabblad nog verborgen is.
+  const max = Math.max(1, ...sortedFracties.flatMap(([, v]) => [v.voor, v.tegen]));
+  document.getElementById('stemFractieLijst').innerHTML = sortedFracties.length ? `
+    <div class="svg-chart-legend">
+      <span><i class="dot" style="background:var(--go)"></i>Voor</span>
+      <span><i class="dot" style="background:var(--stop)"></i>Tegen</span>
     </div>
-    <div style="display:flex;gap:16px;padding:4px 20px 12px;font-size:11px;color:var(--muted);">
-      <span style="display:flex;align-items:center;gap:4px;"><span style="width:10px;height:10px;background:#177A3C;border-radius:2px;display:inline-block;"></span>Voor</span>
-      <span style="display:flex;align-items:center;gap:4px;"><span style="width:10px;height:10px;background:#B92B27;border-radius:2px;display:inline-block;"></span>Tegen</span>
-    </div>`;
-  if (_chartFractie) { _chartFractie.destroy(); _chartFractie = null; }
-  _chartFractie = new Chart(document.getElementById('fractieCanvas'), {
-    type: 'bar',
-    data: {
-      labels: fLabels,
-      datasets: [
-        { label: 'Voor',  data: fVoorVals,  backgroundColor: '#177A3C', borderRadius: 3, barThickness: 10 },
-        { label: 'Tegen', data: fTegenVals, backgroundColor: '#B92B27', borderRadius: 3, barThickness: 10 }
-      ]
-    },
-    options: {
-      indexAxis: 'y', responsive: true, maintainAspectRatio: false,
-      plugins: { legend: { display: false } },
-      scales: {
-        x: { grid: { color: '#D8D5CE' }, ticks: { color: '#6B7280', font: { size: 10 } } },
-        y: { grid: { display: false }, ticks: { color: '#374151', font: { size: 11 } } }
-      }
-    }
-  });
+    ${sortedFracties.map(([naam, v]) => `
+      <div class="fractie-rij">
+        <span>${esc(naam)}</span>
+        ${['voor','tegen'].map(stem => `<div class="fractie-stem ${stem}">
+          <div><i style="width:${100 * v[stem] / max}%"></i></div>
+          <span><span class="sr-only">${stem} </span>${v[stem]}</span>
+        </div>`).join('')}
+      </div>`).join('')}` : '<div class="viz-empty">Nog geen stemmen per fractie</div>';
 }
 
 async function renderAanwezigheid() {
@@ -431,7 +417,7 @@ async function renderAanwezigheid() {
     container.innerHTML = html;
     container.classList.remove('raadslid-placeholder');
   } catch (e) {
-    container.innerHTML = '<div class="raadslid-placeholder"><strong>Presentiedata nog niet beschikbaar</strong>Zorg dat de scraper raadsleden_presentie.json genereert.</div>';
+    container.innerHTML = '<strong>Aanwezigheid onbekend</strong>Er zijn geen presentiegegevens beschikbaar voor deze periode.';
   }
 }
 
