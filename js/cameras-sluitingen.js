@@ -45,7 +45,7 @@ function renderBekendmakingenDashboard() {
         return `<div class="bk-item">
           <div class="bk-top">
             <div>
-              <div class="bk-title-link" style="cursor:default;">${esc(c.camera)}</div>
+              <div class="bk-title-link" style="cursor:default;">📷 ${esc(c.camera)}</div>
               <div class="bk-meta">
                 <span class="bk-date">${fmtDate(c.start,'full')} t/m ${fmtDate(c.eind,'full')}</span>
                 <span class="badge ${bijnaVerlopen ? 'badge-hold' : 'badge-go'}">${dagenResterend} dagen resterend</span>
@@ -66,30 +66,18 @@ function tekenLijnGrafiek(containerId, data, label) {
   const container = document.getElementById(containerId);
   if (!container) return;
   if (!data || data.length < 2) { container.innerHTML = '<div class="viz-empty">Onvoldoende data</div>'; return; }
-  tekenOpBreedte(container, W => {
-    const H = 200, PAD = { t: 10, r: 22, b: 30, l: 40 };
-    const pW = W - PAD.l - PAD.r, pH = H - PAD.t - PAD.b;
-    const maxC = Math.max(...data.map(d => d.count), 1);
-    const pts = data.map((d, i) => [PAD.l + (i / (data.length - 1)) * pW, PAD.t + (1 - d.count / maxC) * pH]);
-    const line = pts.map(([x,y]) => `${x},${y}`).join(' ');
-    const area = [`${PAD.l},${PAD.t+pH}`, ...pts.map(([x,y]) => `${x},${y}`), `${PAD.l+pW},${PAD.t+pH}`].join(' ');
-    const maandNamen = ['Jan','Feb','Mrt','Apr','Mei','Jun','Jul','Aug','Sep','Okt','Nov','Dec'];
-    let laatsteX = -Infinity;
-    const labels = data.map((d, i) => {
-      // De punten zijn weken. Zet hooguit één label per maand.
-      if (i && d.maand.slice(0, 7) === data[i-1].maand.slice(0, 7)) return '';
-      const x = pts[i][0];
-      const m = Number(d.maand.slice(5, 7));
-      const stap = Math.ceil(data.length * 12 / pW);
-      if (x - laatsteX < 36 || (Number(d.maand.slice(0, 4)) * 12 + m - 1) % stap) return '';
-      laatsteX = x;
-      return `<text x="${x}" y="${H - 8}" text-anchor="middle" font-size="11" fill="var(--muted)">${maandNamen[m-1]}</text>`;
-    }).join('');
-    const yTicks = [...new Set([0, Math.ceil(maxC/2), maxC])];
-    const yLabels = yTicks.map(v => { const y = PAD.t + (1 - v / maxC) * pH; return `<text x="${PAD.l - 6}" y="${y + 4}" text-anchor="end" font-size="10" fill="#6B7280">${v}</text>`; }).join('');
-    const dots = pts.map(([x,y], i) => `<circle cx="${x}" cy="${y}" r="3" fill="white" stroke="var(--teal)" stroke-width="2"><title>${data[i].count} in ${data[i].maand}</title></circle>`).join('');
-    return `<svg role="img" aria-label="${esc(label)}" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:${H}px;"><line x1="${PAD.l}" y1="${PAD.t}" x2="${PAD.l}" y2="${PAD.t+pH}" stroke="var(--rule)" stroke-width="1"/><line x1="${PAD.l}" y1="${PAD.t+pH}" x2="${PAD.l+pW}" y2="${PAD.t+pH}" stroke="var(--rule)" stroke-width="1"/>${yLabels}<polygon points="${area}" fill="var(--teal)" fill-opacity="0.06"/><polyline points="${line}" fill="none" stroke="var(--teal)" stroke-width="2.5" stroke-linejoin="round"/>${dots}${labels}</svg>`;
-  });
+  const W = 500, H = 200, PAD = { t: 10, r: 16, b: 30, l: 40 };
+  const pW = W - PAD.l - PAD.r, pH = H - PAD.t - PAD.b;
+  const maxC = Math.max(...data.map(d => d.count), 1);
+  const pts = data.map((d, i) => [PAD.l + (i / (data.length - 1)) * pW, PAD.t + (1 - d.count / maxC) * pH]);
+  const line = pts.map(([x,y]) => `${x},${y}`).join(' ');
+  const area = [`${PAD.l},${PAD.t+pH}`, ...pts.map(([x,y]) => `${x},${y}`), `${PAD.l+pW},${PAD.t+pH}`].join(' ');
+  const maandNamen = ['Jan','Feb','Mrt','Apr','Mei','Jun','Jul','Aug','Sep','Okt','Nov','Dec'];
+  const labels = data.map((d, i) => { const x = PAD.l + (i / (data.length - 1)) * pW; const m = parseInt(d.maand.split('-')[1]); if (i > 0 && parseInt(data[i - 1].maand.split('-')[1]) === m) return ''; return `<text x="${x}" y="${H - 8}" text-anchor="middle" font-size="10" fill="#6B7280">${maandNamen[m-1]}</text>`; }).join('');
+  const yTicks = [0, Math.ceil(maxC/2), maxC];
+  const yLabels = yTicks.map(v => { const y = PAD.t + (1 - v / maxC) * pH; return `<text x="${PAD.l - 6}" y="${y + 4}" text-anchor="end" font-size="10" fill="#6B7280">${v}</text>`; }).join('');
+  const dots = pts.map(([x,y], i) => `<circle cx="${x}" cy="${y}" r="3" fill="white" stroke="#006B7B" stroke-width="2"><title>${data[i].count} in ${data[i].maand}</title></circle>`).join('');
+  container.innerHTML = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;"><line x1="${PAD.l}" y1="${PAD.t}" x2="${PAD.l}" y2="${PAD.t+pH}" stroke="#D8D5CE" stroke-width="1"/><line x1="${PAD.l}" y1="${PAD.t+pH}" x2="${PAD.l+pW}" y2="${PAD.t+pH}" stroke="#D8D5CE" stroke-width="1"/>${yLabels}<polygon points="${area}" fill="#006B7B" fill-opacity="0.06"/><polyline points="${line}" fill="none" stroke="#006B7B" stroke-width="2.5" stroke-linejoin="round"/>${dots}${labels}</svg>`;
 }
 function tekenHorizontaleBalken(containerId, data, eenheid) {
   const container = document.getElementById(containerId);
@@ -115,35 +103,33 @@ function renderWoningPerDagChart() {
   const dagLijst = Object.entries(perDag).sort((a, b) => a[0].localeCompare(b[0]));
   if (dagLijst.length < 1) { container.innerHTML = '<div class="viz-empty">Onvoldoende data</div>'; return; }
 
-  tekenOpBreedte(container, W => {
-    const H = 200, PAD = { t: 10, r: 16, b: 30, l: 36 };
-    const pW = W - PAD.l - PAD.r, pH = H - PAD.t - PAD.b;
-    const maxC = Math.max(...dagLijst.map(([, n]) => n), 1);
-    const slot = pW / dagLijst.length;
-    const barW = Math.min(46, slot * 0.6);
-    const labelStap = Math.max(1, Math.ceil(dagLijst.length * 46 / pW));
+  const W = 500, H = 200, PAD = { t: 10, r: 16, b: 30, l: 36 };
+  const pW = W - PAD.l - PAD.r, pH = H - PAD.t - PAD.b;
+  const maxC = Math.max(...dagLijst.map(([, n]) => n), 1);
+  const slot = pW / dagLijst.length;
+  const barW = Math.max(4, Math.floor(slot * 0.6));
+  const labelStap = Math.max(1, Math.ceil(dagLijst.length / 12));
 
-    const bars = dagLijst.map(([datum, n], i) => {
-      const x = PAD.l + i * slot + (slot - barW) / 2;
-      const h = Math.round((n / maxC) * pH);
-      const y = PAD.t + pH - h;
-      const label = (i % labelStap === 0)
-        ? `<text x="${x + barW / 2}" y="${H - 8}" text-anchor="middle" font-size="9" fill="#6B7280">${datum.slice(5)}</text>`
-        : '';
-      return `<rect x="${x}" y="${y}" width="${barW}" height="${h}" fill="var(--teal)" opacity="0.82" rx="1"><title>${datum}: ${n}</title></rect>${label}`;
-    }).join('');
+  const bars = dagLijst.map(([datum, n], i) => {
+    const x = PAD.l + i * slot + (slot - barW) / 2;
+    const h = Math.round((n / maxC) * pH);
+    const y = PAD.t + pH - h;
+    const label = (i % labelStap === 0)
+      ? `<text x="${x + barW / 2}" y="${H - 8}" text-anchor="middle" font-size="9" fill="#6B7280">${datum.slice(5)}</text>`
+      : '';
+    return `<rect x="${x}" y="${y}" width="${barW}" height="${h}" fill="#006B7B" opacity="0.82" rx="1"><title>${datum}: ${n}</title></rect>${label}`;
+  }).join('');
 
-    const yTicks = [...new Set([0, Math.ceil(maxC / 2), maxC])].map(v => {
-      const y = PAD.t + pH - (v / maxC) * pH;
-      return `<text x="${PAD.l - 6}" y="${y + 4}" text-anchor="end" font-size="10" fill="#6B7280">${v}</text>`;
-    }).join('');
+  const yTicks = [0, Math.ceil(maxC / 2), maxC].map(v => {
+    const y = PAD.t + pH - (v / maxC) * pH;
+    return `<text x="${PAD.l - 6}" y="${y + 4}" text-anchor="end" font-size="10" fill="#6B7280">${v}</text>`;
+  }).join('');
 
-    return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;">
-      <line x1="${PAD.l}" y1="${PAD.t}" x2="${PAD.l}" y2="${PAD.t+pH}" stroke="var(--rule)" stroke-width="1"/>
-      <line x1="${PAD.l}" y1="${PAD.t+pH}" x2="${PAD.l+pW}" y2="${PAD.t+pH}" stroke="var(--rule)" stroke-width="1"/>
-      ${yTicks}${bars}
-    </svg>`;
-  });
+  container.innerHTML = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;">
+    <line x1="${PAD.l}" y1="${PAD.t}" x2="${PAD.l}" y2="${PAD.t+pH}" stroke="#D8D5CE" stroke-width="1"/>
+    <line x1="${PAD.l}" y1="${PAD.t+pH}" x2="${PAD.l+pW}" y2="${PAD.t+pH}" stroke="#D8D5CE" stroke-width="1"/>
+    ${yTicks}${bars}
+  </svg>`;
 }
 
 function renderOvBk() {
@@ -212,30 +198,19 @@ function renderOvMot() {
   }).join('') || '<div class="empty">Geen data</div>';
 }
 
-// Toon de standaardperiode, onafhankelijk van zoeken en sorteren in EBS.
+// NIEUW: laatste EBS-cijfers (Overzicht-tab) — hergebruikt de cumulatieve
+// stats die renderUitval() al berekent, om dubbele logica te voorkomen.
 function renderOvEbs() {
+  const el = document.getElementById('ovEbs');
+  if (!el) return;
   const dagen = uvDagen('');
   const lijnen = uvPerLijn(dagen).sort((a, b) => b.uitgevallen - a.uitgevallen);
-  const el = document.getElementById('ovEbs');
-  const gepland = lijnen.reduce((som, r) => som + r.gepland, 0);
-  const uit = lijnen.reduce((som, r) => som + r.uitgevallen, 0);
-  if (!gepland) {
-    el.innerHTML = '<div class="empty">Geen uitvaldata beschikbaar</div>';
-    return;
-  }
-  el.innerHTML = `
-    <div class="ebs-cijfers">
-      <strong>${uvProcent(uit / gepland * 100)}</strong>
-      <span>${uvGetal(uit)} van ${uvGetal(gepland)} ritten uitgevallen</span>
-      <small>${fmtDate(dagen[0][0])} t/m ${fmtDate(dagen[dagen.length - 1][0])}</small>
-    </div>
-    <div class="viz-bar-list">${lijnen.filter(r => r.uitgevallen).slice(0, 5).map(r => `
-      <div class="viz-bar-row">
-        <span>Lijn ${esc(r.lijn)}</span>
-        <div class="viz-bar-track"><div class="viz-bar-fill" style="width:${100*r.uitgevallen/lijnen[0].uitgevallen}%;background:var(--teal)"></div></div>
-        <span title="Uitgevallen ritten">${uvGetal(r.uitgevallen)}</span>
-      </div>`).join('')}
-    </div>`;
+  if (!lijnen.length) { el.innerHTML = '<div class="empty">Geen uitvaldata</div>'; return; }
+  const gepland = lijnen.reduce((s, r) => s + r.gepland, 0);
+  const uit = lijnen.reduce((s, r) => s + r.uitgevallen, 0);
+  el.innerHTML = [['Uitvalpercentage', uvProcent(uit / gepland * 100)], ['Uitgevallen ritten', uvGetal(uit)], ['Meeste uitval', 'lijn ' + esc(lijnen[0].lijn)]]
+    .map(([naam, waarde]) => `<div class="ov-cijfer"><span>${naam}</span><strong>${waarde}</strong></div>`).join('')
+    + `<small class="uv-noot">sinds ${fmtDate(dagen[0][0])}</small>`;
 }
 
 function renderBekendmakingenLijst() {
@@ -266,7 +241,7 @@ function renderCamGeschiedenisLijst() {
   container.innerHTML = [...camerasGeschiedenis].sort((a,b) => b.eind.localeCompare(a.eind)).map(c => `
     <div class="bk-item">
       <div class="bk-top"><div>
-        <div class="bk-title-link" style="cursor:default;">${esc(c.camera)}</div>
+        <div class="bk-title-link" style="cursor:default;">📷 ${esc(c.camera)}</div>
         <div class="bk-meta">
           <span class="badge badge-hold">Verlopen</span>
           <span class="bk-date">${fmtDate(c.start,'full')} t/m ${fmtDate(c.eind,'full')}</span>
@@ -463,7 +438,7 @@ function renderOverlapLijst() {
   if (!matches.length) { el.innerHTML = '<div class="empty">Geen overlap gevonden tussen camera- en woningsluitingslocaties.</div>'; return; }
   el.innerHTML = matches.map(m => `<div class="bk-item">
     <div class="bk-top"><div>
-      <div class="bk-title-link" style="cursor:default;">${esc(m.camera)} ↔ 🏠 ${esc(m.woning.adres)}</div>
+      <div class="bk-title-link" style="cursor:default;">📷 ${esc(m.camera)} ↔ 🏠 ${esc(m.woning.adres)}</div>
       <div class="bk-meta">
         <span class="bk-date">${fmtDate(m.woning.datum, 'full')}</span>
         <a href="${m.woning.link || '#'}" target="_blank" style="font-size:11px;color:var(--teal);">Artikel →</a>
