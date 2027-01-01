@@ -1,5 +1,41 @@
 [
   {
+    "id": "EBS:1067:7000_2027-01-01",
+    "journey_id": "EBS:1067:7000",
+    "datum": "2027-01-01",
+    "lijn": "67",
+    "lijnkleur": "#004899",
+    "categorie": "M-net",
+    "product_label": "MeerPlus",
+    "drukte_icoon": "crowd0.svg",
+    "drukte_omschrijving": "leeg",
+    "status": "cancelled",
+    "oorzaak_categorieen": [
+      "Personeel",
+      "Logistiek"
+    ],
+    "oorzaak_raw": "Cause: Personeel, Logistiek",
+    "terminus_alert": null,
+    "advies": null,
+    "haltes": [
+      {
+        "halte_id": "NL:S:37220130",
+        "halte_naam": "Station Zaandam (Provincialeweg)",
+        "geplande_tijd": "08:20",
+        "vertraging_min": 0,
+        "status": "cancelled",
+        "vertrokken": false,
+        "realtime": false,
+        "platform": "Perron A",
+        "bestemming": "Purmerend via Wormerveer"
+      }
+    ],
+    "eerste_tijd": "08:20",
+    "dagdeel": "ochtendspits",
+    "bijgewerkt": "2027-01-01 05:40:55",
+    "eerst_gezien": "2027-01-01 05:40:55"
+  },
+  {
     "id": "EBS:1067:7001_2027-01-01",
     "journey_id": "EBS:1067:7001",
     "datum": "2027-01-01",
@@ -32,7 +68,7 @@
     ],
     "eerste_tijd": "07:24",
     "dagdeel": "ochtendspits",
-    "bijgewerkt": "2027-01-01 05:31:07",
+    "bijgewerkt": "2027-01-01 05:40:55",
     "eerst_gezien": "2027-01-01 04:50:41"
   }
 ]
