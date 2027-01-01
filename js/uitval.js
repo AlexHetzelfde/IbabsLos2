@@ -28,7 +28,9 @@ async function loadUitval() {
     });
     uitval = Object.values(laatsteVersie);
     renderUitval();
+    renderOvEbs();
   } catch (e) {
+    document.getElementById('ovEbs').innerHTML = '<div class="empty">Geen uitvaldata beschikbaar</div>';
     document.getElementById('uvKern').innerHTML =
       e.message === '404'
         ? '<div class="empty">Nog geen uitvaldata — draai eerst scrape_ebs.py.</div>'

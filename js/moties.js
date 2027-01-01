@@ -97,24 +97,20 @@ function stemmingBar(m) {
   </div>`;
 }
 
-// NIEUW #13: scatter herbouwd als losstaande, herbruikbare functie zodat we
-//'m kunnen filteren op type (Motie/Amendement) zonder renderMotiesVisuals
-// opnieuw te draaien.
-const PARTIJ_KORT_GLOBAL = {
-  'GROENLINKS – PvdA': 'GL-PvdA', 'Groenlinks/PvdA': 'GL-PvdA',
-  'Democratisch Zaanstad': 'DZ', 'Forum voor Democratie': 'FvD',
-  'Forum voor democratie': 'FvD', 'Partij voor de Dieren': 'PvdD',
-  'ChristenUnie': 'CU', 'Lokaal Zaans': 'LZ', 'Groep de Boer': 'GdB',
-};
-function kortGlobal(naam) { return PARTIJ_KORT_GLOBAL[naam] || naam; }
+// Dezelfde partijen in een andere volgorde zijn één combinatie.
+function vasteCombinatie(partij) {
+  return [...new Set(partij.replace(/forum voor democratie/gi, 'Forum voor Democratie')
+    .split(/[\n,]+/).map(x => x.trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'nl')).join('\n');
+}
 
 function berekenPartijStatsVoorType(typeFilter) {
   const stats = {};
   moties.forEach(m => {
     if (!m.partij) return;
     if (typeFilter && m.type !== typeFilter) return;
-    if (!stats[m.partij]) stats[m.partij] = { totaal: 0, aangenomen: 0, verworpen: 0 };
-    const s = stats[m.partij];
+    const combinatie = vasteCombinatie(m.partij);
+    if (!stats[combinatie]) stats[combinatie] = { totaal: 0, aangenomen: 0, verworpen: 0 };
+    const s = stats[combinatie];
     s.totaal++;
     const eff = effectieveMotieStatus(m);
     if (eff === 'aangenomen') s.aangenomen++;
@@ -126,36 +122,75 @@ function berekenPartijStatsVoorType(typeFilter) {
   });
 }
 
-function bouwScatterSVG(typeFilter) {
-  const groepen = {};
-  berekenPartijStatsVoorType(typeFilter).forEach(p => {
-    const partijen = [...new Set(p.naam.split(/[\n,]+/).map(x => x.trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'nl'));
-    const sleutel = partijen.join('|').toLowerCase() || p.naam;
-    const g = groepen[sleutel] || (groepen[sleutel] = { partijen: partijen.length ? partijen : [p.naam], totaal: 0, aangenomen: 0, verworpen: 0 });
-    g.totaal += p.totaal; g.aangenomen += p.aangenomen; g.verworpen += p.verworpen;
+function bouwSpreidingsdiagram(typeFilter) {
+  const scatter = berekenPartijStatsVoorType(typeFilter).filter(p => p.pct !== null && p.totaal >= 2);
+  if (!scatter.length) return '<div class="viz-empty">Onvoldoende data voor deze weergave</div>';
+  // Eén punt per coördinaat. Alle namen en noemers blijven afzonderlijk leesbaar.
+  const groepen = new Map();
+  scatter.sort((a, b) => b.totaal - a.totaal || b.pct - a.pct).forEach(p => {
+    const sleutel = p.totaal + '-' + p.pct;
+    if (!groepen.has(sleutel)) groepen.set(sleutel, []);
+    groepen.get(sleutel).push(p);
   });
-  const rijen = Object.values(groepen).filter(g => g.totaal >= 2 && g.aangenomen + g.verworpen > 0)
-    .sort((a, b) => b.totaal - a.totaal || b.aangenomen - a.aangenomen);
-  if (!rijen.length) return '<div class="viz-empty">Onvoldoende data voor deze weergave</div>';
-  const grootste = rijen[0].totaal;
-  const rij = g => {
-    const pct = Math.round(g.aangenomen / (g.aangenomen + g.verworpen) * 100);
-    return `<div class="rang-rij">
-      <div class="rang-naam">${g.partijen.map(p => `<span class="${COALITIE_FRACTIES.has(p) ? 'coalitie' : ''}">${esc(p)}</span>`).join('')}</div>
-      <div class="rang-baan"><div style="width:${g.totaal / grootste * 100}%">
-        <i class="ja" style="flex:${g.aangenomen}"></i><i class="nee" style="flex:${g.verworpen}"></i><i style="flex:${g.totaal - g.aangenomen - g.verworpen}"></i>
-      </div></div>
-      <div class="rang-cijfer"><strong>${pct}%</strong><small>${g.aangenomen} van ${g.aangenomen + g.verworpen} met uitslag</small></div>
-    </div>`;
-  };
-  return `<p class="uv-noot">Balklengte = aantal ingediend. Groen = aangenomen, rood = verworpen, grijs = overig. Het percentage telt alleen moties met een uitslag. Gekleurde naam = coalitie.</p>
-    ${rijen.slice(0, 10).map(rij).join('')}
-    ${rijen.length > 10 ? `<details><summary class="toon-meer">Toon alle ${rijen.length}</summary>${rijen.slice(10).map(rij).join('')}</details>` : ''}`;
+
+  const max = scatter[0].totaal;
+  const stap = Math.max(1, Math.ceil(max / 6));
+  const eind = Math.ceil(max / stap) * stap;
+  const namen = [...groepen.values()];
+  const kleur = p => COALITIE_FRACTIES.has(p.naam) ? 'coalitie' : 'overig';
+  const assen = [0, 25, 50, 75, 100].map(v =>
+    `<div class="y-lijn" style="bottom:${v}%"><span>${v}%</span></div>`).join('') +
+    Array.from({length: eind / stap + 1}, (_, i) =>
+      `<span class="x-tick" style="left:${100 * i * stap / eind}%">${i * stap}</span>`).join('');
+  const punten = namen.map((groep, i) => {
+    const p = groep[0];
+    const label = `${groep.map(r => r.naam).join(', ')} · ${p.totaal} ingediend · ${p.pct}% aangenomen`;
+    const klasse = groep.some(r => kleur(r) !== kleur(p)) ? 'gemengd' : kleur(p);
+    return `<button class="punt ${klasse}" data-punt="${i}" title="${esc(label)}" aria-label="${esc(label)}"
+      style="left:${100 * p.totaal / eind}%;bottom:${p.pct}%;--diameter:${18 + 16 * p.totaal / max}px">
+      ${groep.length > 1 ? groep.length : ''}
+    </button>`;
+  }).join('');
+  const rijen = namen.map((groep, i) => groep.map(p =>
+    `<button class="punt-rij" data-punt="${i}">
+      <span><i class="dot ${kleur(p)}"></i>${esc(p.naam).replace(/\r?\n/g, ' + ')}</span>
+      <span>${p.totaal}</span>
+      <span><b>${p.pct}%</b><small>${p.aangenomen} van ${p.aangenomen + p.verworpen}</small></span>
+    </button>`).join('')).join('');
+  return `<div class="scatter">
+    <div class="scatter-plot">
+      <span>Aangenomen</span>
+      <div class="plot" style="--stappen:${eind}">${assen}${punten}</div>
+      <div class="x-label">Aantal ingediend</div>
+    </div>
+    <div class="punt-lijst" aria-label="Resultaten per fractie of combinatie" role="group">
+      <div class="punt-kop"><span>Fractie of combinatie</span><span>Ingediend</span><span>Aangenomen</span></div>
+      ${rijen}
+    </div>
+    <div class="svg-chart-legend">
+      <span><i class="dot coalitie"></i>Coalitiefractie</span>
+      <span><i class="dot overig"></i>Overige indieners</span>
+      <span>Klik op een punt om de bijbehorende rijen te zien. Het cijfer geeft het aantal rijen aan.</span>
+    </div>
+  </div>`;
+}
+
+function markeerPunt(event) {
+  const bron = event.target.closest('[data-punt]');
+  if (!bron) return;
+  const grafiek = bron.closest('.scatter');
+  grafiek.querySelectorAll('[data-punt]').forEach(el =>
+    el.classList.toggle('gekozen', el.dataset.punt === bron.dataset.punt));
+  if (bron.classList.contains('punt') && event.type !== 'pointerover') {
+    const rij = grafiek.querySelector('.punt-rij.gekozen');
+    const lijst = rij.parentElement;
+    lijst.scrollTop = rij.offsetTop - lijst.firstElementChild.offsetHeight;
+  }
 }
 
 function switchScatterType(val) {
   const container = document.getElementById('scatterContainer');
-  if (container) container.innerHTML = bouwScatterSVG(val || null);
+  if (container) container.innerHTML = bouwSpreidingsdiagram(val || null);
 }
 
 // ── MOTIES VISUALISATIES ──────────────────────────────────────────────────────
@@ -233,23 +268,24 @@ function renderMotiesVisuals() {
   const meestActief = partijLijst.reduce((a, b) => b.totaal > a.totaal ? b : a, partijLijst[0] || { naam:'—', totaal:0 });
 
   // ── TREND SVG ─────────────────────────────────────────────────────────────
-  function trendSVG() {
+  function trendSVG(W) {
     if (maandLijst.length < 2) return '<div class="viz-empty">Onvoldoende data</div>';
-    const W = 700, H = 160;
-    const PAD = { t:12, r:16, b:28, l:36 };
+    const H = 190;
+    const PAD = { t:12, r:26, b:28, l:36 };
     const pW = W - PAD.l - PAD.r, pH = H - PAD.t - PAD.b;
     const maxC = Math.max(...maandLijst.map(([,d]) => d.totaal), 1);
     const slot = pW / maandLijst.length;
-    const barW = Math.max(8, Math.floor(slot * 0.65));
+    const barW = Math.min(64, slot * 0.65);
 
     const bars = maandLijst.map(([maand, d], i) => {
       const x   = PAD.l + i * slot + (slot - barW) / 2;
       const mn  = parseInt(maand.split('-')[1]);
       const yr  = maand.split('-')[0].slice(2);
       const yBase = PAD.t + pH;
-      const hAng  = Math.round((d.aangenomen / maxC) * pH);
-      const hVer  = Math.round((d.verworpen  / maxC) * pH);
-      const hRest = Math.round((d.totaal     / maxC) * pH) - hAng - hVer;
+      const hAng  = d.aangenomen / maxC * pH;
+      const hVer  = d.verworpen / maxC * pH;
+      const hRest = (d.totaal - d.aangenomen - d.verworpen) / maxC * pH;
+      const label = i % Math.ceil(maandLijst.length * 55 / pW) === 0 ? maandNamen[mn-1] + ' ’' + yr : '';
       return `
         <rect x="${x}" y="${yBase - hAng}" width="${barW}" height="${hAng}" fill="var(--go)" opacity="0.82" rx="1">
           <title>${d.aangenomen} aangenomen</title></rect>
@@ -257,10 +293,10 @@ function renderMotiesVisuals() {
           <title>${d.verworpen} verworpen</title></rect>
         <rect x="${x}" y="${yBase - hAng - hVer - hRest}" width="${barW}" height="${hRest}" fill="var(--rule)" opacity="0.9">
           <title>${d.totaal - d.aangenomen - d.verworpen} aangehouden/ingetrokken</title></rect>
-        <text x="${x+barW/2}" y="${H-4}" text-anchor="middle" font-size="9" fill="var(--muted)">${maandNamen[mn-1]}'${yr}</text>`;
+        <text x="${x+barW/2}" y="${H-4}" text-anchor="middle" font-size="9" fill="var(--muted)">${label}</text>`;
     }).join('');
 
-    const yTicks = [0, Math.ceil(maxC/2), maxC].map(v => {
+    const yTicks = [...new Set([0, Math.ceil(maxC/2), maxC])].map(v => {
       const y = PAD.t + pH - (v/maxC)*pH;
       return `<line x1="${PAD.l}" y1="${y}" x2="${PAD.l+pW}" y2="${y}" stroke="var(--rule)" stroke-width="0.5"/>
               <text x="${PAD.l-4}" y="${y+3}" text-anchor="end" font-size="9" fill="var(--muted)">${v}</text>`;
@@ -272,7 +308,7 @@ function renderMotiesVisuals() {
       <line x1="${PAD.l}" y1="${PAD.t+pH}" x2="${PAD.l+pW}" y2="${PAD.t+pH}" stroke="var(--rule)" stroke-width="1"/>
       ${bars}
     </svg>
-    <div style="display:flex;gap:16px;padding:0 0 8px;font-size:10px;color:var(--muted);">
+    <div class="svg-chart-legend">
       <span style="display:flex;align-items:center;gap:4px;"><span style="width:8px;height:8px;background:var(--go);opacity:.82;display:inline-block;"></span>Aangenomen</span>
       <span style="display:flex;align-items:center;gap:4px;"><span style="width:8px;height:8px;background:var(--stop);opacity:.75;display:inline-block;"></span>Verworpen</span>
       <span style="display:flex;align-items:center;gap:4px;"><span style="width:8px;height:8px;background:var(--rule);display:inline-block;"></span>Aangehouden / ingetrokken</span>
@@ -291,7 +327,7 @@ function renderMotiesVisuals() {
       const sLabel = isAan ? '✓ Aangenomen' : '✗ Verworpen';
       const titel  = m.titel.replace(/^[A-Z0-9]+(?:\s+\([^)]+\))?\s+/i, '');
       return `
-        <div style="display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--rule);">
+        <div class="marge-rij">
           <div style="width:200px;flex-shrink:0;">
             <div style="font-size:11px;font-weight:600;line-height:1.35;color:var(--text);">${esc(titel)}</div>
             <div style="font-size:10px;color:var(--muted);margin-top:2px;">${fmtDate(m.datum,'short')} · marge ${m.marge}%</div>
@@ -314,7 +350,7 @@ function renderMotiesVisuals() {
     }).join('');
 
     return `<div style="padding:0 20px 12px;">
-      <div style="display:flex;gap:12px;padding-bottom:8px;border-bottom:2px solid var(--rule);margin-bottom:2px;">
+      <div class="marge-kop">
         <div style="width:200px;flex-shrink:0;"></div>
         <div style="flex:1;display:flex;">
           <div style="flex:1;text-align:center;font-size:10px;font-weight:700;color:var(--stop);letter-spacing:.5px;">← TEGEN</div>
@@ -344,29 +380,28 @@ function renderMotiesVisuals() {
       </div>
       <div class="viz-stat">
         <div class="viz-stat-label">Meest actief</div>
-        <div class="viz-stat-value" style="font-size:22px;padding-top:6px;">${esc(meestActief.naam)}</div>
+        <div class="viz-stat-value">${esc(meestActief.naam)}</div>
         <div class="viz-stat-sub">${meestActief.totaal} ingediend</div>
       </div>
     </div>
 
     <div class="card" style="margin-bottom:16px;">
       <div class="card-header">
-        <span class="card-title">Effectiviteit × Volume</span>
-        <div style="display:flex;align-items:center;gap:10px;">
-          <span style="font-size:11px;color:var(--muted);">wie dient veel in én haalt het door de raad?</span>
-          <select class="filter-select" style="font-size:11px;padding:4px 8px;" onchange="switchScatterType(this.value)">
+        <span class="card-title">Effectiviteit en aantal voorstellen</span>
+        <div class="scatter-filter">
+          <select class="filter-select" aria-label="Type voorstel" onchange="switchScatterType(this.value)">
             <option value="">Alle typen</option>
             <option value="Motie">Alleen moties</option>
             <option value="Amendement">Alleen amendementen</option>
           </select>
         </div>
       </div>
-      <div style="padding:12px 20px 0;" id="scatterContainer">${bouwScatterSVG(null)}</div>
+      <div id="scatterContainer">${bouwSpreidingsdiagram(null)}</div>
     </div>
 
     <div class="card" style="margin-bottom:16px;">
       <div class="card-header"><span class="card-title">Moties &amp; amendementen per maand</span></div>
-      <div style="padding:12px 20px 0;">${trendSVG()}</div>
+      <div id="motiesTrend" style="padding:12px 20px 0;"></div>
     </div>
 
     <div class="card" style="margin-bottom:16px;">
@@ -422,6 +457,9 @@ function renderMotiesVisuals() {
         </div>
       </div>
     </div>`;
+  tekenOpBreedte(document.getElementById('motiesTrend'), trendSVG);
+  const scatter = document.getElementById('scatterContainer');
+  for (const event of ['pointerover', 'focusin', 'click']) scatter.addEventListener(event, markeerPunt);
 }
 
 // ══════════════════════════════════════════════════════════════════════════
@@ -664,8 +702,8 @@ function renderRaadslidVsFractieChart() {
   el.innerHTML = rijen.map(r => {
     const isPositief = r.verschil >= 0;
     const kleur = isPositief ? 'var(--go)' : 'var(--stop)';
-    const breedte = Math.round(Math.abs(r.verschil) / maxAbs * 50); // max 50% van de helft
-    return `<div style="display:flex;align-items:center;gap:8px;padding:5px 20px;">
+    const breedte = Math.abs(r.verschil) / maxAbs * 100;
+    return `<div class="verschil-rij">
       <div style="width:190px;flex-shrink:0;font-size:12px;" title="${esc(r.naam)}">${esc(r.naam)} <span style="color:var(--muted);font-size:10px;">(${esc(r.partij || '—')})</span></div>
       <div style="flex:1;display:flex;align-items:center;height:16px;">
         <div style="flex:1;display:flex;justify-content:flex-end;">
