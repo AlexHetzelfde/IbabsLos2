@@ -129,6 +129,12 @@ function berekenPartijStatsVoorType(typeFilter) {
 function bouwScatterSVG(typeFilter) {
   const scatter = berekenPartijStatsVoorType(typeFilter).filter(p => p.pct !== null && p.totaal >= 2);
   if (scatter.length < 3) return '<div class="viz-empty">Onvoldoende data voor deze weergave</div>';
+  // Op een telefoon is de bolletjesgrafiek onleesbaar: toon een gesorteerde lijst.
+  if (window.innerWidth < 600) {
+    return [...scatter].sort((a, b) => b.pct - a.pct || b.totaal - a.totaal).map(p =>
+      `<div style="display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--rule);font-size:12px;">
+        <span>${esc(p.naam)}</span><span style="white-space:nowrap;"><strong>${Math.round(p.pct)}%</strong> · ${p.totaal} ingediend</span></div>`).join('');
+  }
 
   const W = 680, H = 320;
   const PAD = { t:28, r:24, b:44, l:40 };

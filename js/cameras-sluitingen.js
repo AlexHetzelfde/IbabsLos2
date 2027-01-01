@@ -32,9 +32,8 @@ function dagenTussen(start, eind) {
 function renderBekendmakingenDashboard() {
   const vandaag = new Date().toISOString().slice(0, 10);
 
-  const cameraNamenOoit = new Set([...camerasActief, ...camerasGeschiedenis].map(c => c.camera));
   document.getElementById('bkCamActiefTotaal').textContent  = camerasActief.length;
-  document.getElementById('bkCamTotaalOoit').textContent    = cameraNamenOoit.size;
+  document.getElementById('bkCamTotaalOoit').textContent    = telCamerasPerStraat([...camerasActief, ...camerasGeschiedenis]).length;
   document.getElementById('bkWoningTotaal').textContent     = woningsluitingen.length;
 
   const actiefLijst = [...camerasActief].sort((a, b) => a.eind.localeCompare(b.eind));
@@ -50,7 +49,7 @@ function renderBekendmakingenDashboard() {
               <div class="bk-meta">
                 <span class="bk-date">${fmtDate(c.start,'full')} t/m ${fmtDate(c.eind,'full')}</span>
                 <span class="badge ${bijnaVerlopen ? 'badge-hold' : 'badge-go'}">${dagenResterend} dagen resterend</span>
-                ${c.keer_verlengd > 0 ? `<span class="badge badge-teal">${c.keer_verlengd}× verlengd</span>` : ''}
+                ${aantalVerlengingen(c) > 0 ? `<span class="badge badge-teal">${aantalVerlengingen(c)}× verlengd op deze plek</span>` : ''}
               </div>
             </div>
           </div>
@@ -262,7 +261,7 @@ function renderCamGeschiedenisLijst() {
         <div class="bk-meta">
           <span class="badge badge-hold">Verlopen</span>
           <span class="bk-date">${fmtDate(c.start,'full')} t/m ${fmtDate(c.eind,'full')}</span>
-          ${c.keer_verlengd > 0 ? `<span class="badge badge-teal">${c.keer_verlengd}× verlengd</span>` : ''}
+          ${aantalVerlengingen(c) > 0 ? `<span class="badge badge-teal">${aantalVerlengingen(c)}× verlengd op deze plek</span>` : ''}
         </div>
         ${(c.periodes || []).length > 1 ? `<div class="bk-desc">${c.periodes.length} periodes: ${c.periodes.map(p => `${p.start}–${p.eind}`).join(', ')}</div>` : ''}
       </div></div>
@@ -305,8 +304,15 @@ function telCamerasPerStraat(cameras) {
     const titels = [...s.besluiten.values()].map(p => (p.titel || '').toLowerCase());
     const verlengd = titels.filter(t => t.includes('verlenging')).length;
     const extra = titels.filter(t => t.includes('extra') && !t.includes('verlenging')).length;
-    return { naam: s.naam, plaats: s.plaats, opgehangen: titels.length - verlengd - extra, verlengd, extra, totaal: titels.length };
+    return { naam: s.naam, plaats: s.plaats, opgehangen: titels.length - verlengd - extra, verlengd, extra, totaal: titels.length, bronnen: [...s.besluiten.values()].sort((a, b) => (a.start || '').localeCompare(b.start || '')) };
   }).sort((a, b) => b.totaal - a.totaal || b.verlengd - a.verlengd || a.naam.localeCompare(b.naam, 'nl'));
+}
+
+// Zelfde telling als de tabel, zodat de labels op de kaarten kloppen.
+function aantalVerlengingen(c) {
+  const rijen = telCamerasPerStraat([...camerasActief, ...camerasGeschiedenis]);
+  const namen = plekkenVanCamera(c).map(([naam]) => naam.toLowerCase());
+  return Math.max(0, ...rijen.filter(r => namen.includes(r.naam.toLowerCase())).map(r => r.verlengd));
 }
 
 function renderCamStraatTabel() {
@@ -317,7 +323,9 @@ function renderCamStraatTabel() {
   el.innerHTML = `<div style="overflow-x:auto;"><table>
     <thead><tr><th>Straat/plek</th><th>Opgehangen</th><th>Verlengd</th><th>Extra camera</th><th>Totaal besluiten</th></tr></thead>
     <tbody>${rijen.map(r => `<tr>
-      <td>${esc(r.naam)}${r.plaats ? `, ${esc(r.plaats)}` : ''}</td>
+      <td><details><summary>${esc(r.naam)}${r.plaats ? `, ${esc(r.plaats)}` : ''}</summary>
+        ${r.bronnen.map(p => `<div style="font-size:11px;padding-top:4px;"><a href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.start)} t/m ${esc(p.eind)}</a></div>`).join('')}
+      </details></td>
       <td>${r.opgehangen}</td><td>${r.verlengd}</td><td>${r.extra}</td><td><strong>${r.totaal}</strong></td>
     </tr>`).join('')}</tbody>
   </table></div>

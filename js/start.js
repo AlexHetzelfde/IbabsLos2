@@ -64,6 +64,8 @@ function switchTab(el) {
   const name = el.dataset.tab;
   document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === name));
   document.querySelectorAll('.tab-content').forEach(c => c.classList.toggle('active', c.id === 'tab-' + name));
+  toonGroep(name);
+  if (name === 'overzicht') scrollNaarVandaag();
 }
 
 // ── LOAD DATA ─────────────────────────────────────────────────────────────────

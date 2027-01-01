@@ -413,3 +413,15 @@ tbody tr:hover td { background: var(--paper); }
 a.wa-feit-chip:hover { color: var(--teal); border-color: var(--teal); }
 .wa-notities { margin-top: 20px; padding-top: 12px; border-top: 1px dashed var(--rule); font-size: 12px; color: var(--muted); }
 .wa-notities ul { margin: 6px 0 0; padding-left: 18px; }
+
+/* Telefoon: titel op één regel */
+@media (max-width: 600px) {
+  header { padding: 0 12px; }
+  .header-sub { display: none; }
+  .header-title { font-size: 17px; white-space: nowrap; }
+}
+/* Groepen boven de tabbladen */
+.tabgroepen { display: flex; gap: 6px; padding: 8px 12px; background: var(--white); overflow-x: auto; }
+.tabgroep, .toon-meer { border: 1px solid var(--rule); background: var(--white); color: var(--muted); border-radius: 14px; padding: 5px 12px; font: inherit; font-size: 12px; cursor: pointer; white-space: nowrap; }
+.tabgroep.actief { background: var(--teal); border-color: var(--teal); color: var(--white); }
+.toon-meer { display: block; margin: 10px auto; }

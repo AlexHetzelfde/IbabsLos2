@@ -666,6 +666,7 @@ def verwerk_woningsluitingen():
         html_bytes = http_get(ORKAAN_WONINGSLUITING_URL)
     except Exception as e:
         print(f"  ✗ kon De Orkaan niet ophalen: {e}")
+        print(f"::warning::Woningsluitingen niet opgehaald van De Orkaan: {e}")
         return
     html_text = html_bytes.decode("utf-8", errors="replace")
 

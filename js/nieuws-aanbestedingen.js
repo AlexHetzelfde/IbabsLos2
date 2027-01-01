@@ -278,9 +278,8 @@ function updateStats() {
   const motieTab = document.querySelector('.tab[data-tab="moties"]');
   if (motieTab) motieTab.textContent = openstaand ? `Moties (${openstaand} open)` : 'Moties';
 
-  const cameraNamenOoit = new Set([...camerasActief, ...camerasGeschiedenis].map(c => c.camera));
   document.getElementById('statB').textContent = camerasActief.length + woningsluitingen.length;
-  document.getElementById('statBsub').textContent = camerasActief.length + ' camera actief (' + cameraNamenOoit.size + ' ooit) · ' + woningsluitingen.length + ' sluiting';
+  document.getElementById('statBsub').textContent = camerasActief.length + ' camera actief (' + telCamerasPerStraat([...camerasActief, ...camerasGeschiedenis]).length + ' plekken ooit) · ' + woningsluitingen.length + ' sluiting';
 
   document.getElementById('statC').textContent = collegebrieven.length;
   const totalClaims = collegebrieven.reduce((s, b) => s + (b.claims?.length || 0), 0);
