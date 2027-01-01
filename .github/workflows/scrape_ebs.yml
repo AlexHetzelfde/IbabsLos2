@@ -48,7 +48,7 @@ jobs:
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           FILES=""
-          for f in data/ebs_uitval.json data/ebs_totaal_teller.json data/ebs_percentage_historie.json data/cameras_actief.json data/cameras_geschiedenis.json data/woningsluitingen.json data/.last_scrape_besluiten; do
+          for f in data/ebs_uitval.json data/ebs_totaal_teller.json data/ebs_percentage_historie.json data/ebs_meldingen.json data/cameras_actief.json data/cameras_geschiedenis.json data/woningsluitingen.json data/.last_scrape_besluiten; do
             [ -f "$f" ] && FILES="$FILES $f"
           done
           if [ -z "$FILES" ]; then
