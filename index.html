@@ -544,8 +544,16 @@
 
   <!-- ── UITVAL ── -->
 <div class="tab-content" id="tab-uitval">
-  <!-- NIEUW: storingsmeldingen die EBS zelf publiceert (bv. "lijn 67 kan uitvallen door
-       technische storingen") — voorheen nergens opgeslagen, nu apart bijgehouden -->
+  <div id="uvKern" class="uv-kern"></div>
+  <div class="uv-kaart">
+    <div class="uv-filters">
+      <select id="uvPeriodeKeuze" onchange="renderUitval()"></select>
+      <input id="uvZoek" type="search" placeholder="Zoek lijn…" oninput="renderUitval()">
+      <label><input id="uvAlleenBoven" type="checkbox" onchange="renderUitval()"> Alleen boven 2%</label>
+    </div>
+    <div class="uv-scroll"><table id="uvTabel"><thead><tr><th data-kolom="lijn" onclick="uvSorteer('lijn')">Lijn</th><th data-kolom="gepland" onclick="uvSorteer('gepland')">Gepland</th><th data-kolom="gereden" onclick="uvSorteer('gereden')">Gereden</th><th data-kolom="uitgevallen" onclick="uvSorteer('uitgevallen')">Uitgevallen</th><th data-kolom="pct" onclick="uvSorteer('pct')">Uitval %</th><th data-kolom="dagen" class='uv-extra' onclick="uvSorteer('dagen')">Dagen met uitval</th></tr></thead><tbody></tbody></table></div>
+    <p class="uv-noot">Gepland = unieke ritten gezien op de vertrekborden van 12 haltes (via drgl.nl). Gereden = gepland en niet als uitgevallen gemeld; of een rit de eindhalte haalde, is niet gemeten.</p>
+  </div>
   <div class="card" style="margin-bottom:16px;">
     <div class="card-header">
       <span class="card-title">Actuele meldingen van EBS</span>
@@ -553,22 +561,6 @@
     </div>
     <div id="ebsMeldingenLijst"><div class="empty">Laden...</div></div>
   </div>
-
-  <!-- NIEUW: wekelijkse 2%-norm. EBS mag contractueel niet meer dan 2% van
-       de ritten per week (maandag t/m zondag) laten uitvallen. Staat los van
-       de periodefilters hieronder — dit is een vaste toets over de hele
-       periode met volledige dekking, geen verkennende weergave. -->
-  <div class="card" style="margin-bottom:16px;" id="uvNormCard">
-    <div class="card-header">
-      <span class="card-title">Wekelijkse 2%-norm</span>
-      <span style="font-size:11px;color:var(--muted);" id="uvNormSamenvatting">laden...</span>
-    </div>
-    <div id="uvNormLijst"><div class="empty">Laden...</div></div>
-  </div>
-
-  <!-- NIEUW: EBS-chat. Stel vragen aan de uitvaldata. Staat los van de periodefilters
-       hieronder; antwoorden komen uitsluitend uit functies op ebs_percentage_historie.json
-       (vanaf 13 aug). Gemini krijgt de data zelf nooit te zien, alleen de uitkomsten. -->
   <div class="card" style="margin-bottom:16px;" id="ebsChatCard">
     <div class="card-header">
       <span class="card-title">Vraag het aan de EBS-data</span>
@@ -600,150 +592,6 @@
       </div>
       <div class="form-hint">Gemini formuleert het antwoord; de cijfers rekent je browser uit. Controleer de bronregel onder elk antwoord voordat je iets publiceert. Vertragingen en combinaties (lijn × dagdeel, halte of oorzaak) worden niet bijgehouden.</div>
     </div>
-  </div>
-
-  <!-- NIEUW: dekking is in stappen gegroeid (3 haltes → 12 haltes op 12 aug,
-       uitsplitsingen pas vanaf 27 jul/3 aug) — deze filter geldt voor alle
-       9 grafieken hieronder tegelijk, zodat je niet per grafiek een andere
-       (onvergelijkbare) periode aan het bekijken bent. -->
-  <div class="card" style="margin-bottom:16px;">
-    <div class="card-header">
-      <span class="card-title">Periode voor alle grafieken hieronder</span>
-    </div>
-    <div class="filter-bar" style="padding:12px 16px;align-items:flex-end;gap:16px;">
-      <div class="filter-bar" style="padding:0;" id="uvDekkingsFilterButtons"></div>
-      <div>
-        <label style="display:block;font-size:10px;color:var(--muted);margin-bottom:4px;">Of kies één maand</label>
-        <select class="filter-select" id="uvMaandFilter" onchange="setUvMaandFilter(this.value)">
-          <option value="">(hele periode)</option>
-        </select>
-      </div>
-    </div>
-  </div>
-
-  <div class="stats" id="uitvalStats" style="grid-template-columns:repeat(4,1fr);margin-bottom:16px;">
-    <div class="stat"><div class="stat-label">Uitgevallen ritten</div><div class="stat-value" id="uvTotaal">—</div><div class="stat-sub" id="uvTotaalRitten">laden...</div><div class="stat-sub" id="uvPeriode">laden...</div></div>
-    <div class="stat"><div class="stat-label">Uitvalpercentage</div><div class="stat-value" style="color:var(--stop);" id="uvPct">—</div><div class="stat-sub" id="uvPctSub">van alle gescrapte ritten</div></div>
-    <div class="stat" id="uvTopLijnStat"><div class="stat-label">Meest getroffen lijn</div><div class="stat-value" style="font-size:36px;padding-top:10px;" id="uvTopLijn">—</div><div class="stat-sub" id="uvTopLijnSub">laden...</div></div>
-    <div class="stat" id="uvTopOorzaakStat"><div class="stat-label">Meest voorkomende oorzaak</div><div class="stat-value" style="font-size:20px;padding-top:14px;line-height:1.2;" id="uvTopOorzaak">—</div><div class="stat-sub" id="uvTopOorzaakSub">laden...</div></div>
-  </div>
-
-<!-- NIEUW: interactieve vergelijking uitval per lijn per maand -->
-<div class="card" style="margin-bottom:16px;" id="uvVglCard">
-  <div class="card-header">
-    <span class="card-title">Uitval per lijn per maand</span>
-    <span style="font-size:11px;color:var(--muted);">kies lijn(en) + 1 maand</span>
-  </div>
-  <div class="filter-bar" style="padding:12px 20px 0;align-items:flex-start;">
-    <div>
-      <label style="display:block;font-size:10px;color:var(--muted);margin-bottom:4px;">Buslijn(en) — Ctrl/Cmd+klik voor meerdere</label>
-      <select class="filter-select" id="uvVglLijnen" multiple size="6" style="min-width:110px;" onchange="renderUitvalVergelijking()"></select>
-    </div>
-    <div>
-      <label style="display:block;font-size:10px;color:var(--muted);margin-bottom:4px;">Maand</label>
-      <select class="filter-select" id="uvVglMaand" onchange="renderUitvalVergelijking()"></select>
-    </div>
-  </div>
-  <div id="uvVglTotalen" style="display:flex;flex-wrap:wrap;gap:8px;padding:14px 20px 0;"></div>
-  <div style="padding:12px 20px 4px;" id="uvVglChart"><div class="empty">Laden...</div></div>
-</div>
-  
-  <div class="viz-row" style="margin-bottom:16px;" id="uvDagRow">
-    <div class="card">
-  <div class="card-header"><span class="card-title">Uitval per dag</span><span style="font-size:11px;color:var(--muted);">aantal</span></div>
-  <div class="filter-bar" style="padding:10px 20px 0;" id="uvDagPeriodeButtons"></div>
-  <div style="padding:12px 20px 0;" id="uvDagChart"><div class="empty">Laden...</div></div>
-</div>
-    <div class="card">
-      <div class="card-header"><span class="card-title">Uitvalpercentage per dag</span><span style="font-size:11px;color:var(--muted);">% van totaal ritten</span></div>
-      <div style="padding:12px 20px 0;" id="uvDagPctChart"><div class="empty">Laden...</div></div>
-    </div>
-  </div>
-
-  <!-- NIEUW: dubbele slider voor een zelf-gekozen periode, geldt voor beide
-       grafieken hierboven. Onafhankelijk van de 24u/3d/.../Alles-knoppen —
-       slepen aan de slider overschrijft die knoppen, en andersom. -->
-  <div class="card" style="margin-bottom:16px;">
-    <div class="card-header">
-      <span class="card-title">Eigen periode instellen</span>
-      <span style="font-size:11px;color:var(--muted);" id="uvDagSliderLabel">–</span>
-    </div>
-    <div class="uv-slider-wrap">
-      <div class="uv-slider-track"></div>
-      <div class="uv-slider-range" id="uvDagSliderRange"></div>
-      <input type="range" class="uv-slider-input" id="uvDagSliderStart" min="0" max="0" value="0"
-        oninput="setUvDagAangepastBereik()">
-      <input type="range" class="uv-slider-input" id="uvDagSliderEind" min="0" max="0" value="0"
-        oninput="setUvDagAangepastBereik()">
-    </div>
-  </div>
-
-  <div class="card" style="margin-bottom:16px;" id="uvDagdeelCard">
-    <div class="card-header"><span class="card-title">Uitval per dagdeel</span></div>
-    <div class="viz-bar-list" id="uvDagdeelChart"><div class="empty">Laden...</div></div>
-  </div>
-
-  <!-- NIEUW: uitval per maand (aantal + percentage) -->
-  <div class="viz-row" style="margin-bottom:16px;">
-    <div class="card">
-      <div class="card-header">
-        <span class="card-title">Aantal uitgevallen ritten per maand</span>
-      </div>
-      <div class="viz-bar-list" id="uvAantalPerMaandChart"><div class="empty">Laden...</div></div>
-    </div>
-    <div class="card">
-      <div class="card-header">
-        <span class="card-title">Uitvalpercentage per maand</span>
-      </div>
-      <div class="viz-bar-list" id="uvPctPerMaandChart"><div class="empty">Laden...</div></div>
-    </div>
-  </div>
-
-  <!-- NIEUW: uitvalpercentage per buslijn -->
-  <div class="card" style="margin-bottom:16px;" id="uvPctPerLijnCard">
-    <div class="card-header">
-      <span class="card-title">Uitvalpercentage per lijn</span>
-      <span style="font-size:11px;color:var(--muted);">vult zich vanaf de scraper-update, lijnen met &lt;10 ritten weggelaten</span>
-    </div>
-    <div class="viz-bar-list" id="uvPctPerLijnChart"><div class="empty">Laden...</div></div>
-  </div>
-
-  <div class="viz-row" style="margin-bottom:16px;" id="uvLijnHalteRow">
-    <div class="card">
-      <div class="card-header"><span class="card-title">Uitval per lijn</span></div>
-      <div class="filter-bar" style="padding:10px 20px 0;" id="uvLijnGebiedButtons"></div>
-      <div class="viz-bar-list" id="uvLijnChart"><div class="empty">Laden...</div></div>
-    </div>
-    <div class="card">
-      <div class="card-header"><span class="card-title">Uitval per halte</span><span style="font-size:11px;color:var(--muted);">per unieke rit (niet dubbel)</span></div>
-      <div class="viz-bar-list" id="uvHalteChart"><div class="empty">Laden...</div></div>
-    </div>
-  </div>
-
-  <div class="card" style="margin-bottom:16px;" id="uvOorzaakCard">
-    <div class="card-header"><span class="card-title">Uitval per oorzaakcategorie</span></div>
-    <div class="viz-bar-list" id="uvOorzaakChart"><div class="empty">Laden...</div></div>
-  </div>
-
-  <div class="card">
-    <div class="card-header">
-      <span class="card-title">Uitgevallen ritten</span>
-      <span class="card-link" id="uvLijstCount" style="cursor:default;">—</span>
-    </div>
-    <div class="filter-bar" style="padding:12px 16px 0;">
-      <select class="filter-select" id="filterUvLijn" onchange="renderUitvalLijst()">
-        <option value="">Alle lijnen</option>
-      </select>
-      <select class="filter-select" id="filterUvDagdeel" onchange="renderUitvalLijst()">
-        <option value="">Alle dagdelen</option>
-        <option value="ochtendspits">Ochtendspits (7-9)</option>
-        <option value="dal">Dal (9-16)</option>
-        <option value="avondspits">Avondspits (16-19)</option>
-        <option value="avond">Avond (19-24)</option>
-        <option value="nacht">Nacht (0-7)</option>
-      </select>
-    </div>
-    <div id="uvLijst" style="margin-top:8px;"><div class="empty">Laden...</div></div>
   </div>
 </div>
 

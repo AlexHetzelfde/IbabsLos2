@@ -53,9 +53,6 @@ document.addEventListener('DOMContentLoaded', () => {
   toonGroep('overzicht');
 
   beperkLijst('motiesTable', 10);
-  beperkLijst('uvLijst', 10);
-  beperkLijst('uvLijnChart', 12);
-  beperkLijst('uvPctPerLijnChart', 12);
 
   const kaart = document.getElementById('activiteitHeatmap');
   if (kaart) new MutationObserver(scrollNaarVandaag).observe(kaart, { childList: true });

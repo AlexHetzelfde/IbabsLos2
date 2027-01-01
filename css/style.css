@@ -425,3 +425,36 @@ a.wa-feit-chip:hover { color: var(--teal); border-color: var(--teal); }
 .tabgroep, .toon-meer { border: 1px solid var(--rule); background: var(--white); color: var(--muted); border-radius: 14px; padding: 5px 12px; font: inherit; font-size: 12px; cursor: pointer; white-space: nowrap; }
 .tabgroep.actief { background: var(--teal); border-color: var(--teal); color: var(--white); }
 .toon-meer { display: block; margin: 10px auto; }
+
+/* Uitval: kerncijfers en één tabel */
+.uv-kern { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 14px; }
+.uv-hoofd, .uv-tegel, .uv-kaart { background: var(--white); border-radius: 16px; box-shadow: 0 1px 2px rgba(13,27,42,.06), 0 8px 24px rgba(13,27,42,.07); }
+.uv-hoofd { grid-column: 1 / -1; padding: 20px; color: #fff; background: linear-gradient(135deg, #0D1B2A, #006B7B); }
+.uv-hoofd.boven { background: linear-gradient(135deg, #0D1B2A, #B92B27); }
+.uv-hoofd strong { display: block; font-size: 48px; line-height: 1.1; }
+.uv-hoofd span, .uv-hoofd small { opacity: .85; }
+.uv-tegel { padding: 14px 16px; }
+.uv-tegel span { display: block; font-size: 12px; color: var(--muted); }
+.uv-tegel strong { font-size: 24px; }
+.uv-kaart { padding: 12px; margin-bottom: 16px; }
+.uv-filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; font-size: 13px; }
+.uv-filters select, .uv-filters input[type=search] { font: inherit; padding: 8px 12px; border: 1px solid var(--rule); border-radius: 10px; background: var(--white); }
+.uv-scroll { overflow-x: auto; }
+#uvTabel { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+#uvTabel th { cursor: pointer; text-align: right; padding: 10px 6px; font-size: 11px; color: var(--muted); border-bottom: 2px solid var(--rule); user-select: none; }
+#uvTabel th::after { content: attr(data-richting); margin-left: 3px; }
+#uvTabel td { text-align: right; padding: 9px 6px; border-bottom: 1px solid #eee; position: relative; }
+#uvTabel th:first-child, #uvTabel td:first-child { text-align: left; }
+#uvTabel tbody tr:hover { background: #f3f8f8; }
+.uv-lijn { display: inline-block; min-width: 34px; text-align: center; padding: 3px 8px; border-radius: 8px; background: #0D1B2A; color: #fff; }
+#uvTabel td i { position: absolute; left: 0; bottom: 3px; height: 3px; border-radius: 2px; background: currentColor; }
+#uvTabel td.boven { color: #B92B27; font-weight: 700; }
+#uvTabel td.binnen { color: #177A3C; }
+.uv-noot { font-size: 11px; color: var(--muted); margin: 10px 4px 0; }
+@media (max-width: 600px) { .uv-extra { display: none; } }
+@media (max-width: 600px) {
+  .uv-kaart { padding: 8px; }
+  #uvTabel th { padding: 8px 2px; font-size: 10px; letter-spacing: 0; text-transform: none; }
+  #uvTabel td { padding: 9px 2px; font-size: 12px; }
+  .uv-lijn { min-width: 26px; padding: 3px 5px; }
+}
