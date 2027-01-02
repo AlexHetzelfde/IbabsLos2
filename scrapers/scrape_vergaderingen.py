@@ -7,6 +7,7 @@ Gebruik:
     python3 scrape_vergaderingen.py
 """
 
+import ontdubbel
 import json
 import time
 import re
@@ -173,6 +174,7 @@ def main():
 
     # Opslaan: nieuwste eerst
     resultaat = sorted(bestaand.values(), key=lambda x: x.get("start", ""), reverse=True)
+    resultaat = ontdubbel.vergaderingen(resultaat)
     os.makedirs("data", exist_ok=True)
     with open(OUTPUT, "w", encoding="utf-8") as f:
         json.dump(resultaat, f, ensure_ascii=False, indent=2)

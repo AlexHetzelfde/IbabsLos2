@@ -8,6 +8,7 @@ Gebruik:
     python3 scrape_moties.py
 """
 
+import ontdubbel
 import json
 import re
 import time
@@ -384,6 +385,7 @@ def main():
         key=lambda x: x.get("datum") or "",
         reverse=True,
     )
+    resultaat = ontdubbel.moties(resultaat)
     os.makedirs("data", exist_ok=True)
     with open(OUTPUT, "w", encoding="utf-8") as f:
         json.dump(resultaat, f, ensure_ascii=False, indent=2)

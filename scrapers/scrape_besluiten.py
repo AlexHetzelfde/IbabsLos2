@@ -66,6 +66,7 @@ Gebruik:
     python3 scrape_besluiten.py
 """
 
+import ontdubbel
 import json
 import os
 import re
@@ -718,6 +719,7 @@ def verwerk_woningsluitingen():
         nieuw += 1
 
     resultaat = sorted(bestaand.values(), key=lambda x: x.get("datum") or "", reverse=True)
+    resultaat = ontdubbel.woningsluitingen(resultaat)
     save_json(OUT_WONINGSLUITINGEN, resultaat)
     print(f"  klaar — {nieuw} nieuwe, {len(resultaat)} totaal in JSON")
 

@@ -54,6 +54,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   renderOpgeslagenClaims();
   // NIEUW: cross-dataset visualisaties — pas renderen als alle bronnen binnen zijn
   renderActiviteitHeatmap();
+  bouwTabellen();
   document.getElementById('headerMeta').textContent =
     vergaderingen[0]?.bijgewerkt ? 'bijgewerkt ' + vergaderingen[0].bijgewerkt : '';
 });
@@ -80,7 +81,7 @@ async function loadVerg() {
   try {
     const r = await fetch('./data/vergaderingen.json');
     if (!r.ok) throw new Error(r.status);
-    vergaderingen = await r.json();
+    vergaderingen = schoonVergaderingen(await r.json());
     renderVerg(); renderOvVerg();
     // NIEUW #2 + #6
     renderVergDuurChart();
@@ -97,7 +98,7 @@ async function loadMoties() {
   try {
     const r = await fetch('./data/moties.json');
     if (!r.ok) throw new Error(r.status);
-    moties = await r.json();
+    moties = ontdubbelMoties(await r.json());
     renderMoties(); renderMotiesVisuals(); populatePartijFilter(); renderOvMot();
     // NIEUW #12
     renderMotieAmendementViz();
@@ -136,7 +137,7 @@ async function loadCamerasEnSluitingen() {
   try {
     const r = await fetch('./data/woningsluitingen.json');
     if (!r.ok) throw new Error(r.status);
-    woningsluitingen = await r.json();
+    woningsluitingen = schoonSluitingen(await r.json());
   } catch (e) {
     woningsluitingen = [];
     document.getElementById('bkList').innerHTML =
