@@ -109,6 +109,7 @@ dit hangt volledig af van die externe cron-service — er is geen ingebouwde
 GitHub Actions 'schedule:'-trigger als vangnet.
 """
 
+from zoneinfo import ZoneInfo
 import hashlib
 import json
 import os
@@ -684,7 +685,8 @@ def maak_geheugen(rit):
 
 # ── HOOFDPROGRAMMA ────────────────────────────────────────────────────────────
 def main():
-    nu = datetime.now()
+    # Nederlandse tijd: GitHub draait in UTC, waardoor nachtritten wegvielen.
+    nu = datetime.now(ZoneInfo("Europe/Amsterdam")).replace(tzinfo=None)
     vandaag = nu.strftime("%Y-%m-%d")
     print(f"EBS-uitval scrape gestart om {nu.strftime('%Y-%m-%d %H:%M:%S')}")
 
