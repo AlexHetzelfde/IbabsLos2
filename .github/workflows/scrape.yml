@@ -120,6 +120,9 @@ jobs:
           steps.aanbestedingen.outcome == 'failure'
         run: |
           echo "::warning::Eén of meer scrapers zijn gefaald — scrape-tracker NIET bijgewerkt, zodat het gemiste venster bij de volgende run opnieuw wordt geprobeerd."
+      - name: Data opschonen
+        run: python scrapers/opschonen.py
+
       - name: Wijzigingen committen en pushen
         run: |
           git config user.name  "github-actions[bot]"

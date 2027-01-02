@@ -43,6 +43,9 @@ jobs:
       - name: EBS uitval scrapen
         run: python scrapers/scrape_ebs.py
         continue-on-error: true
+      - name: Data opschonen
+        run: python scrapers/opschonen.py
+
       - name: Wijzigingen committen en pushen
         run: |
           git config user.name  "github-actions[bot]"
