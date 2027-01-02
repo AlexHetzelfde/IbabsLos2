@@ -32,7 +32,7 @@
     ],
     "eerste_tijd": "12:16",
     "dagdeel": "dal",
-    "bijgewerkt": "2027-01-02 10:10:36",
+    "bijgewerkt": "2027-01-02 10:20:38",
     "eerst_gezien": "2027-01-02 09:50:37"
   },
   {
@@ -68,8 +68,44 @@
     ],
     "eerste_tijd": "12:12",
     "dagdeel": "dal",
-    "bijgewerkt": "2027-01-02 10:10:36",
+    "bijgewerkt": "2027-01-02 10:20:38",
     "eerst_gezien": "2027-01-02 09:50:37"
+  },
+  {
+    "id": "EBS:1800:6017_2027-01-02",
+    "journey_id": "EBS:1800:6017",
+    "datum": "2027-01-02",
+    "lijn": "800",
+    "lijnkleur": "#f39200",
+    "categorie": "M-net",
+    "product_label": "MeerPlus",
+    "drukte_icoon": "crowd0.svg",
+    "drukte_omschrijving": "leeg",
+    "status": "cancelled",
+    "oorzaak_categorieen": [
+      "Materieel",
+      "Storing"
+    ],
+    "oorzaak_raw": "Cause: Materieel, Storing",
+    "terminus_alert": null,
+    "advies": null,
+    "haltes": [
+      {
+        "halte_id": "NL:S:37221160",
+        "halte_naam": "Zaanse Schans",
+        "geplande_tijd": "11:57",
+        "vertraging_min": 0,
+        "status": "cancelled",
+        "vertrokken": false,
+        "realtime": false,
+        "platform": null,
+        "bestemming": "Amsterdam Centraal"
+      }
+    ],
+    "eerste_tijd": "11:57",
+    "dagdeel": "dal",
+    "bijgewerkt": "2027-01-02 10:20:38",
+    "eerst_gezien": "2027-01-02 10:20:38"
   },
   {
     "id": "EBS:1395:6034_2027-01-02",
@@ -149,18 +185,18 @@
         "halte_id": "NL:S:37223552",
         "halte_naam": "De Vlinder",
         "geplande_tijd": "11:17",
-        "vertraging_min": 0,
+        "vertraging_min": 2,
         "status": "gereden",
-        "vertrokken": false,
+        "vertrokken": true,
         "realtime": false,
-        "platform": "Perron E",
+        "platform": null,
         "bestemming": "Marken"
       },
       {
         "halte_id": "NL:S:30001305",
         "halte_naam": "Amsterdam, Busstation Station Noord",
         "geplande_tijd": "11:42",
-        "vertraging_min": 0,
+        "vertraging_min": 1,
         "status": "gereden",
         "vertrokken": false,
         "realtime": false,
@@ -170,7 +206,7 @@
     ],
     "eerste_tijd": "11:00",
     "dagdeel": "dal",
-    "bijgewerkt": "2027-01-02 10:10:36",
+    "bijgewerkt": "2027-01-02 10:20:38",
     "eerst_gezien": "2027-01-02 09:40:36"
   },
   {
