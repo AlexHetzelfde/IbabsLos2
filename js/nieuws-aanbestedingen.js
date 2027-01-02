@@ -335,8 +335,8 @@ function renderActiviteitHeatmap() {
     const r = c / maxC;
     if (r > 0.75) return 'var(--navy)';
     if (r > 0.5)  return 'var(--teal)';
-    if (r > 0.25) return '#5FA8B3';
-    return '#BFE0E5';
+    if (r > 0.25) return '#5e9d7f';
+    return '#b7d5c5';
   };
 
   const weken = [];
@@ -365,8 +365,8 @@ function renderActiviteitHeatmap() {
       <div class="heatmap-grid">${flatCells}</div>
       <div class="heatmap-legend">minder
         <div class="heatmap-cell" style="background:var(--rule);"></div>
-        <div class="heatmap-cell" style="background:#BFE0E5;"></div>
-        <div class="heatmap-cell" style="background:#5FA8B3;"></div>
+        <div class="heatmap-cell" style="background:#b7d5c5;"></div>
+        <div class="heatmap-cell" style="background:#5e9d7f;"></div>
         <div class="heatmap-cell" style="background:var(--teal);"></div>
         <div class="heatmap-cell" style="background:var(--navy);"></div>
       meer</div>

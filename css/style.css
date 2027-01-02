@@ -548,31 +548,3 @@ a.wa-feit-chip:hover { color: var(--teal); border-color: var(--teal); }
   th, td { padding: 8px 10px; }
 }
 
-/* ═══ Rustige datastijl ═══ */
-:root { --paper: #fff; --text: #16191d; --muted: #5f6670; --rule: #dcdfe3; }
-*, *::before, *::after { box-shadow: none !important; }
-.card, .stat, .viz-stat, .coalitie-stat, .bk-stat-card, .bk-chart-container, .uv-hoofd, .uv-tegel, .uv-kaart { border-radius: 2px !important; border: 0; border-top: 2px solid var(--text); background: #fff !important; }
-.uv-hoofd, .uv-hoofd * { color: var(--text) !important; }
-.uv-hoofd.boven strong { color: #b3261e !important; }
-.badge, .uv-lijn, .tab, .filter-select, .form-input, .btn-primary, .btn-secondary { border-radius: 2px !important; }
-#pageTitle { font-family: Georgia, 'Times New Roman', serif; }
-.tab svg { display: none; }
-.dt-weergaven { display: flex; gap: 18px; border-bottom: 1px solid var(--rule); margin-bottom: 12px; }
-.dt-weergaven:empty { display: none; }
-.dt-weergaven button { background: none; border: 0; border-bottom: 3px solid transparent; padding: 6px 0; font: inherit; color: var(--muted); cursor: pointer; }
-.dt-weergaven button.actief { border-color: var(--text); color: var(--text); font-weight: 700; }
-.dt-filters { display: flex; flex-wrap: wrap; gap: 8px; }
-.dt-filters > * { font: inherit; font-size: 13px; padding: 7px 10px; border: 1px solid var(--rule); border-radius: 2px; background: #fff; color: var(--text); max-width: 100%; }
-.dt-filters button { margin-left: auto; cursor: pointer; }
-.dt-zin { font-family: Georgia, 'Times New Roman', serif; font-size: 19px; margin: 16px 0 8px; }
-.dt-scroll { overflow-x: auto; }
-.dt table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
-.dt th { text-align: left; padding: 8px 10px 8px 0; border-bottom: 2px solid var(--text); cursor: pointer; white-space: nowrap; font-size: 12px; color: var(--text); background: #fff; }
-.dt td { padding: 8px 10px 8px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
-.dt .getal { text-align: right; }
-.dt tr.open-baar { cursor: pointer; }
-.dt tr.open-baar:hover td { background: #f6f7f8; }
-.dt-detail td { background: #f6f7f8; padding: 10px 12px; line-height: 1.7; }
-.dt-noot { font-size: 11px; color: var(--muted); margin-top: 10px; }
-.dt th, .dt td { overflow-wrap: normal !important; word-break: normal !important; hyphens: manual; }
-@media (max-width: 700px) { .dt table { min-width: 640px; } .dt-filters button { margin-left: 0; } }
